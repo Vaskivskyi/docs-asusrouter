@@ -33,7 +33,7 @@ The events fired on the event bus are replaced by event entities. Automations on
 | `asusrouter_node_disconnected` | AiMesh node disconnected | `disconnected` |
 | `asusrouter_node_reconnected` | AiMesh node connected | `connected` |
 
-**Client connected** and **Client disconnected** are disabled by default: enable them before moving automations. AiMesh node events are no longer fired for every node at each Home Assistant start. Event data changed too. See [Clients](features/clients.md) and [AiMesh](features/aimesh.md).
+**Client connected** and **Client disconnected** are disabled by default: enable them before moving automations. AiMesh node events are no longer fired for every node at each Home Assistant start. Event data changed too: the IP address is `ip_address`. See [Clients](features/clients.md) and [AiMesh](features/aimesh.md).
 
 ## Services
 
@@ -68,7 +68,8 @@ The events fired on the event bus are replaced by event entities. Automations on
 
 ### Temperature
 
-- New: Temperature 2.4 GHz-2, Temperature 6 GHz-2. Sensors are created only for temperatures the device reports
+- Renamed: Temperature CPU to **CPU temperature**, Temperature 2.4 GHz to **2.4 GHz temperature**, and so on for every radio
+- New: 2.4 GHz-2 temperature, 6 GHz-2 temperature. Sensors are created only for temperatures the device reports
 - AiMesh nodes served by the router have no temperature sensors
 
 ### Ports
@@ -115,7 +116,7 @@ The events fired on the event bus are replaced by event entities. Automations on
 
 - VPN switches have no attributes. Settings and credentials are no longer exposed. Live state moves to new state sensors
 - Switches are named by type and profile, for example `OpenVPN client Proton`
-- Server switches move to new **WireGuard server** and **OpenVPN server** devices. Device triggers on them must be recreated
+- Server switches move to new **WireGuard server** and **OpenVPN server** devices and are named by them, for example `OpenVPN server 1`. Device triggers on them must be recreated
 - Connected peers are new entities on the server devices instead of a `clients` attribute
 
 ### Port forwarding

@@ -6,10 +6,10 @@ Port forwarding state and rules of the router. Library module: [Port forwarding]
 
 | Entity | Platform | Device | Enabled | Category | Description |
 |---|---|---|---|---|---|
-| Port forwarding | `switch` | Port forwarding | No | Config | Turns port forwarding on and off |
+| — | `switch` | Port forwarding | No | Config | Turns port forwarding on and off |
 | `{name}` | `sensor` | Port forwarding | No | — | Internal IP address of the rule |
 
-The entities sit on the "Port forwarding" service device, linked to the router.
+The entities sit on the "Port forwarding" service device, linked to the router. The switch is named by the device: `Port forwarding`.
 
 One sensor per rule. `{name}` is the rule name, or `{protocol} {external port}` for a rule without a name. A rule the router stops reporting removes its sensor.
 

@@ -43,13 +43,13 @@ On the router, every client with a parental control rule on the device becomes a
 | Connected since | `sensor` | Monitored client | No | Diagnostic | When the active MAC connected, timestamp |
 | Network | `sensor` | Monitored client | No | Diagnostic | SSID the active MAC connects to |
 | Signal | `sensor` | Monitored client | No | Diagnostic | Signal strength of the active wireless link, dBm |
-| Link rate RX | `sensor` | Monitored client | No | Diagnostic | Receive rate of the active wireless link, shown in Mbit/s |
-| Link rate TX | `sensor` | Monitored client | No | Diagnostic | Transmit rate of the active wireless link, shown in Mbit/s |
+| Link rate download | `sensor` | Monitored client | No | Diagnostic | Receive rate of the active wireless link, shown in Mbit/s |
+| Link rate upload | `sensor` | Monitored client | No | Diagnostic | Transmit rate of the active wireless link, shown in Mbit/s |
 | Parental control | `select` | Monitored client | Yes | Config | Parental control rule of every MAC |
 
 The tracker is named after the monitored client device. The per-MAC [client trackers](clients.md#device-tracker) of its MACs move to the same device, each named after its MAC.
 
-Signal, Link rate RX and Link rate TX have no value while the active MAC is wired.
+Signal, Link rate download and Link rate upload have no value while the active MAC is wired.
 
 ## Attributes
 

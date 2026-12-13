@@ -63,7 +63,7 @@ Events compare two reads: nothing fires for the state at startup, a failed read 
 |---|---|
 | `event_type` | `new`, `connected` or `disconnected` |
 | `mac` | MAC address of the node |
-| `ip` | IP address of the node |
+| `ip_address` | IP address of the node |
 | `name` | Alias of the node. No value when no alias is set |
 | `model` | Model of the node |
 
