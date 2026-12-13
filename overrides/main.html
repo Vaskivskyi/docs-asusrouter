@@ -1,0 +1,37 @@
+{#-
+  Theme main template with the site section in the page title, such as
+  "Security - Library - AsusRouter"
+-#}
+{% extends "base.html" %}
+
+{% block htmltitle %}
+  {#- Most specific address first: [address, section, page title or none] -#}
+  {%- set sections = [
+    ["changelog/integration/", "Integration", "Changelog"],
+    ["changelog/library/", "Library", "Changelog"],
+    ["devices/", "Devices", none],
+    ["integration/i0/", "Integration 0.x", none],
+    ["integration/", "Integration", none],
+    ["library/v1/", "Library v1", none],
+    ["library/", "Library", none],
+  ] -%}
+  {%- set name = (page.meta and page.meta.title) or (page.title | striptags if page.title else "") -%}
+  {%- set url = page.url if page and page.url else "" -%}
+  {%- set ns = namespace(title=name ~ " - " ~ config.site_name if name else config.site_name) -%}
+  {%- for prefix, section, title in sections if url[:prefix | length] == prefix -%}
+    {%- if loop.first -%}
+      {%- if title -%}
+        {%- set ns.title = title ~ " - " ~ section ~ " - " ~ config.site_name -%}
+      {%- elif url == prefix -%}
+        {#- Section index page -#}
+        {%- set ns.title = section ~ " - " ~ config.site_name -%}
+      {%- else -%}
+        {%- set ns.title = name ~ " - " ~ section ~ " - " ~ config.site_name -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if page and url in ["", "/", "index.html"] -%}
+    {%- set ns.title = config.site_name ~ " project" -%}
+  {%- endif -%}
+  <title>{{ ns.title }}</title>
+{% endblock %}
