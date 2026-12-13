@@ -1,0 +1,89 @@
+name: Update devices
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-devices
+  cancel-in-progress: true
+
+jobs:
+  update-devices:
+    name: Update device firmware data
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create GitHub App token
+        id: app_token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.AR_APP_ID }}
+          private-key: ${{ secrets.AR_APP_KEY }}
+          repositories: docs-asusrouter
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+
+      # Each source runs on its own: one failing source does not stop the others.
+      # The output of every script goes into the pull request for the review
+      - name: Stock firmware
+        id: stock
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { echo "### Stock firmware"; echo '```'; } >> report.md
+          uv run python scripts/firmware_update.py 2>&1 | grep -v ': unchanged$' | tee -a report.md
+          echo '```' >> report.md
+
+      - name: Merlin and Gnuton
+        id: merlin
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { echo "### Merlin and Gnuton"; echo '```'; } >> report.md
+          uv run python scripts/merlin_update.py 2>&1 | tee -a report.md
+          echo '```' >> report.md
+
+      - name: End of life
+        id: eol
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { echo "### End of life"; echo '```'; } >> report.md
+          uv run python scripts/eol_update.py 2>&1 | tee -a report.md
+          echo '```' >> report.md
+
+      - name: Report failed sources
+        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.eol.outcome == 'failure'
+        run: |
+          {
+            echo "### Failed sources"
+            echo "- Stock firmware: ${{ steps.stock.outcome }}"
+            echo "- Merlin and Gnuton: ${{ steps.merlin.outcome }}"
+            echo "- End of life: ${{ steps.eol.outcome }}"
+          } >> report.md
+          echo "::warning::A source failed, see the step log"
+
+      - name: Create (update) Pull Request if changes
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          sign-commits: true
+          commit-message: "🤖 Update device firmware data"
+          branch: "bot-devices-update"
+          add-paths: devices
+          title: "Update device firmware data"
+          body-path: report.md
+          author: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
+          committer: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
+          delete-branch: true
