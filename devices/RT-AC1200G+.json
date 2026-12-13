@@ -1,0 +1,62 @@
+{
+  "slug": "RT-AC1200G+",
+  "model": "RT-AC1200G+",
+  "hardware": "",
+  "name": "RT-AC1200G+",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "382_52272"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rtac1200g/",
+    "amazon": "https://link.amazon/B0c4Z8NoJ"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52272",
+      "latest_date": "2020-06-29",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {},
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {},
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

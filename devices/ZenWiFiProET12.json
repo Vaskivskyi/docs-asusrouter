@@ -1,0 +1,225 @@
+{
+  "slug": "ZenWiFiProET12",
+  "model": "ZenWiFi Pro ET12",
+  "hardware": "",
+  "name": "ZenWiFi Pro ET12",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "axe",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "388_23013"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-pro-et12/",
+    "amazon": "https://link.amazon/B0cvPjXw3"
+  },
+  "support": {
+    "stock": {
+      "eol": "eu",
+      "latest": "102_37458",
+      "latest_date": "2026-10-21",
+      "stable": [
+        386,
+        388,
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "wifi": {
+      "2ghz": {
+        "speed": 1148,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "1024 QAM"
+      },
+      "5ghz": {
+        "speed": 4804,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "1024 QAM"
+      },
+      "6ghz": {
+        "speed": 4804,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.0",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 1,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {
+        "2500": 1
+      },
+      "lan": {
+        "2500": 1,
+        "1000": 2
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "power",
+      "status"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 10
+    },
+    "dimensions": {
+      "length": 115,
+      "width": 115,
+      "height": 241,
+      "units": "mm",
+      "weight": 1500,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "19 V, 2.37 A",
+        "19.5 V, 2.31 A"
+      ]
+    },
+    "segment": "AXE11000"
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap",
+      "repeater",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true
+    },
+    "guest_network": {
+      "networks": 9
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": true,
+      "monitor": true,
+      "analyzer": true
+    },
+    "lan": {
+      "igmp": true,
+      "iptv": true,
+      "aggregation": true,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "aggregation": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true,
+      "u_beam": true,
+      "e_beam": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "game": [],
+    "administration": [
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ]
+  }
+}

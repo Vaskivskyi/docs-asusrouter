@@ -1,0 +1,82 @@
+{
+  "slug": "RT-AC87U",
+  "model": "RT-AC87U",
+  "hardware": "",
+  "name": "RT-AC87U",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": [
+      "384.13_10"
+    ]
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac87u/",
+    "amazon": "https://link.amazon/B04RZuC2w"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52545",
+      "latest_date": "2021-05-18",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": true,
+      "latest": "384.13_10",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [
+        384
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 600
+      },
+      "5ghz": {
+        "speed": 1734
+      }
+    },
+    "cpu": {
+      "cores": 2,
+      "frequency": "1.0",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {
+    "wan": {
+      "dual": true
+    }
+  }
+}

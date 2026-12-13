@@ -1,0 +1,218 @@
+{
+  "slug": "RT-AX3000E",
+  "model": "RT-AX3000E",
+  "hardware": "",
+  "name": "RT-AX3000E",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/routers/wifi-6/rt-ax3000e/",
+    "amazon": "https://link.amazon/B03bWwY6p"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "388_34142",
+      "latest_date": "2026-10-22",
+      "stable": [
+        388
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX3000",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 2402,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 2,
+      "frequency": "1.3",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 3
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "status"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 4,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 261,
+      "width": 156,
+      "height": 46,
+      "units": "mm",
+      "weight": 353,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 1 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "repeater",
+      "media_bridge",
+      "ap",
+      "aimesh",
+      "router"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true
+    },
+    "guest_network": true,
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "open": true,
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn"
+      ],
+      "instant_guard": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "limiter": true
+      },
+      "qos": true,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ]
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": true,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "dual": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "u_beam": true,
+      "e_beam": true,
+      "ofdma": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

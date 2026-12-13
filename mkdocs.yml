@@ -1,0 +1,200 @@
+site_name: AsusRouter
+site_description: >-
+  Monitor and control your ASUSWRT-powered router from a Python environment
+  or from Home Assistant
+site_url: https://asusrouter.vaskivskyi.com/
+site_author: Yevhenii Vaskivskyi
+
+# Source / edit links.
+# repo_url points at the docs source so "edit this page" works.
+repo_url: https://github.com/Vaskivskyi/docs-asusrouter
+repo_name: Vaskivskyi/docs-asusrouter
+edit_uri: edit/main/docs/
+
+copyright: >-
+  AsusRouter is an independent project, not affiliated with ASUSTek Computer Inc.
+  &mdash; a part of
+  <a href="https://onesimpleproject.com" target="_blank">One Simple Project</a>
+
+docs_dir: docs
+site_dir: dist
+use_directory_urls: true
+# Release files, the roadmap and device data live outside docs/: rebuild when they change
+watch:
+  - changelog
+  - roadmap.yml
+  - devices
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  logo: logo.svg
+  favicon: icon.svg
+  # Fonts are self-hosted in docs/assets/fonts.css: no Google Fonts request
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.action.edit
+    - content.code.copy
+    - content.tooltips
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - assets/fonts.css
+  - assets/extra.css
+
+extra_javascript:
+  - assets/repo-stats.js
+  - assets/lightbox.js
+  - assets/nav-groups.js
+  - assets/devices-list.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - device_count
+  - changelog
+  - roadmap
+  - devices
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+      slugify: !!python/name:vuepress_compat.vuepress_slugify
+
+plugins:
+  - search
+  - awesome-nav
+  - git-revision-date-localized:
+      enable_creation_date: false
+      type: date
+      fallback_to_build_date: true
+  - redirects:
+      redirect_maps:
+        # VuePress auto section indexes
+        guide/index.md: integration/i0/getting-started.md
+        library/tools/index.md: library/v1/tools/security.md
+        library/modules/endpoint/index.md: library/v1/modules/endpoint/devicemap.md
+        # Device pages without a spec, duplicates of generated pages
+        devices/ASUSZenWiFiProET12.md: devices/ZenWiFiProET12.md
+        devices/ASUSZenWiFiProXT12.md: devices/ZenWiFiProXT12.md
+        devices/ZenWiFiAXXD4S.md: devices/ZenWiFiXD4S.md
+        # Changelogs, moved
+        log/index.md: changelog/library.md
+        # Changelog overview, replaced by the roadmap
+        changelog/index.md: changelog/library.md
+        log/integration.md: changelog/integration.md
+        log/library.md: changelog/library.md
+        # Integration 0.x and library v1 pages, moved
+        features/index.md: integration/i0/features/README.md
+        features/aimesh.md: integration/i0/features/aimesh.md
+        features/connected-devices.md: integration/i0/features/connected-devices.md
+        features/cpu.md: integration/i0/features/cpu.md
+        features/guest-wlan.md: integration/i0/features/guest-wlan.md
+        features/led.md: integration/i0/features/led.md
+        features/load-average.md: integration/i0/features/load-average.md
+        features/main.md: integration/i0/features/main.md
+        features/network.md: integration/i0/features/network.md
+        features/openvpn.md: integration/i0/features/openvpn.md
+        features/parental-control.md: integration/i0/features/parental-control.md
+        features/port-forwarding.md: integration/i0/features/port-forwarding.md
+        features/ports.md: integration/i0/features/ports.md
+        features/ram.md: integration/i0/features/ram.md
+        features/temperature.md: integration/i0/features/temperature.md
+        features/wan.md: integration/i0/features/wan.md
+        features/wireguard.md: integration/i0/features/wireguard.md
+        features/wlan.md: integration/i0/features/wlan.md
+        guide/configuration/index.md: integration/i0/configuration/README.md
+        guide/configuration/events.md: integration/i0/configuration/events.md
+        guide/configuration/network-interfaces.md: integration/i0/configuration/network-interfaces.md
+        guide/configuration/operation-mode.md: integration/i0/configuration/operation-mode.md
+        guide/configuration/security.md: integration/i0/configuration/security.md
+        guide/configuration/time-constants.md: integration/i0/configuration/time-constants.md
+        guide/faq/index.md: integration/i0/faq.md
+        guide/getting-started/index.md: integration/i0/getting-started.md
+        guide/how-to/index.md: integration/i0/how-to/README.md
+        guide/how-to/automations.md: integration/i0/how-to/automations.md
+        library/config.md: library/v1/config.md
+        library/connection_config.md: library/v1/connection_config.md
+        library/modules/color.md: library/v1/modules/color.md
+        library/modules/endpoint/devicemap.md: library/v1/modules/endpoint/devicemap.md
+        library/modules/endpoint/temperature.md: library/v1/modules/endpoint/temperature.md
+        library/tools/security.md: library/v1/tools/security.md
+
+extra:
+  generator: false
+  # Menu sections shown as a dropdown of their pages
+  dropdown_tabs:
+    - Project
+  # Repositories in the header, with release, stars and forks
+  repositories:
+    - name: Vaskivskyi/asusrouter
+      label: Library
+    - name: Vaskivskyi/ha-asusrouter
+      label: HA integration
+  analytics:
+    provider: google
+    property: G-DFHSWJ3ELB
+  # Google Analytics loads only after consent
+  consent:
+    title: Cookie consent
+    description: >-
+      With your consent, this website uses Google Analytics cookies to see
+      how the documentation is used and to improve it. See
+      <a href="/legal/#this-website">Legal</a> for details.
+    actions:
+      - accept
+      - reject
+      - manage
+  social:
+    - icon: fontawesome/solid/mug-hot
+      link: support/
+      name: Support the project
+      label: Support
+    - icon: fontawesome/solid/scale-balanced
+      link: legal/
+      name: Legal
+      label: Legal
+
+validation:
+  omitted_files: info
+  absolute_links: relative_to_docs
+  unrecognized_links: warn
+  anchors: warn
+  nav:
+    omitted_files: info
+    not_found: warn

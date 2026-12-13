@@ -1,0 +1,114 @@
+{
+  "slug": "RP-BE58",
+  "model": "RP-BE58",
+  "name": "RP-BE58",
+  "type": "extender",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "be",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/range-extenders/all-series/rp-be58/",
+    "amazon": "https://link.amazon/B0c45qhVY"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_37908",
+      "latest_date": "2026-10-20",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BE3600",
+    "wifi": {
+      "2ghz": {
+        "speed": 688,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      },
+      "5ghz": {
+        "speed": 2882,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      }
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "1000": 1
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "status"
+    ],
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 2
+    },
+    "dimensions": {
+      "length": 150,
+      "width": 72,
+      "height": 87,
+      "units": "mm",
+      "weight": 224,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "reset",
+      "wps"
+    ],
+    "aura": false
+  },
+  "features": {
+    "modes": [
+      "extender",
+      "ap",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": false,
+      "node": true
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true
+    }
+  }
+}

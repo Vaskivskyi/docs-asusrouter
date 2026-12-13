@@ -1,0 +1,226 @@
+{
+  "slug": "ZenWiFiXD6",
+  "model": "ZenWiFi XD6",
+  "hardware": "",
+  "name": "ZenWiFi XD6",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "388_21380"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-xd6/",
+    "amazon": "https://link.amazon/B09tOARTE"
+  },
+  "support": {
+    "stock": {
+      "eol": "eu",
+      "latest": "388_25573",
+      "latest_date": "2026-10-22",
+      "stable": [
+        386,
+        388
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX5400",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 4804,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 3,
+      "frequency": "1.5",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 3
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 6
+    },
+    "dimensions": {
+      "length": 126.4,
+      "width": 59.05,
+      "height": 129.7,
+      "units": "mm",
+      "weight": 435,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 2 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "extender",
+      "ap",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true
+    },
+    "guest_network": {
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {},
+      "wps": true,
+      "lets_encrypt": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": 32,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "dual": true,
+      "forwarding": 64,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "u_beam": true,
+      "e_beam": true,
+      "ofdma": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

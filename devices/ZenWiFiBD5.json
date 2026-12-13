@@ -1,0 +1,224 @@
+{
+  "slug": "ZenWiFiBD5",
+  "model": "ZenWiFi BD5",
+  "hardware": "",
+  "name": "ZenWiFi BD5",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "be",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bd5/",
+    "amazon": "https://link.amazon/B04z55YZs"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_58552",
+      "latest_date": "2026-12-11",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BE5000",
+    "wifi": {
+      "2ghz": {
+        "speed": 688,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 4323,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160,
+          240
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "1.5",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {},
+      "wanlan": {
+        "2500": 1
+      },
+      "usb": {}
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 4
+    },
+    "dimensions": {
+      "length": 140,
+      "width": 70,
+      "height": 140,
+      "units": "mm",
+      "weight": 0,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 1.5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "ap",
+      "aimesh",
+      "router"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "reward": true,
+      "safe_browsing": true
+    },
+    "guest_network": true,
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "instant_guard": true,
+      "fusion": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": true
+      },
+      "qos": true,
+      "monitor": true,
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": true,
+      "wol": true
+    },
+    "wan": {
+      "forwarding": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "mu_mimo": true,
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ],
+    "game": []
+  }
+}

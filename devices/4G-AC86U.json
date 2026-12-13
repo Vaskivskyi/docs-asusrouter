@@ -1,0 +1,217 @@
+{
+  "slug": "4G-AC86U",
+  "model": "4G-AC86U",
+  "hardware": "",
+  "name": "4G-AC86U",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/modem-routers/all-series/4g-ac86u/",
+    "amazon": "https://link.amazon/B0cRiLww3"
+  },
+  "support": {
+    "stock": {
+      "eol": "eu",
+      "latest": "382_41621",
+      "latest_date": "2022-12-02",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AC2600",
+    "wifi": {
+      "2ghz": {
+        "speed": 800
+      },
+      "5ghz": {
+        "speed": 1733
+      }
+    },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {},
+      "usb": {
+        "2.0": 1
+      }
+    },
+    "led": [
+      "power",
+      "wifi",
+      "wan",
+      "lan",
+      "usb"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 3,
+      "removable": false,
+      "internal": 3
+    },
+    "dimensions": {
+      "length": 242,
+      "width": 100,
+      "height": 325,
+      "units": "mm",
+      "weight": 797,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "",
+      "output": []
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "ap"
+    ],
+    "parental_control": {
+      "internet_schedule": true,
+      "profiles": 16,
+      "content": 16
+    },
+    "guest_network": {
+      "time_limit": true
+    },
+    "firewall": true,
+    "security": {
+      "wifi": {},
+      "wps": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": 32,
+      "monitor": [
+        "real_time",
+        "wired"
+      ],
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "forwarding": 64,
+      "triggering": 32,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "pptp",
+        "l2tp",
+        "ipsec",
+        "rtsp",
+        "h323",
+        "sip",
+        "pppoe_relay"
+      ]
+    },
+    "wifi": {
+      "mu_mimo": true,
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "u_beam": true,
+      "e_beam": true
+    },
+    "usb": {
+      "fs": [
+        "fat16",
+        "fat32",
+        "ext2",
+        "ext3",
+        "ext4"
+      ],
+      "hdd_hibernation": true,
+      "safe_remove": true,
+      "aicloud": true,
+      "download_master": true,
+      "aidisk": true,
+      "media_server": true,
+      "time_machine": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "slug": "RT-AX55",
+  "model": "RT-AX55",
+  "hardware": "",
+  "name": "RT-AX55",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "386_50410",
+      "386_52041"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/all-series/rt-ax55/",
+    "amazon": "https://link.amazon/B0iKgUSlD"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "386_53370",
+      "latest_date": "2026-09-04",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX1800",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 1201,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "1.5",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "power",
+      "2ghz",
+      "5ghz",
+      "lan",
+      "wan"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 4,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 235,
+      "width": 145,
+      "height": 210,
+      "units": "mm",
+      "weight": 374,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 1 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "ap",
+      "aimesh",
+      "media_bridge",
+      "repeater",
+      "router"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true
+    },
+    "guest_network": true,
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "open": true,
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": {
+        "limiter": true
+      },
+      "qos": true,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ]
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": true,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "dual": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "u_beam": true,
+      "e_beam": true,
+      "ofdma": true
+    },
+    "aiprotection": {
+      "pro": false,
+      "malicious_sites": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

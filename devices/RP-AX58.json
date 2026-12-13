@@ -1,0 +1,127 @@
+{
+  "slug": "RP-AX58",
+  "model": "RP-AX58",
+  "hardware": "",
+  "name": "RP-AX58",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "type": "extender",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/range-extenders/all-series/rp-ax58/",
+    "amazon": "https://link.amazon/B0663MJpn"
+  },
+  "support": {
+    "stock": {
+      "eol": "eu",
+      "latest": "388_24694",
+      "latest_date": "2024-12-09",
+      "stable": [
+        388
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX3000",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      },
+      "5ghz": {
+        "speed": 2402,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      }
+    },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {
+        "1000": 1
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 2
+    },
+    "dimensions": {
+      "length": 150,
+      "width": 72,
+      "height": 87,
+      "units": "mm",
+      "weight": 190,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "reset",
+      "wps"
+    ],
+    "power": {
+      "input": "",
+      "output": []
+    }
+  },
+  "features": {
+    "modes": [
+      "extender",
+      "ap",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": false,
+      "node": true
+    },
+    "firewall": false,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true
+    },
+    "game": []
+  }
+}

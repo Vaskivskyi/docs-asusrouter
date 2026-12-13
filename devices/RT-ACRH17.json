@@ -1,0 +1,101 @@
+{
+  "slug": "RT-ACRH17",
+  "model": "RT-ACRH17",
+  "hardware": "",
+  "name": "RT-ACRH17",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "382_52517"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/us/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-acrh17/",
+    "amazon": "https://link.amazon/B0bmdvXYe"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52517",
+      "latest_date": "2021-05-19",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {},
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {},
+      "usb": {
+        "3.0": 1
+      }
+    },
+    "led": [],
+    "aura": false,
+    "antenna": {
+      "external": 3,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 0,
+      "width": 0,
+      "height": 0,
+      "units": "mm",
+      "weight": 0,
+      "weight_units": "g"
+    },
+    "buttons": [],
+    "power": {
+      "input": "",
+      "output": []
+    }
+  },
+  "features": {
+    "modes": [],
+    "firewall": false,
+    "security": {
+      "wifi": {}
+    },
+    "game": []
+  }
+}

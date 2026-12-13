@@ -1,0 +1,85 @@
+{
+  "slug": "RT-AC66U",
+  "model": "RT-AC66U",
+  "hardware": "",
+  "name": "RT-AC66U",
+  "model_alt": [
+    "RT-AC66R",
+    "RT-AC66W"
+  ],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": [
+      "380.70_0"
+    ]
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac66u/",
+    "amazon": "https://link.amazon/B0byVZpf6"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52745",
+      "latest_date": "2025-03-27",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": true,
+      "latest": "380.70",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [
+        380
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 450
+      },
+      "5ghz": {
+        "speed": 1300
+      }
+    },
+    "cpu": {
+      "cores": 1,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {
+    "wan": {
+      "dual": true
+    }
+  }
+}

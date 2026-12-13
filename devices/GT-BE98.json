@@ -1,0 +1,345 @@
+{
+  "slug": "GT-BE98",
+  "model": "GT-BE98",
+  "name": "ROG Rapture GT-BE98",
+  "model_alt": [
+    "GT-BE25000"
+  ],
+  "name_alt": [
+    "GT-BE98 Edition 20",
+    "GT-BE25000 Edition 20"
+  ],
+  "bundles": [],
+  "wifi": "be",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "102_34372"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://rog.asus.com/networking/rog-rapture-gt-be98-model/",
+    "amazon": "https://link.amazon/B0dirdIaI",
+    "asus_id": 22455
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_39574",
+      "latest_date": "2026-12-08",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "102.9_1-gnuton1",
+      "latest_date": "2026-11-19",
+      "latest_beta": "",
+      "stable": [
+        102
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": true,
+      "plan": true
+    }
+  },
+  "specs": {
+    "segment": "BE25000",
+    "wifi": {
+      "2ghz": {
+        "speed": 1376,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "5ghz2": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "6ghz": {
+        "speed": 11529,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160,
+          320
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.6",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 2,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "10000": 1,
+        "2500": 3,
+        "1000": 1
+      },
+      "wanlan": {
+        "10000": 1,
+        "2500": 1
+      },
+      "usb": {
+        "3.2 Gen 1": 1,
+        "2.0": 1
+      }
+    },
+    "led": [
+      "internet",
+      "lan_10g",
+      "lan_2500",
+      "6ghz",
+      "5ghz1",
+      "5ghz2",
+      "2ghz",
+      "power"
+    ],
+    "aura": true,
+    "antenna": {
+      "external": 8,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 350.41,
+      "width": 350.41,
+      "height": 220.6,
+      "units": "mm",
+      "weight": 2000,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch",
+      "led"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "19.5 V, 3.33 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap",
+      "repeater",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true,
+      "profiles": 64,
+      "content": 64
+    },
+    "guest_network": {
+      "networks": 5,
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "open": true,
+        "owe": true
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "ssh": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true,
+      "instant_guard": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": true,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "period": [
+          "day",
+          "week",
+          "month"
+        ],
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "iptv": true,
+      "aggregation": true,
+      "manual_ip": 128,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "dhcp",
+        "static",
+        "pppoe",
+        "pptp",
+        "l2tp"
+      ],
+      "dual": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "pptp",
+        "l2tp",
+        "ipsec",
+        "rtsp",
+        "h323",
+        "sip",
+        "pppoe_relay"
+      ],
+      "forwarding": 64,
+      "triggering": 32
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true,
+      "mu_mimo": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "fs": [
+        "hfs+",
+        "ntfs",
+        "vfat",
+        "ext2",
+        "ext3",
+        "ext4"
+      ],
+      "safe_remove": true,
+      "aicloud": true,
+      "download_master": true,
+      "aidisk": true,
+      "media_server": true,
+      "time_machine": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "pro": false,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "game": [
+      "game_boost",
+      "wtfast",
+      "rog_first",
+      "open_nat",
+      "gaming_port"
+    ],
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ]
+  }
+}

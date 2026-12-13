@@ -1,0 +1,258 @@
+{
+  "slug": "ZenWiFiAXHybrid(XP4)",
+  "model": "ZenWiFi XP4",
+  "hardware": "",
+  "name": "ZenWiFi AX Hybrid (XP4)",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-ax-hybrid-xp4/",
+    "amazon": "https://link.amazon/B0az4OzXA"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "386_47475",
+      "latest_date": "2024-12-06",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX1800",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 1201,
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "1.2",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 2
+      },
+      "wanlan": {},
+      "usb": {
+        "3.2 Gen 1": 1
+      }
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 4
+    },
+    "dimensions": {
+      "length": 148,
+      "width": 71,
+      "height": 208,
+      "units": "mm",
+      "weight": 665,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": []
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "extender",
+      "ap",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true,
+      "profiles": 16,
+      "content": 16
+    },
+    "guest_network": {
+      "networks_per_band": 6,
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn"
+      ],
+      "instant_guard": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": 32,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static",
+        "pptp",
+        "l2tp"
+      ],
+      "dual": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "forwarding": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "rtsp",
+        "h323",
+        "sip"
+      ]
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "u_beam": true,
+      "e_beam": true,
+      "ofdma": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "fs": [
+        "hfs+",
+        "ntfs",
+        "vfat",
+        "ext2",
+        "ext3",
+        "ext4"
+      ],
+      "safe_remove": true,
+      "aicloud": true,
+      "download_master": true,
+      "aidisk": true,
+      "media_server": true,
+      "time_machine": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

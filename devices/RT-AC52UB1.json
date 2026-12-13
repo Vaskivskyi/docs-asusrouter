@@ -1,0 +1,74 @@
+{
+  "slug": "RT-AC52UB1",
+  "model": "RT-AC52U B1",
+  "hardware": "",
+  "name": "RT-AC52U B1",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rtac52u_b1/",
+    "amazon": "https://link.amazon/B06pOlYz3"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "380_10931",
+      "latest_date": "2020-05-13",
+      "stable": [
+        380
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 300
+      },
+      "5ghz": {
+        "speed": 433
+      }
+    },
+    "cpu": {
+      "cores": 1,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 64,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "100": 1
+      },
+      "lan": {
+        "100": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

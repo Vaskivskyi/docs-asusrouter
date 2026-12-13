@@ -1,0 +1,204 @@
+{
+  "slug": "DSL-AC68U",
+  "model": "DSL-AC68U",
+  "hardware": "",
+  "name": "DSL-AC68U",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "386_47534",
+      "386_50117"
+    ],
+    "merlin": [
+      "386.4-gnuton2",
+      "386.7_2-gnuton1"
+    ]
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/modem-routers/all-series/dslac68u/",
+    "amazon": "https://link.amazon/B0eX2Yyzl"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "386_52006",
+      "latest_date": "2025-05-05",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "386.12_0-gnuton1",
+      "latest_date": "2024-04-04",
+      "latest_beta": "",
+      "stable": [
+        386
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": true,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AC1900",
+    "wifi": {
+      "2ghz": {
+        "speed": 600
+      },
+      "5ghz": {
+        "speed": 1300
+      }
+    },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {},
+      "usb": {
+        "3.0": 1
+      }
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 3,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 220,
+      "width": 160,
+      "height": 83.3,
+      "units": "mm",
+      "weight": 640,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power",
+      "wifi"
+    ],
+    "power": {
+      "input": "100–240 V, 50–60 Hz",
+      "output": [
+        "19 V, 1.75 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "profiles": 16,
+      "content": 16
+    },
+    "guest_network": {
+      "networks_per_band": 3,
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {},
+      "wps": true,
+      "ssh": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": 32,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "period": [
+          "day",
+          "week",
+          "month"
+        ],
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "forwarding": 64,
+      "triggering": 32,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "u_beam": true,
+      "e_beam": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "hdd_hibernation": true,
+      "safe_remove": true,
+      "aicloud": true,
+      "download_master": true,
+      "aidisk": true,
+      "media_server": true,
+      "time_machine": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "pro": false,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

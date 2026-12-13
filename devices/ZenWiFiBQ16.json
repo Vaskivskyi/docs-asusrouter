@@ -1,0 +1,283 @@
+{
+  "slug": "ZenWiFiBQ16",
+  "model": "ZenWiFi BQ16",
+  "hardware": "",
+  "name": "ZenWiFi BQ16",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [
+    "BQ16 (W-1-PK)",
+    "BQ16 (W-2-PK)"
+  ],
+  "wifi": "be",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "388_24694",
+      "102_39265"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bq16/",
+    "amazon": "https://link.amazon/B06Si28mA"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_39442",
+      "latest_date": "2026-10-21",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BE25000",
+    "wifi": {
+      "2ghz": {
+        "speed": 1376,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM"
+      },
+      "5ghz": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM"
+      },
+      "5ghz2": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM"
+      },
+      "6ghz": {
+        "speed": 11529,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160,
+          320
+        ]
+      }
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 2,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "10000": 1,
+        "1000": 2
+      },
+      "wanlan": {
+        "10000": 1,
+        "1000": 1
+      },
+      "usb": {
+        "3.0": 1
+      }
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 12
+    },
+    "dimensions": {
+      "length": 214,
+      "width": 174.2,
+      "height": 72,
+      "units": "mm",
+      "weight": 1341,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "reset",
+      "wps",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "19.5 V, 3.5 A",
+        "12 V, 5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "reward": true,
+      "safe_browsing": true,
+      "profiles": 64,
+      "content": 64
+    },
+    "guest_network": {
+      "networks": 8,
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "ssh": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true,
+      "instant_guard": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": true,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "period": [
+          "day",
+          "week",
+          "month"
+        ],
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "aggregation": true,
+      "manual_ip": true,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "dual": true,
+      "usb_tethering": true,
+      "dmz": true,
+      "ddns": true,
+      "forwarding": 64,
+      "triggering": 32
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "ofdma": true,
+      "mu_mimo": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "hdd_hibernation": true,
+      "aicloud": true,
+      "download_master": true,
+      "aidisk": true,
+      "media_server": true,
+      "time_machine": true,
+      "samba": true,
+      "ftp": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "game": [],
+    "administration": [
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ]
+  }
+}

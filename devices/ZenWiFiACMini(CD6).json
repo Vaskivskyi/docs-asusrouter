@@ -1,0 +1,228 @@
+{
+  "slug": "ZenWiFiACMini(CD6)",
+  "model": "ZenWiFi CD6",
+  "hardware": "",
+  "name": "ZenWiFi AC Mini (CD6)",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "386_49693"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-ac-mini-cd6/",
+    "amazon": "https://link.amazon/B0hbP4lH2"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "386_49693",
+      "latest_date": "2022-07-21",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AC1500",
+    "wifi": {
+      "2ghz": {
+        "speed": 600,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        }
+      },
+      "5ghz": {
+        "speed": 867,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      }
+    },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": "QCN5502"
+    },
+    "flash": {
+      "capacity": 32,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 3
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 4
+    },
+    "dimensions": {
+      "length": 70,
+      "width": 70,
+      "height": 140,
+      "units": "mm",
+      "weight": 257,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 1 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "extender",
+      "ap",
+      "media_bridge"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true,
+      "profiles": 16,
+      "content": 16
+    },
+    "guest_network": {
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "qos": 32,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "aggregation": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "usb_tethering": true,
+      "forwarding": true,
+      "dmz": true,
+      "ddns": true,
+      "type": [
+        "pptp",
+        "l2tp",
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "triggering": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "u_beam": true,
+      "e_beam": true
+    },
+    "usb": {
+      "auto_tethering": true
+    },
+    "aiprotection": {
+      "pro": false,
+      "assessment": true,
+      "malicious_sites": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

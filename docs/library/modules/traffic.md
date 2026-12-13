@@ -1,0 +1,63 @@
+# Traffic
+
+`asusrouter.modules.traffic`
+
+Traffic of the router's links: WAN, wired, bridge, link aggregation, USB, WiFi bands and the AiMesh backhaul.
+
+## Sources
+
+| Source | Parameters | Returns |
+|---|---|---|
+| `ARTrafficSource` | `link`: one link. `target`: MAC address of one device. Keyword-only | `dict[ARTrafficLink, dict[ARMetricType, Any]]` |
+
+Without `link`, all links of the device are reported. Without `target`, the connected router is reported.
+
+`ARTrafficSource` merges two sources, which can also be fetched alone:
+
+| Source | Parameters | Returns |
+|---|---|---|
+| `ARTrafficAiMeshSource` | `link`, `target`, as above | WiFi bands, wired and backhaul links of any AiMesh device, with average and PHY speeds |
+| `ARTrafficInterfaceSource` | None | Byte counters and speeds of the interfaces of the connected router |
+
+Where both report a value, `ARTrafficSource` takes the one of `ARTrafficAiMeshSource`.
+
+`ARTrafficLink` is an `ARTrafficType` or an `ARWiFiBand`:
+
+| `ARTrafficType` | Description |
+|---|---|
+| `WAN` | WAN |
+| `USB` | USB WAN |
+| `WIRED` | Wired clients |
+| `BRIDGE` | LAN bridge |
+| `LACP1`, `LACP2` | Aggregated ports |
+| `LACP` | Both aggregated ports together |
+| `BACKHAUL` | AiMesh uplink of a node |
+
+## Data
+
+Each link is keyed by `ARMetricType` from `asusrouter.modules.common.metrics`:
+
+| `ARMetricType` | Description |
+|---|---|
+| `RX`, `TX` | Received and sent, bytes |
+| `RX_SPEED`, `TX_SPEED` | Current rate, bits/s |
+| `RX_SPEED_AVG`, `TX_SPEED_AVG` | Average rate, bits/s |
+| `PHY_RX_SPEED`, `PHY_TX_SPEED` | Physical link rate, bits/s |
+
+The traffic is read in two ways:
+
+- The router's interface counters give `RX`, `TX` and the rates computed from them. They are available for the connected router only, for every link except `BACKHAUL`. The rates are `0` on the first read and for reads less than a second apart
+- AiMesh measurements give the rates, averages and physical link rates of the WiFi bands, `WIRED` and `BACKHAUL`, for the router and each node. They require the `AIMESH` support flag
+
+When both report a link, the AiMesh rates are used.
+
+`traffic_paths(link)` returns the ways a link can be read, as `ARTrafficPath.INTERFACE` and `ARTrafficPath.AIMESH`. `TRAFFIC_METRICS` lists the metrics of each.
+
+```python
+from asusrouter.modules.common.metrics import ARMetricType
+from asusrouter.modules.traffic import ARTrafficSource, ARTrafficType
+
+source = ARTrafficSource(link=ARTrafficType.WAN)
+data = await router.async_fetch_data(source)
+print(data[source][ARTrafficType.WAN][ARMetricType.RX_SPEED])
+```

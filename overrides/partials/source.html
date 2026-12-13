@@ -1,0 +1,15 @@
+{#-
+  Repository links of the library and the integration, in the header and the mobile menu.
+  repo_url stays on the docs repository for "edit this page"; stats come from repo-stats.js
+-#}
+{% for repo in config.extra.repositories %}
+  <a href="https://github.com/{{ repo.name }}" title="{{ repo.label }} on GitHub" class="md-source ar-source" data-ar-repo="{{ repo.name }}">
+    <div class="md-source__icon md-icon">
+      {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </div>
+    <div class="md-source__repository">
+      {{ repo.label }}
+    </div>
+  </a>
+{% endfor %}

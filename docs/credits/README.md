@@ -1,61 +1,83 @@
+---
+title: Credits
+hide:
+  - navigation
+  - toc
+---
+
+<div class="ar-hero" markdown>
+
+<div class="ar-hero-logo ar-hero-icon" markdown>
+
+:fontawesome-solid-hand-holding-heart:
+
+</div>
+
+<div class="ar-hero-text" markdown>
+
 # Credits
 
-## AsusRouter integration and library
+Thank you to everyone who helps AsusRouter grow
+{ .ar-hero-headline }
 
-AsusRouter integration and library are developed and maintained by Yevhenii Vaskivskyi ([@Vaskivskyi](https://github.com/Vaskivskyi))
+Issue reports, tests of new versions and translations make it better with every release
+{ .ar-hero-tagline }
+
+</div>
+
+</div>
+
+<div class="ar-section" markdown>
+
+## Author
+
+The library, the Home Assistant integration and this documentation are developed and maintained by Yevhenii Vaskivskyi ([@Vaskivskyi](https://github.com/Vaskivskyi))
+
+</div>
+
+<div class="ar-section" markdown>
 
 ## Translations
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/cz.svg" height="20"> Czech
+These people translated the AsusRouter integration into their languages
 
-- [@pepe59](https://github.com/pepe59)
+| Language | Translators |
+|---|---|
+| ![](../flags/cz.svg){ .ar-flag } Czech | [@pepe59](https://github.com/pepe59) |
+| ![](../flags/nl.svg){ .ar-flag } Dutch | [@poudenes](https://github.com/poudenes) |
+| ![](../flags/gb.svg){ .ar-flag } English | [@Vaskivskyi](https://github.com/Vaskivskyi) |
+| ![](../flags/fr.svg){ .ar-flag } French | [@novisys](https://github.com/novisys) |
+| ![](../flags/de.svg){ .ar-flag } German | Felix Häberle ([@felixhaeberle](https://github.com/felixhaeberle)) |
+| ![](../flags/hu.svg){ .ar-flag } Hungarian | [@zsigus](https://github.com/zsigus) |
+| ![](../flags/pt.svg){ .ar-flag } Portuguese | Rui Melo ([@ViPeR5000](https://github.com/ViPeR5000)) |
+| ![](../flags/br.svg){ .ar-flag } Portuguese (Brazil) | Edward Firmo ([@edwardtfn](https://github.com/edwardtfn)), Leandro Issa ([@LeandroIssa](https://github.com/LeandroIssa)) |
+| ![](../flags/ru.svg){ .ar-flag } Russian | [@Kvasenok](https://github.com/Kvasenok) |
+| ![](../flags/sk.svg){ .ar-flag } Slovak | [@blavak68](https://github.com/blavak68) |
+| ![](../flags/es.svg){ .ar-flag } Spanish | Luis ([@Nyaran](https://github.com/Nyaran)), Edward Firmo ([@edwardtfn](https://github.com/edwardtfn)) |
+| ![](../flags/ua.svg){ .ar-flag } Ukrainian | [@Vaskivskyi](https://github.com/Vaskivskyi), Oleh Kravchuk ([@olegkrawchuk](https://github.com/olegkrawchuk)) |
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/nl.svg" height="20"> Dutch
+</div>
 
-- [@poudenes](https://github.com/poudenes)
+<div class="ar-section" markdown>
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/gb.svg" height="20"> English
+## Contributors
 
-- [@Vaskivskyi](https://github.com/Vaskivskyi)
+Code contributions are listed on GitHub for the [library](https://github.com/Vaskivskyi/asusrouter/graphs/contributors) and the [integration](https://github.com/Vaskivskyi/ha-asusrouter/graphs/contributors)
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/fr.svg" height="20"> French
+</div>
 
-- [@novisys](https://github.com/novisys)
+<div class="ar-section" markdown>
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/de.svg" height="20"> German
+## Thanks to
 
-- Felix Häberle ([@felixhaeberle](https://github.com/felixhaeberle))
+The first releases of the integration in April 2022 were influenced by the Home Assistant core integration [AsusWRT](https://www.home-assistant.io/integrations/asuswrt/) and [ollo69/ha_asuswrt_custom](https://github.com/ollo69/ha_asuswrt_custom). Thanks to their authors
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/hu.svg" height="20"> Hungarian
+</div>
 
-- [@zsigus](https://github.com/zsigus)
+<div class="ar-section" markdown>
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/pt.svg" height="20"> Portuguese
+## Open source
 
-- Rui Melo ([@ViPeR5000](https://github.com/ViPeR5000))
+Flags are from the [flag-icons](https://github.com/lipis/flag-icons) project. Fonts are [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License
 
-### <img src="https://asusrouter.vaskivskyi.com/flags/br.svg" height="20"> Portuguese (Brazil)
-
-- Edward Firmo ([@edwardtfn](https://github.com/edwardtfn))
-- Leandro Issa ([@LeandroIssa](https://github.com/LeandroIssa))
-
-### <img src="https://asusrouter.vaskivskyi.com/flags/ru.svg" height="20"> Russian
-
-- [@Kvasenok](https://github.com/Kvasenok)
-
-### <img src="https://asusrouter.vaskivskyi.com/flags/sk.svg" height="20"> Slovak
-
-- [@blavak68](https://github.com/blavak68)
-
-### <img src="https://asusrouter.vaskivskyi.com/flags/es.svg" height="20"> Spanish
-
-- Luis ([@Nyaran](https://github.com/Nyaran))
-
-### <img src="https://asusrouter.vaskivskyi.com/flags/ua.svg" height="20"> Ukrainian
-
-- [@Vaskivskyi](https://github.com/Vaskivskyi)
-- Oleh Kravchuk ([@olegkrawchuk](https://github.com/olegkrawchuk))
-
-## Usage of Open Source
-
-- Flags in the documentation are based on the [flag-icons](https://github.com/lipis/flag-icons) project.
+</div>

@@ -1,0 +1,37 @@
+# Configuration
+
+The integration has no options. Every entity is created from what the device reports, and every value is read every 30 seconds, firmware every 5 minutes. To change what is shown, enable or disable entities.
+
+## Connection settings
+
+**Settings** > **Devices & services** > **AsusRouter** > entry menu > **Reconfigure** changes the hostname, username, password, port and SSL setting. The new settings must reach the same device: a device with another serial number is refused.
+
+## Re-authentication
+
+When the device refuses the saved credentials (wrong credentials, CAPTCHA required, or the device requires a reset), the entry stops and Home Assistant asks for new credentials. Until they are entered, no login attempts are made.
+
+## Devices
+
+| Device | Created for |
+|---|---|
+| Router | The device of the entry, named by its model and alias, for example `GT-AX11000 Pro (Office)` |
+| AiMesh node | Every node of the mesh, connected to the router. See [AiMesh](features/aimesh.md) |
+| Client | Every client the device reports, connected to the router. See [Clients](features/clients.md) |
+| Monitored client | Every monitored client added to the entry. See [Monitored clients](features/monitored-clients.md) |
+| Service | WireGuard server, OpenVPN server and port forwarding. See [VPN](features/vpn.md) and [Port forwarding](features/port-forwarding.md) |
+
+### AiMesh nodes as own entries
+
+An AiMesh node can be added as its own entry, with its own address and credentials. That entry then serves the node, and the router entry stops creating most entities for it. The router entry keeps the AiMesh entities of the node and its Connected devices, see [AiMesh](features/aimesh.md) and [Clients](features/clients.md). Entities the router entry created for the node move to the new entry with their entity IDs and history.
+
+### Removing devices
+
+A node that left the mesh and a client the device no longer reports can be deleted from the device page. A client that belongs to a monitored client cannot be deleted until the monitored client is removed.
+
+## Monitored clients
+
+Clients can be grouped into monitored clients, each a device with every MAC address the client connects with. They are config subentries: **Settings** > **Devices & services** > **AsusRouter** > **Add monitored client**. See [Monitored clients](features/monitored-clients.md).
+
+## Diagnostics
+
+The diagnostics download of an entry contains the device model, firmware and the data read from the device. Identifiers such as MAC and IP addresses are masked. Hostname, credentials, serial numbers, names, SSIDs, usernames, passwords and keys are redacted.

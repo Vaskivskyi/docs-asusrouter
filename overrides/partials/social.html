@@ -1,0 +1,46 @@
+{#-
+  Theme social links with two changes: an optional text label next to the
+  icon, links within the site open in the same tab, and a cookie settings
+  link when cookie consent is configured
+-#}
+{% macro split_and_get(value, sep, index) %}
+  {%- if value.split is defined -%}
+    {%- set parts = value.split(sep) -%}
+  {%- else -%}
+    {%- set parts = value | split(sep) -%}
+  {%- endif -%}
+  {{- parts[index] -}}
+{% endmacro %}
+<div class="md-social">
+  {% for social in config.extra.social %}
+    {% set rel = "noopener" %}
+    {% if "mastodon" in social.icon %}
+      {% set rel = rel ~ " me" %}
+    {% endif %}
+    {% set title = social.name %}
+    {% if not title and "//" in social.link %}
+      {% set url = split_and_get(social.link, "//", 1) %}
+      {% set title = split_and_get(url, "/", 0) %}
+    {% endif %}
+    {% set class = "md-social__link" %}
+    {% if social.label %}
+      {% set class = class ~ " ar-social__link--label" %}
+    {% endif %}
+    {% if "//" in social.link %}
+      <a href="{{ social.link }}" target="_blank" rel="{{ rel }}" title="{{ title | e }}" class="{{ class }}">
+    {% else %}
+      <a href="{{ social.link | url }}" title="{{ title | e }}" class="{{ class }}">
+    {% endif %}
+      {% include ".icons/" ~ social.icon ~ ".svg" %}
+      {% if social.label %}
+        <span class="ar-social__label">{{ social.label }}</span>
+      {% endif %}
+    </a>
+  {% endfor %}
+  {% if config.extra.consent %}
+    <a href="#__consent" title="Cookie settings" class="md-social__link ar-social__link--label">
+      {% include ".icons/fontawesome/solid/cookie-bite.svg" %}
+      <span class="ar-social__label">Cookie settings</span>
+    </a>
+  {% endif %}
+</div>

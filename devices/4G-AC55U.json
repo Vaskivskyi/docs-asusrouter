@@ -1,0 +1,76 @@
+{
+  "slug": "4G-AC55U",
+  "model": "4G-AC55U",
+  "hardware": "",
+  "name": "4G-AC55U",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "380_8102"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/4g-ac55u/",
+    "amazon": "https://link.amazon/B0eQOrnF2"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "380_8102",
+      "latest_date": "2017-10-23",
+      "stable": [
+        380
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 300
+      },
+      "5ghz": {
+        "speed": 867
+      }
+    },
+    "cpu": {
+      "cores": 1,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

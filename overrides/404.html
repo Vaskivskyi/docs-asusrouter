@@ -1,0 +1,39 @@
+{#-
+  Not found page: served at any missing address, so links are from the site root
+-#}
+{% extends "main.html" %}
+
+{#- No sidebars: there is no page to navigate from -#}
+{% block site_nav %}{% endblock %}
+
+{% block content %}
+<div class="ar-hero">
+  <div class="ar-hero-logo ar-hero-icon">
+    <span class="twemoji">{% include ".icons/fontawesome/solid/signs-post.svg" %}</span>
+  </div>
+  <div class="ar-hero-text">
+    <h1>Page not found</h1>
+    <p class="ar-hero-headline">This page does not exist, or it has moved</p>
+    <p class="ar-hero-tagline">The documentation was reorganised, so older links may lead here. Search at the top of the page, or start from one of these</p>
+  </div>
+</div>
+
+<div class="ar-cards">
+  <div class="ar-card">
+    <p><a class="ar-card-header" href="/">Home</a></p>
+    <p class="ar-card-body">Overview of AsusRouter</p>
+  </div>
+  <div class="ar-card">
+    <p><a class="ar-card-header" href="/library/">Library</a></p>
+    <p class="ar-card-body">Python library documentation</p>
+  </div>
+  <div class="ar-card">
+    <p><a class="ar-card-header" href="/integration/">HA integration</a></p>
+    <p class="ar-card-body">Home Assistant integration documentation</p>
+  </div>
+  <div class="ar-card">
+    <p><a class="ar-card-header" href="/help/">Help</a></p>
+    <p class="ar-card-body">Where to ask questions and report issues</p>
+  </div>
+</div>
+{% endblock %}

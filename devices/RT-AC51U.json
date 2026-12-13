@@ -1,0 +1,76 @@
+{
+  "slug": "RT-AC51U",
+  "model": "RT-AC51U",
+  "hardware": "",
+  "name": "RT-AC51U",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "380_8591"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac51u/",
+    "amazon": "https://link.amazon/B040OJpkR"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "380_8591",
+      "latest_date": "2020-09-22",
+      "stable": [
+        380
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 300
+      },
+      "5ghz": {
+        "speed": 433
+      }
+    },
+    "cpu": {
+      "cores": 1,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 64,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "100": 1
+      },
+      "lan": {
+        "100": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

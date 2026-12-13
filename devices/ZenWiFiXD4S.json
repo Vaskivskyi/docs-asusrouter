@@ -1,0 +1,199 @@
+{
+  "slug": "ZenWiFiXD4S",
+  "model": "ZenWiFi XD4S",
+  "hardware": "",
+  "name": "ZenWiFi XD4S",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "expected",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-xd4s/",
+    "amazon": "https://link.amazon/B09d2T7lQ"
+  },
+  "support": {
+    "stock": {
+      "eol": "eu",
+      "latest": "386_69354",
+      "latest_date": "2026-11-27",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX1800",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      },
+      "5ghz": {
+        "speed": 1201,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        }
+      }
+    },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "1000": 1
+      },
+      "wanlan": {
+        "1000": 1
+      },
+      "usb": {}
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 2
+    },
+    "dimensions": {
+      "length": 90,
+      "width": 90,
+      "height": 85,
+      "units": "mm",
+      "weight": 307,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 1.5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true
+    },
+    "guest_network": {
+      "time_limit": true
+    },
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": {
+        "limiter": true
+      },
+      "qos": 32,
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ]
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "forwarding": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "ssid": "utf8"
+    },
+    "aiprotection": {
+      "pro": false,
+      "malicious_sites": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

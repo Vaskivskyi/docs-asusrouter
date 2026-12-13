@@ -1,0 +1,194 @@
+{
+  "slug": "4G-AX56",
+  "model": "4G-AX56",
+  "hardware": "",
+  "name": "4G-AX56",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/modem-routers/all-series/4g-ax56/",
+    "amazon": "https://link.amazon/B0fEYqzSk"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_45718",
+      "latest_date": "2024-08-23",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX1800",
+    "wifi": {
+      "2ghz": {
+        "speed": 574
+      },
+      "5ghz": {
+        "speed": 1201
+      }
+    },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "power",
+      "wifi",
+      "wan"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 242,
+      "width": 100,
+      "height": 325,
+      "units": "mm",
+      "weight": 513,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "reset",
+      "wps"
+    ],
+    "power": {
+      "input": "",
+      "output": []
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "ap"
+    ],
+    "parental_control": {
+      "internet_schedule": true
+    },
+    "guest_network": {
+      "time_limit": true
+    },
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ],
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ]
+      },
+      "wps": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn"
+      ],
+      "server": [
+        "pptp",
+        "openvpn"
+      ]
+    },
+    "traffic_control": {
+      "aqos": {
+        "limiter": true
+      },
+      "qos": true,
+      "monitor": [
+        "real_time",
+        "wired"
+      ]
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": 64,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "forwarding": true,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "pptp",
+        "l2tp",
+        "ipsec",
+        "rtsp",
+        "h323",
+        "sip",
+        "pppoe_relay"
+      ]
+    },
+    "wifi": {
+      "mu_mimo": true,
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "u_beam": true,
+      "e_beam": true
+    },
+    "aiprotection": {
+      "pro": false,
+      "assessment": true,
+      "malicious_sites": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log"
+    ],
+    "game": []
+  }
+}

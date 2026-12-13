@@ -1,0 +1,85 @@
+{
+  "slug": "RT-AC5300",
+  "model": "RT-AC5300",
+  "hardware": "",
+  "name": "RT-AC5300",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": [
+      "386.7_2"
+    ]
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac5300/",
+    "amazon": "https://link.amazon/B06LrTeDn"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "386_48439",
+      "latest_date": "2025-03-28",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": true,
+      "latest": "386.14_2",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [
+        386
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 1000
+      },
+      "5ghz": {
+        "speed": 2167
+      },
+      "5ghz2": {
+        "speed": 2167
+      }
+    },
+    "cpu": {
+      "cores": 2,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {
+    "wan": {
+      "dual": true
+    }
+  }
+}

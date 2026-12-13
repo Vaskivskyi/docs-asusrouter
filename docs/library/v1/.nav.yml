@@ -1,0 +1,6 @@
+nav:
+  - README.md
+  - Connection Configuration: connection_config.md
+  - Configuration: config.md
+  - Modules: modules
+  - Tools: tools

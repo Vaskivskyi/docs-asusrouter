@@ -1,0 +1,62 @@
+{
+  "slug": "RT-AX56UV2",
+  "model": "RT-AX56U V2",
+  "hardware": "V2",
+  "name": "RT-AX56U V2",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "386_52315"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ax56u_v2/",
+    "amazon": "https://link.amazon/B05GPZ4ck"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "386_53370",
+      "latest_date": "2026-09-04",
+      "stable": [
+        386
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {},
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {},
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

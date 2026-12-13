@@ -1,0 +1,247 @@
+{
+  "slug": "ZenWiFiBN12",
+  "model": "ZenWiFi BN12",
+  "hardware": "",
+  "name": "ZenWiFi BN12",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "bn",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bn12/",
+    "amazon": "https://link.amazon/B01e3QH3b"
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "stable": [],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 1376,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160,
+          240,
+          320
+        ]
+      },
+      "6ghz": {
+        "speed": 11529,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160,
+          240,
+          320
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.6",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 2,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "10000": 1,
+        "2500": 2
+      },
+      "wanlan": {
+        "10000": 1,
+        "2500": 1
+      },
+      "usb": {
+        "3.2 Gen 1": 1
+      }
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 8
+    },
+    "dimensions": {
+      "length": 173,
+      "width": 88,
+      "height": 218,
+      "units": "mm",
+      "weight": 1300,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "ap",
+      "aimesh",
+      "router"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "reward": true,
+      "safe_browsing": true
+    },
+    "guest_network": true,
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "instant_guard": true,
+      "fusion": true
+    },
+    "traffic_control": {
+      "aqoe": {
+        "monitor": true,
+        "limiter": true
+      },
+      "qos": true,
+      "monitor": true,
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "manual_ip": true,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "forwarding": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true
+    },
+    "wifi": {
+      "mu_mimo": true,
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true
+    },
+    "aiprotection": {
+      "pro": false,
+      "assessment": true,
+      "malicious_sites": true,
+      "ad_blocking": true,
+      "tracker_blocking": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ],
+    "game": []
+  }
+}

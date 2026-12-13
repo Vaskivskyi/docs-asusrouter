@@ -1,0 +1,90 @@
+# Clients
+
+`asusrouter.modules.clients`
+
+Devices known to the router: online clients with their current connection, and offline clients from the router's client database. The router itself, AiMesh nodes and the AI board are not listed.
+
+## Sources
+
+| Source | Parameters | Returns |
+|---|---|---|
+| `ARClientsSourceUniversal` | | `dict[MacAddress, ARClient]` |
+| `ARClientsCountSourceUniversal` | | `ARClientsCount` |
+| `ARClientsCountSource` | `target`: MAC address of one device | `ARClientsCount`, one node |
+
+## Data
+
+### `ARClient`
+
+| Field | Type | Description |
+|---|---|---|
+| `mac` | `MacAddress` | MAC address |
+| `online` | `bool` | Client online |
+| `name` | `str | None` | Name set on the router, otherwise the name the client reports |
+| `vendor` | `str | None` | Vendor |
+| `vendor_class` | `str | None` | DHCP vendor class |
+| `device_type` | `ARDeviceType` | Device type, as detected by the router |
+| `os_type` | `int | None` | OS type code, as reported by the router |
+| `bound_node` | `MacAddress | None` | AiMesh node the client is bound to |
+| `internet_mode` | `ARInternetMode` | `ALLOW`, `BLOCK` or `TIME` |
+| `parental_control` | `ARParentalControlType | None` | Parental control rule of the client. `None` without a rule |
+| `connection` | `ARClientConnection | None` | Current connection. `None` when offline |
+
+`internet_mode` is the effective mode: while parental control is turned off on the router, every client reports `ALLOW` whatever its rule.
+
+A client that disappears from the router's list is kept as offline, with `connection` set to `None`, for as long as the instance runs.
+
+### `ARClientConnection`
+
+| Field | Type | Description |
+|---|---|---|
+| `type` | `ARConnectionType` | `WIRED` or `WIRELESS` |
+| `ip` | `IpAddress | None` | IP address |
+| `ip_method` | `ARIPMethod` | `DHCP` or `MANUAL` |
+| `internet_access` | `bool | None` | Client has internet access |
+| `node` | `MacAddress | None` | Router or AiMesh node the client is connected to |
+| `ssid` | `Ssid | None` | Network name |
+| `security` | `ARWiFiAuth | None` | WiFi authentication method |
+| `guest` | `bool` | Connected to a guest network |
+| `sdn` | `ARNetworkType | None` | Network type the client is connected to |
+| `mlo` | `bool` | Multi-link connection |
+| `connected_since` | `datetime | None` | Start of the connection, UTC. For a wireless client without a stored start, derived from its current connection time |
+| `links` | `list[ARClientLink]` | Wireless links. One per radio for multi-link clients, empty for wired clients |
+
+### `ARClientLink`
+
+| Field | Type | Description |
+|---|---|---|
+| `frequency` | `ARWiFiFrequency` | Frequency |
+| `band` | `ARWiFiBand | None` | Band, when the router reports it |
+| `mac` | `MacAddress | None` | MAC address of the client on this link |
+| `rssi` | `int | None` | Signal strength, dBm |
+| `rx_speed` | `float | None` | Receive rate, bits/s |
+| `tx_speed` | `float | None` | Transmit rate, bits/s |
+| `connected_since` | `datetime | None` | Start of the link, UTC |
+
+### `ARClientsCount`
+
+| Field | Type | Description |
+|---|---|---|
+| `nodes` | `dict[MacAddress, int]` | Online clients of each node |
+| `total` | `int | None` | Sum of all nodes. `None` when no node is reported |
+
+The count is read from the router's diagnostics. When the `DIAGNOSTICS` support flag is `False`, or the diagnostics return nothing, it is counted from the client list.
+
+## Helpers
+
+| Function | Returns | Description |
+|---|---|---|
+| `active_link(connection)` | `ARClientLink | None` | Link with the highest transmit rate, then the strongest signal |
+| `summarize_clients(clients)` | `ARClientsSummary` | `guest`: number of online guest clients. `latest`: most recently connected client |
+| `summarize_client_group(clients, macs)` | `ARClientGroupState` | One state for several MAC addresses of the same device |
+
+`summarize_client_group` picks the active client of the group: wired before wireless, then the most recent connection. Its `parental_control` is the rule shared by all clients of the group, `None` when none has a rule, and `UNKNOWN` when they differ.
+
+```python
+from asusrouter.modules.clients import ARClientsSourceUniversal
+
+data = await router.async_fetch_data(ARClientsSourceUniversal)
+online = [client for client in data[ARClientsSourceUniversal].values() if client.online]
+```

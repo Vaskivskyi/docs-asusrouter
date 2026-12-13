@@ -1,0 +1,60 @@
+{
+  "slug": "RT-AC3200",
+  "model": "RT-AC3200",
+  "hardware": "",
+  "name": "RT-AC3200",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac3200/",
+    "amazon": "https://link.amazon/B01lbcOKb"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52651",
+      "latest_date": "2022-03-29",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": true,
+      "latest": "384.13_10",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [
+        384
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {},
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {},
+      "wanlan": {}
+    }
+  },
+  "features": {}
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "RT-AC58U",
+  "model": "RT-AC58U",
+  "hardware": "",
+  "name": "RT-AC58U",
+  "model_alt": [
+    "RT-ACRH13"
+  ],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac58u/",
+    "amazon": "https://link.amazon/B0aJLKfQ6"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52552",
+      "latest_date": "2025-03-28",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 400
+      },
+      "5ghz": {
+        "speed": 867
+      }
+    },
+    "cpu": {
+      "cores": 1,
+      "frequency": "717",
+      "frequency_units": "MHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

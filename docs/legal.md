@@ -1,58 +1,117 @@
-# Legal disclaimer
+---
+title: Legal
+hide:
+  - navigation
+  - toc
+---
+
+# Legal
 
 ## AsusRouter projects
 
-AsusRouter is a collection of open-source projects that aim to allow users to monitor and control their network devices using Python programming language and the Home Assistant ecosystem.
+AsusRouter is a collection of open-source projects to monitor and control network devices from Python and from Home Assistant. It is a free-time project of a single author. All parts are published under the Apache License 2.0:
 
-Currently, AsusRouter consists of the following parts:
+- Python library: [GitHub repository](https://github.com/Vaskivskyi/asusrouter) and [PyPI package](https://pypi.org/project/asusrouter/)
+- Home Assistant integration: [GitHub repository](https://github.com/Vaskivskyi/ha-asusrouter)
+- Python emulator: [GitHub repository](https://github.com/Vaskivskyi/asusrouter-emulator)
+- Documentation: [GitHub repository](https://github.com/Vaskivskyi/docs-asusrouter) and this website
 
-- Python library: [GitHub repo](https://github.com/Vaskivskyi/asusrouter) and [PyPI package](https://pypi.org/project/asusrouter/)
-- Home Assistant integration: [GitHub repo](https://github.com/Vaskivskyi/ha-asusrouter)
-- Python emulator: [GitHub repo](https://github.com/Vaskivskyi/asusrouter-emulator)
-- Documentation: [GitHub repo](https://github.com/Vaskivskyi/docs-asusrouter) and [Website](https://asusrouter.vaskivskyi.com/)
+## No affiliation and trademarks
 
-## Legal disclaimer
+AsusRouter (further, the Project) is not affiliated with, endorsed by or connected to ASUSTek Computer Inc., its subsidiaries or its affiliates (further, Asus). The Project uses the name "AsusRouter" only to describe its purpose clearly and has no intention to infringe on any trademarks or copyrights of Asus.
 
-AsusRouter (further referred to as the Project) is not affiliated with ASUSTek Computer Inc., its subsidiaries, or its affiliates, further referred to as Asus. The Project is not claiming any connection to Asus or its products.
+ASUS, ASUSWRT, AiMesh and ROG are trademarks of ASUSTek Computer Inc. Home Assistant is a trademark of the Open Home Foundation. All other trademarks belong to their respective owners.
 
-The Project uses the name “AsusRouter” for a better user experience and clarity of the project's purpose. The Project has no intention to infringe on any trademarks or copyrights of Asus.
+## No warranty
 
-<!-- Add a link to report legal issues -->
-<div align="center" style="font-size:x-large"><a href="https://github.com/Vaskivskyi/docs-asusrouter/issues/new" target="_blank">-=Report content issue=-</a></div>
+The Project is provided "as is", without warranty of any kind, as described in the Apache License 2.0. The Project can change the state and settings of your devices, for example restart a device, switch WiFi networks or change rules. You use these functions at your own risk. The author is not liable for any damage, data loss or service interruption that results from using the Project.
 
-## Device interactions
+## Data and privacy
 
-AsusRouter library code (further, Library) interacts with devices directly (without any 3rd-party intermediaries) using the available HTTP(S) APIs and protocols. Users are required to provide credentials to access the devices.
+### Library
 
-The Library allows users to collect data stored in the device's memory. This can include sensitive information. Sensitive information might contain (but is not limited to) user credentials, device serial numbers, MAC addresses (including the client devices) or any other information that can be used to identify the user or the device.
+The AsusRouter library (further, the Library) talks to devices directly, without any third-party service, over the HTTP(S) web panel API of the device. To do so, it needs the credentials of a web panel user, provided by the user.
 
-The Library does not store or share any sensitive information. If the data is stored, shared or processed by the user, the user is solely responsible for its safety.
+The Library reads data stored on the device. This data can include sensitive information, such as credentials, serial numbers, MAC and IP addresses of the device and its clients, hostnames or network names.
 
-<div align="center" style="font-size:x-large"><a href="https://github.com/Vaskivskyi/asusrouter/issues/new" target="_blank">-=Report data security issue=-</a></div>
+The Library does not store, send or share this data anywhere. Sensitive values are held in dedicated types and are masked in logs by default, see [Security](library/core/security.md). If the user stores, shares or processes the data, the user is solely responsible for it.
 
-AsusRouter integration for Home Assistant (further, Integration) uses the Library to interact with the devices. The Integration is designed to provide the user with the ability to monitor and control the devices using the Home Assistant ecosystem (further, HA). To use the Integration, the user is required to provide the Integration with the credentials to access the devices. The credentials are stored in the HA instance directly and cannot be accessed by the Integration without an explicit call from the HA instance.
+### Home Assistant integration
 
-When set up by the user, the Integration provides the HA instance with the following sensitive data: device serial number and MAC address(es), which is required to identify the device uniquely within the HA. During the operation, the Integration provides the HA with the data chosen by the user. The user can enable or disable separate types of data via the Integration configuration in HA. Any device data is stored in the HA instance database if defined by the user or the HA instance configuration.
+The AsusRouter integration for Home Assistant (further, the Integration) uses the Library to talk to the devices.
 
-<div align="center" style="font-size:x-large"><a href="https://github.com/Vaskivskyi/ha-asusrouter/issues/new" target="_blank">-=Report HA security issue=-</a></div>
+- The credentials are stored in the configuration entry of the Home Assistant instance. The Integration uses them only to log in to the device.
+- Devices are identified by their serial number. Clients are identified by their MAC address.
+- The data the Integration reads is provided to the Home Assistant instance as entities. The user decides which entities are enabled, and the Home Assistant configuration decides what is stored in its database.
+- Diagnostics downloaded from Home Assistant have credentials, serial numbers, MAC and IP addresses, hostnames, network names and other sensitive values masked or removed.
 
-## Device description
+The Integration does not send any data outside of the Home Assistant instance.
 
-The Project collects general device information (hardware and software specifications, available features, device images, etc.):
+### This website
 
-- from the devices available to the Project maintainers
-- from the user's reports and feedback, voluntarily provided to the Project
-- from the publicly available official Asus website and documentation
-- from other publicly available sources, including but not limited to news articles, online stores and forums
+This website is hosted on GitHub Pages. GitHub may log technical data of visits, such as IP addresses, as described in the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-The Project aims to provide the user with the most accurate and up-to-date information about the devices. However, the Project cannot guarantee the accuracy of the information provided.
+With your consent, this website uses Google Analytics to measure how the documentation is used. Google Analytics sets cookies and processes data about your visit, as described in the [Google Privacy Policy](https://policies.google.com/privacy). Without consent, Google Analytics is not loaded. You can change your choice at any time with **Cookie settings** at the bottom of every page.
 
-The Project is not responsible for any inaccuracies in the device description. Before making any decisions based on the information provided by the Project, the user is encouraged to verify the information from the official sources - each device page contains links to the official Asus website and documentation.
+The header of this website shows the latest release, stars and forks of the Project repositories. Your browser requests these directly from the GitHub API.
 
-<div align="center" style="font-size:x-large"><a href="https://github.com/Vaskivskyi/docs-asusrouter/issues/new" target="_blank">-=Report content issue=-</a></div>
+## Device information and affiliate links
 
-## Device emulation
+The Project collects general device information, such as hardware and software specifications, supported features and device images:
 
-AsusRouter Emulator (further, Emulator) is a Python project that aims to provide the user with the ability to test the Library and the Integration, as well as their own projects, without the need to have a real device. The Emulator is designed to mimic the behavior of the real device as closely as possible by providing similar data structures and responses. The Emulator does not store any sensitive information and uses randomized data based on the selected device model and firmware version. The accuracy of the Emulator is not guaranteed and might differ from the real device behavior.
+- from the devices available to the author
+- from reports voluntarily provided by users
+- from the official Asus website and documentation
+- from other public sources, including news articles, online stores and forums
 
-<div align="center" style="font-size:x-large"><a href="https://github.com/Vaskivskyi/asusrouter-emulator/issues/new" target="_blank">-=Report emulator issue=-</a></div>
+The Project cannot guarantee that this information is accurate or up to date. Before making decisions based on it, check the official sources: each device page links to the official Asus website.
+
+Device pages contain links to Amazon. As an Amazon Associate, the author earns from qualifying purchases made through these links. This does not change the price you pay and does not affect which devices are listed or how they are described.
+
+## Emulator
+
+The AsusRouter emulator (further, the Emulator) is a Python project to test the Library, the Integration and other projects without a real device. It mimics the data structures and responses of real devices. The Emulator does not store any sensitive information and uses randomized data based on the selected device model and firmware version. Its behaviour can differ from real devices.
+
+## Reporting
+
+Security issues must never be reported in public issues. Use the private security reports of the affected repository instead.
+
+<div class="ar-cards" markdown>
+
+<div class="ar-card" markdown>
+
+[Content issue](https://github.com/Vaskivskyi/docs-asusrouter/issues/new){ .ar-card-header }
+
+Wrong, outdated or infringing content on this website
+{ .ar-card-body }
+
+</div>
+
+<div class="ar-card" markdown>
+
+[Library security](https://github.com/Vaskivskyi/asusrouter/security/advisories/new){ .ar-card-header }
+
+Private report of a security issue in the Library
+{ .ar-card-body }
+
+</div>
+
+<div class="ar-card" markdown>
+
+[Integration security](https://github.com/Vaskivskyi/ha-asusrouter/security/advisories/new){ .ar-card-header }
+
+Private report of a security issue in the Integration
+{ .ar-card-body }
+
+</div>
+
+<div class="ar-card" markdown>
+
+[Emulator issue](https://github.com/Vaskivskyi/asusrouter-emulator/issues/new){ .ar-card-header }
+
+Any issue with the Emulator
+{ .ar-card-body }
+
+</div>
+
+</div>

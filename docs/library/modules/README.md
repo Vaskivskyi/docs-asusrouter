@@ -1,22 +1,60 @@
 # Modules
 
-## List of modules
+Each module under `asusrouter.modules` covers one domain of the device. A module provides sources to fetch data, see [Fetching data](../guides/data.md), and actions to change the device, see [Running actions](../guides/actions.md).
 
-> [!note]
-> The list of modules is still being updated. Please refer to the [source code](https://github.com/vaskivskyi/asusrouter) if some information is missing.
+## Device
 
-### [Aura](/library/modules/aura.md)
+| Module | Description |
+|---|---|
+| [Device](device.md) | Identity: model, firmware, MAC address, operation mode |
+| [Support](support.md) | Features the device supports |
+| [Firmware](firmware.md) | Installed firmware and available updates |
+| [Clock](clock.md) | Time on the device |
+| [Credentials](credentials.md) | Change the login of the router |
 
-Aura RGB lightning module. Aura is available on some (mostly ROG-branded) Asus routers. The module allows both read and write operations with the device.
+## System
 
-### [Color](/library/modules/color.md)
+| Module | Description |
+|---|---|
+| [System status](system-status.md) | CPU and RAM usage |
+| [Sysinfo](sysinfo.md) | Memory, load average, connections and wireless clients. Merlin only |
+| [Temperature](temperature.md) | Temperature sensors |
+| [Log](log.md) | System log, parsed into entries and events |
+| [Service](service.md) | Run services of the device directly |
 
-Color module allows processing and converting color values.
+## Network
 
-### [Endpoint](/library/modules/endpoint.md)
+| Module | Description |
+|---|---|
+| [AiMesh](aimesh.md) | AiMesh nodes and topology |
+| [Clients](clients.md) | Online and offline clients |
+| [WAN](wan.md) | WAN connections, dual WAN and WAN aggregation |
+| [DSL](dsl.md) | DSL line rates |
+| [WiFi](wifi.md) | Radios, one per band |
+| [Network](network.md) | WiFi networks: main, guest and SDN profiles |
+| [Ports](ports.md) | Ethernet and USB ports, cable diagnostics, USB devices |
+| [Traffic](traffic.md) | Traffic of WAN, wired, WiFi and backhaul links |
 
-Endpoint module allows reading data from different API endpoints of the router.
+## Services
 
-### [Firmware](/library/modules/firmware.md)
+| Module | Description |
+|---|---|
+| [VPN](vpn.md) | VPN servers and VPN client profiles |
+| [DDNS](ddns.md) | Dynamic DNS |
+| [Port forwarding](port-forwarding.md) | Port forwarding rules |
+| [Parental control](parental-control.md) | Time scheduling rules and internet block for all devices |
+| [Ping](ping.md) | Ping of configured targets |
+| [SpeedTest](speedtest.md) | Internet speed test |
 
-Firmware module allows processing, comparing and operating with firmware information of a device.
+## Hardware
+
+| Module | Description |
+|---|---|
+| [LED](led.md) | LEDs of the device |
+| [Aura](aura.md) | RGB lighting |
+
+## Raw access
+
+| Module | Description |
+|---|---|
+| [NVRAM](nvram.md) | NVRAM values, as stored on the device |

@@ -1,317 +1,66 @@
 # Aura
 
-## Description
+`asusrouter.modules.aura`
 
-**Source code:** `modules.aura.py` | **Import:** `asusrouter.modules.aura`
+RGB lighting of devices with Aura support, such as ROG and TUF models.
 
-This module allows working with Aura RGB lighting of a device in both read and write modes.
+## Sources
 
-### `AsusAura`
+| Source | Returns |
+|---|---|
+| `ARAuraSourceUniversal` | `dict[ARAuraField, Any]` |
 
-**Type:** `enum`
+## Data
 
-**Values:**
+| Field | Type | Description |
+|---|---|---|
+| `STATE` | `bool` | Lighting on |
+| `SCHEME` | `ARAuraScheme` | Active scheme |
+| `SCHEME_PREV` | `ARAuraScheme` | Scheme before the light was turned off |
+| `ZONES` | `int` | Number of lighting zones |
+| `COLORS` | `dict[ARAuraScheme, list[Color]]` | Stored colors of each scheme, one per zone |
+| `ZONE_COLORS` | `list[Color | None]` | Colors of the active scheme, one per zone. `None` for schemes without user colors |
+| `COLOR` | `Color` | Blend of the zone colors of the active scheme |
+| `BRIGHTNESS` | `int` | Highest zone brightness of the active scheme, `0`-`255` |
+| `NIGHT_MODE` | `bool` | Night mode on. Only on devices that support it |
 
-| Member      | Value  | Description               |
-| ----------- | ------ | ------------------------- |
-| `ON`        | `-1`   | Aura is on, generic value |
-| `OFF`       | `0`    | Aura is off               |
-| `GRADIENT`  | `1`    | Gradient mode             |
-| `STATIC`    | `2`    | Static mode               |
-| `BREATHING` | `3`    | Breathing mode            |
-| `EVOLUTION` | `4`    | Evolution mode            |
-| `RAINBOW`   | `5`    | Rainbow mode              |
-| `WAVE`      | `6`    | Wave mode                 |
-| `MARQUEE`   | `7`    | Marquee mode              |
-| `UNKNOWN`   | `-999` | Unknown mode              |
+`COLOR` and `BRIGHTNESS` are present only for schemes with user colors: `GRADIENT`, `STATIC`, `BREATHING` and `MARQUEE`.
 
-This enum provides a complete list of available Aura modes. It can be used by the general [`AsusRouter.async_set_state()`](/library/asusrouter.md#asusrouter) method to set the Aura mode.
+### `ARAuraScheme`
 
-### `AsusAuraColor`
+`OFF`, `GRADIENT`, `STATIC`, `BREATHING`, `EVOLUTION`, `RAINBOW`, `WAVE`, `MARQUEE`, `CUSTOM`, `BLINKING`. `ON` is used only in actions.
 
-**Type:** `enum`
+`CUSTOM` and `BLINKING` (shown for a short time, such as after setup) are read-only, listed in `AURA_READ_ONLY_SCHEMES`.
 
-This enum provides a complete list of Aura modes which support color setting. Includes: `GRADIENT`, `STATIC`, `BREATHING` and `MARQUEE`. It can be used in the same way as [`AsusAura`](#asusaura) enum.
+### `Color`
 
-### `DefaultAuraColor`
+`Color` from `asusrouter.tools.color` holds the hue as `red`, `green` and `blue` at full brightness, and the brightness separately. All values are `0`-`255`.
 
-**Type:** `enum`
+## Actions
 
-**Values:**
+### `ARAuraAction`
 
-| Member   | Value                      | Description     |
-| -------- | -------------------------- | --------------- |
-| `COLOR1` | `ColorRGBB((20, 0, 128))`  | Default color 1 |
-| `COLOR2` | `ColorRGBB((110, 0, 100))` | Default color 2 |
-| `COLOR3` | `ColorRGBB((128, 0, 80))`  | Default color 3 |
+| Argument | Type | Description |
+|---|---|---|
+| `scheme` | `ARAuraScheme | None` | Scheme to set. `ON` restores the previous scheme, `STATIC` when it is read-only or unknown. `OFF` turns the light off |
+| `color` | `Color | list[Color] | None` | One color, or a list applied to the zones in turn |
+| `brightness` | `int | None` | Brightness, `0`-`255` |
+| `zone` | `int | None` | Zone index from `0`. Without a zone, all zones are changed |
+| `night_mode` | `bool | None` | Turn night mode on or off |
 
-This enum provides a list of default Aura colors. Uses the [`ColorRGBB`](/library/modules/color.md#colorrgbb) class to represent colors.
-
-### DEFAULT_AURA_SCHEME
-
-```python
-DEFAULT_AURA_SCHEME: AsusAura = AsusAura.STATIC
-```
-
-### DEFAULT_COLOR_PATTERN
+Arguments left as `None` keep their current value. Zone brightness is kept when only the color changes.
 
 ```python
-DEFAULT_COLOR_PATTERN: tuple[DefaultAuraColor] = (
-    DefaultAuraColor.COLOR1,
-    DefaultAuraColor.COLOR2,
-    DefaultAuraColor.COLOR3,
-    DefaultAuraColor.COLOR2
+from asusrouter.modules.aura import ARAuraAction, ARAuraScheme
+from asusrouter.tools.color import Color
+
+await router.async_run_action(
+    ARAuraAction(scheme=ARAuraScheme.STATIC, color=Color(255, 0, 0))
 )
 ```
 
-### `get_default_aura_color()`
+An action without `scheme` never turns the light on. An action setting a read-only scheme, or an action without `scheme` while a read-only scheme is active, returns `success=False`. The action returns `success=True` only when the device confirms the change.
 
-**Type:** `function`
+## Support
 
-**Arguments:**
-
-```python
-zones: int
-```
-
-**Returns:** `tuple(ColorRGBB)`
-
-This function returns a tuple of default Aura colors based on the number of zones. The default colors extended to the number of zones from the [`DefaultAuraColor`](#defaultauracolor) enum.
-
-**Example:**
-
-```python
-colors = get_default_aura_color(3)
-# Output: (ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)), ColorRGBB((128, 0, 80)))
-colors = get_default_aura_color(2)
-# Output: (ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)))
-colors = get_default_aura_color(5)
-# Output: (ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)), ColorRGBB((128, 0, 80)),
-#           ColorRGBB((110, 0, 100)), ColorRGBB((20, 0, 128))
-```
-
-### `get_scheme_from_state()`
-
-**Type:** `function`
-
-**Arguments:**
-
-```python
-aura_state: dict[str, Any]
-```
-
-**Returns:** `AsusAura`
-
-This function returns an Aura scheme based on the provided data from the device in the format provided by the [`process_aura()`](#process_aura) function. Falls back to the [`DEFAULT_AURA_SCHEME`](#default_aura_scheme) if the scheme cannot be found in the provided data.
-
-**Example:**
-
-```python
-scheme = get_scheme_from_state({
-    "scheme": AsusAura.STATIC,
-})
-# Output: AsusAura.STATIC
-scheme = get_scheme_from_state({
-    "scheme_prev": AsusAura.RAINBOW,
-})
-# Output: AsusAura.RAINBOW
-scheme = get_scheme_from_state({
-    "scheme": 1,
-    "scheme_prev": 2,
-})
-# Output: AsusAura.GRADIENT
-```
-
-### `process_aura()`
-
-**Type:** `function`
-
-**Arguments:**
-
-```python
-data: dict[str, Any]
-```
-
-**Returns:** `dict[str, Any]`
-
-This function processes the provided data from the device and returns a dictionary of the Aura data.
-
-| Key                        | Type                        | Description                                                              |
-| -------------------------- | --------------------------- | ------------------------------------------------------------------------ |
-| `state`                    | `Optional[bool]`            | Aura is enabled / disabled. Set to `False` when `"scheme": AsusAura.OFF` |
-| `night_mode`               | `Optional[bool]`            | Night mode is enabled / disabled                                         |
-| `scheme`                   | [`AsusAura`](#asusaura)     | Current Aura scheme                                                      |
-| `scheme_prev`              | [`AsusAura`](#asusaura)     | Previous Aura scheme                                                     |
-| `zones`                    | `int`                       | Number of zones                                                          |
-| `effect`                   | `dict[int, ]`               | Aura schemes data                                                        |
-| `effect.{scheme}`          | `Optional[list[ColorRGBB]]` | Aura scheme colors of a specific scheme. `None` when color not supported |
-| `active`                   | `dict`                      | Active scheme data                                                       |
-| `active.color`             | `Optional[ColorRGBB]`       | Active scheme average color                                              |
-| `active.brightness`        | `Optional[int]`             | Active scheme brightness                                                 |
-| `active.{zone}.color`      | `Optional[ColorRGBB]`       | Single zone color of active scheme                                       |
-| `active.{zone}.brightness` | `Optional[int]`             | Single zone brightness of active scheme                                  |
-
-**Example:**
-
-```python
-data = {
-    "AllLED": 1,
-    "ledg_night_mode": "",
-    "ledg_scheme": 1,
-    "ledg_scheme_old": 2,
-    "ledg_rgb1": "20,0,128,128,20,0,0,128,20",
-    "ledg_rgb2": "20,0,128,128,20,0,0,128,20",
-    "ledg_rgb6": "",
-}
-result = process_aura(data)
-result
-# Output: {
-#     "state": True,
-#     "night_mode": None,
-#     "scheme": AsusAura.MARQUEE,
-#     "scheme_prev": AsusAura.STATIC,
-#     "zones": 3,
-#     "effect": {
-#         1: [ColorRGBB((20, 0, 128)), ColorRGBB((128, 20, 0)), ColorRGBB((0, 128, 20))],
-#         2: [ColorRGBB((20, 0, 128)), ColorRGBB((128, 20, 0)), ColorRGBB((0, 128, 20))],
-#         6: None,
-#     },
-#     "active": {
-#         "color": ColorRGBB((128, 128, 128), 128),
-#         "brightness": 128,
-#         1: {
-#             "color": ColorRGBB((20, 0, 128)),
-#             "brightness": 128,
-#         },
-#         2: {
-#             "color": ColorRGBB((128, 20, 0)),
-#             "brightness": 128,
-#         },
-#         3: {
-#             "color": ColorRGBB((0, 128, 20)),
-#             "brightness": 128,
-#         },
-#     },
-# }
-```
-
-### `set_brightness()`
-
-**Type:** `function`
-
-**Arguments:**
-
-```python
-colors: list[ColorRGBB]
-brightness: Optional[int]
-zone: Optional[int] = None
-```
-
-**Returns:** `None`
-
-This function sets the brightness of the provided colors to the specified value (if valid). The input list is directly modified.
-
-When the `zone` parameter is provided, the brightness is set only for the specified zone. Otherwise, the brightness is set for all zones.
-
-**Example:**
-
-```python
-colors = [ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)), ColorRGBB((128, 0, 80))]
-set_brightness(colors, 64)
-colors
-# Output: colors = [ColorRGBB((10, 0, 64)), ColorRGBB((55, 0, 50)), ColorRGBB((64, 0, 40)]
-colors = [ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)), ColorRGBB((128, 0, 80))]
-set_brightness(colors, 64, 1)
-colors
-# Output: colors = [ColorRGBB((20, 0, 128)), ColorRGBB((55, 0, 50)), ColorRGBB((128, 0, 80)]
-```
-
-### `set_color()`
-
-**Type:** `function`
-
-**Arguments:**
-
-```python
-colors: list[ColorRGBB]
-color_to_set: Optional[ColorRGB | list[ColorRGB]]
-zone: Optional[int] = None
-zones: Optional[int] = None
-```
-
-**Returns:** `None`
-
-This function sets the color of the provided list of colors to the specified value (if valid). The input list is directly modified.
-
-When the `zone` parameter is provided, the color is set only for the specified zone. Otherwise, the color is set for all zones.
-
-When the `zones` parameter is provided, the color can be set to any number of zones even if it exceeds the length of the input list.
-
-If the `color_to_set` parameter is a list, the colors are set in the order provided. If the list is shorter than the number of zones, colors are repeated from the beginning.
-
-**Example:**
-
-```python
-colors = [ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)), ColorRGBB((128, 0, 80))]
-set_color(colors, ColorRGB((128, 0, 0)))
-colors
-# Output: colors = [ColorRGBB((128, 0, 0)), ColorRGBB((128, 0, 0)), ColorRGBB((128, 0, 0)]
-colors = [ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100)), ColorRGBB((128, 0, 80))]
-set_color(colors, [ColorRGB((128, 0, 0)), ColorRGB((0, 128, 0))])
-colors
-# Output: colors = [ColorRGBB((128, 0, 0)), ColorRGBB((0, 128, 0)), ColorRGBB((128, 0, 0)]
-colors = [ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100))]
-set_color(colors, ColorRGB((128, 0, 0)), zone=1)
-colors
-# Output: colors = [ColorRGBB((20, 0, 128)), ColorRGBB((128, 0, 0)]
-colors = [ColorRGBB((20, 0, 128)), ColorRGBB((110, 0, 100))]
-set_color(colors, [ColorRGB((128, 0, 0)), ColorRGB((0, 128, 0))], zones=3)
-colors
-# Output: colors = [ColorRGBB((128, 0, 0)), ColorRGBB((0, 128, 0)), ColorRGBB((128, 0, 0)]
-```
-
-### `set_state()`
-
-> [!warning]
-> Direct usage of this function is not recommended. Use the general [`AsusRouter.async_set_state()`](/library/asusrouter.md#asusrouter-async-set-state) method instead.
-
-**Type:** `function`
-
-**Arguments:**
-
-```python
-callback: Callable[..., Awaitable[bool]]
-state: AsusAura
-**kwargs: Any
-```
-
-**Valid kwargs:**
-
-```python
-# Required
-identity: AsusDevice
-# Optional
-router_state: dict # {AsusData.AURA: AsusDataState}
-color: Optional[ColorRGB | list[ColorRGB]]
-brightness: Optional[int]
-zone: Optional[int]
-```
-
-**Returns:** `bool`
-
-This function sets the Aura state to the specified value using the provided callback function for communication with the device.
-
-It is recommended to use the general [`AsusRouter.async_set_state()`](/library/asusrouter.md#asusrouter-async-set-state) method to set the Aura state instead of calling this function directly to ensure proper communication with the correct device. The function will not be run without the `identity` parameter set to a correct (Aura-capable) [`AsusDevice`](/library/modules/identity.md#asusdevice) object.
-
-The colors will be set if the state supports it (see [`AsusAuraColor`](#asusauracolor) enum).
-
-The function will return `True` if the state was successfully set (and confirmed by the device) and `False` otherwise (regardless of whether the request was sent to the device or blocked inside the function).
-
-**Example:**
-
-```python
-# Initialize the router object
-router = AsusRouter(...)
-# Set the Aura state using the general (safe) method
-router.async_set_state(AsusAura.MARQUEE, color=ColorRGB((128, 0, 0)), brightness=64, zone=1)
-```
+The source and the action require the `AURA` support flag. On other devices the source returns `{}` and the action returns `success=False`. The number of zones is read from the device, with `AURA_CAPABILITIES` as a fallback. Night mode comes from `AURA_CAPABILITIES`.

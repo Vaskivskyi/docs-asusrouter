@@ -1,0 +1,76 @@
+{
+  "slug": "RT-N66U",
+  "model": "RT-N66U",
+  "hardware": "",
+  "name": "RT-N66U",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "n",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-n66w/",
+    "amazon": "https://link.amazon/B00p5Rs1x"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "382_52747",
+      "latest_date": "2025-04-16",
+      "stable": [
+        382
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": true,
+      "latest": "380.70",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [
+        380
+      ],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {
+      "2ghz": {
+        "speed": 450
+      },
+      "5ghz": {
+        "speed": 450
+      }
+    },
+    "cpu": {
+      "cores": 1,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

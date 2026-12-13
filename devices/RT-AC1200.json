@@ -1,0 +1,62 @@
+{
+  "slug": "RT-AC1200",
+  "model": "RT-AC1200",
+  "hardware": "",
+  "name": "RT-AC1200",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ac",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "380_10931"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/supportonly/rt-ac1200/",
+    "amazon": "https://link.amazon/B00PcdSR3"
+  },
+  "support": {
+    "stock": {
+      "eol": "global",
+      "latest": "380_10931",
+      "latest_date": "2020-05-18",
+      "stable": [
+        380
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {},
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": ""
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {},
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

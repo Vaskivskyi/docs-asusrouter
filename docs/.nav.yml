@@ -1,0 +1,39 @@
+nav:
+  - Home: README.md
+  - Library:
+      - Overview: library/README.md
+      - Getting started: library/getting-started.md
+      - Guides:
+          - Fetching data: library/guides/data.md
+          - Running actions: library/guides/actions.md
+          - Diagnostics: library/guides/diagnostics.md
+          - Migrating from v1: library/guides/migration.md
+      - Core:
+          - AsusRouter class: library/core/router.md
+          - Connection: library/core/connection.md
+          - Configuration: library/core/configuration.md
+          - Security: library/core/security.md
+          - Errors: library/core/errors.md
+      - Modules: library/modules
+      - Version 1: library/v1
+  - Integration:
+      - Overview: integration/README.md
+      - Installation: integration/installation.md
+      - Configuration: integration/configuration.md
+      - Features: integration/features
+      - FAQ: integration/faq.md
+      - Migrating from 0.x: integration/migration.md
+      - Version 0.x:
+          - Getting started: integration/i0/getting-started.md
+          - Configuration: integration/i0/configuration
+          - Features: integration/i0/features
+          - How To: integration/i0/how-to
+          - FAQ: integration/i0/faq.md
+  - Devices: devices
+  - Project:
+      - Roadmap: roadmap.md
+      - Library changelog: changelog/library.md
+      - Integration changelog: changelog/integration.md
+      - Credits: credits
+  - Help: help.md
+  - Support: support.md
