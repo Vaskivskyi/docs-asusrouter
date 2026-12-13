@@ -3,8 +3,8 @@
 Replaces ``{{ device <slug> }}`` in Markdown with the page of one device:
 header with support facts, gallery, hardware and software, and
 ``{{ device_list }}`` with the cards of all devices grouped by WiFi
-generation and product line, filtered and sorted by ``devices-list.js``. Data comes from ``devices/<slug>.json``, images from ``docs/devices/<slug>/``: ``main.png``,
-``ports-NNN.png`` and numbered ``NNN.png``. Values not in the data show as
+generation and product line, filtered and sorted by ``devices-list.js``. Data comes from ``devices/<slug>.json``, images from ``docs/devices/<slug>/``: ``main.webp``,
+``ports-NNN.webp`` and numbered ``NNN.webp``. Values not in the data show as
 "Not known". Wired in ``mkdocs.yml`` as a Markdown extension, with
 ``extensions/`` on ``PYTHONPATH``.
 """
@@ -352,9 +352,9 @@ def header(device: dict[str, Any]) -> list[str]:
         *device.get("bundles", []),
     ]
     lines = ['<div class="ar-device-head" markdown>', ""]
-    if (IMAGES / slug / "main.png").exists():
+    if (IMAGES / slug / "main.webp").exists():
         lines += [
-            f"[![{alt(device, 'main.png')}]({slug}/main.png)]({slug}/main.png)"
+            f"[![{alt(device, 'main.webp')}]({slug}/main.webp)]({slug}/main.webp)"
             "{ .ar-device-picture .ar-lightbox }",
             "",
         ]
@@ -401,7 +401,7 @@ def full_name(device: dict[str, Any]) -> str:
 
 def alt(device: dict[str, Any], picture: str) -> str:
     """Picture description from its file name."""
-    stem = picture.removesuffix(".png")
+    stem = picture.removesuffix(".webp")
     if stem == "main":
         return full_name(device)
     if stem.startswith("ports-"):
@@ -414,7 +414,7 @@ def strip(device: dict[str, Any], pattern: str, css: str) -> list[str]:
     """Row of pictures whose file names match, opening in the lightbox."""
     slug = device["slug"]
     folder = IMAGES / slug
-    files = sorted(p.name for p in folder.glob("*.png")) if folder.exists() else []
+    files = sorted(p.name for p in folder.glob("*.webp")) if folder.exists() else []
     pictures = [f for f in files if re.fullmatch(pattern, f)]
     if not pictures:
         return []
@@ -544,7 +544,7 @@ def speed(mbps: str) -> str:
 
 def gallery(device: dict[str, Any]) -> list[str]:
     """Numbered pictures under the header."""
-    return strip(device, r"\d+\.png", "ar-gallery")
+    return strip(device, r"\d+\.webp", "ar-gallery")
 
 
 def ports(device: dict[str, Any]) -> list[str]:
@@ -561,7 +561,7 @@ def ports(device: dict[str, Any]) -> list[str]:
             for rate, count in rates.items()
         ]
         items.append(card(icon, label, f"{total} port{'s' if total > 1 else ''}", details))
-    pictures = strip(device, r"ports-\d+\.png", "ar-port-pictures")
+    pictures = strip(device, r"ports-\d+\.webp", "ar-port-pictures")
     return section("Ports", [*(cards(items) or [UNKNOWN_HTML, ""]), *pictures])
 
 
@@ -937,9 +937,9 @@ def device_card(device: dict[str, Any]) -> str:
         + " ".join(f'{k}="{html.escape(v)}"' for k, v in attrs.items())
         + ">"
     ]
-    if (IMAGES / slug / "main.png").exists():
+    if (IMAGES / slug / "main.webp").exists():
         picture = (
-            f'<img src="{slug}/main.png" alt="{html.escape(full_name(device))}" '
+            f'<img src="{slug}/main.webp" alt="{html.escape(full_name(device))}" '
             'loading="lazy">'
         )
     else:
