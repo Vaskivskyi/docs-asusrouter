@@ -49,7 +49,7 @@ Events compare two reads: nothing fires for the state at startup, an empty or fa
 |---|---|
 | `event_type` | `new`, `connected` or `disconnected` |
 | `mac` | MAC address of the client |
-| `ip` | IP address of the client |
+| `ip_address` | IP address of the client |
 | `name` | Name of the client |
 | `connection_type` | `wired` or `wireless` |
 | `node` | MAC address of the AiMesh device the client connects to |

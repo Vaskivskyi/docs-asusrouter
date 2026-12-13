@@ -19,11 +19,11 @@ One switch and one state sensor per client unit. `{name}` is the profile name, t
 
 | Entity | Platform | Device | Enabled | Category | Description |
 |---|---|---|---|---|---|
-| `Server {unit}` | `switch` | OpenVPN server | No | Config | Turns the OpenVPN server unit on and off |
-| `Server {unit} state` | `sensor` | OpenVPN server | No | Diagnostic | State of the OpenVPN server unit |
-| Server | `switch` | WireGuard server | No | Config | Turns the WireGuard server on and off |
+| `{unit}` | `switch` | OpenVPN server | No | Config | Turns the OpenVPN server unit on and off |
+| `{unit} state` | `sensor` | OpenVPN server | No | Diagnostic | State of the OpenVPN server unit |
+| — | `switch` | WireGuard server | No | Config | Turns the WireGuard server on and off |
 
-The server entities sit on the "OpenVPN server" and "WireGuard server" service devices, linked to the router. One entity per server unit the router reports. A WireGuard server has no state sensor: it reports only the state of its peers.
+The server entities sit on the "OpenVPN server" and "WireGuard server" service devices, linked to the router, and named by them: for example `OpenVPN server 1`, `OpenVPN server 1 state` and `WireGuard server`. One entity per server unit the router reports. A WireGuard server has no state sensor: it reports only the state of its peers.
 
 ### Peers
 

@@ -6,8 +6,8 @@ Line rates of DSL routers. See the library [DSL](../../library/modules/dsl.md) m
 
 | Entity | Platform | Device | Enabled | Category | Description |
 |---|---|---|---|---|---|
-| DSL data rate down | `sensor` | Router | Yes | — | Download line rate, shown in kbit/s |
-| DSL data rate up | `sensor` | Router | Yes | — | Upload line rate, shown in kbit/s |
+| DSL download rate | `sensor` | Router | Yes | — | Download line rate, shown in kbit/s |
+| DSL upload rate | `sensor` | Router | Yes | — | Upload line rate, shown in kbit/s |
 
 Each entity is created only when the device reports its rate.
 
