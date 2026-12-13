@@ -38,6 +38,7 @@ ISSUES = {
 STATUS = {
     "confirmed": ("Confirmed", "Works for users", "good"),
     "expected": ("Expected", "Not yet confirmed by users", "warn"),
+    "not_supported": ("Not supported", "Does not work with AsusRouter", "bad"),
 }
 BANDS = {
     "2ghz": "2.4 GHz",
@@ -285,7 +286,7 @@ def firmware(support: dict[str, Any], merlin: bool) -> list[str]:
 
 def tested(device: dict[str, Any]) -> list[str]:
     """AsusRouter card: status with the firmware users tested."""
-    # Every listed device works: without a confirmation it is expected
+    # Without a status, a listed device is expected to work
     status, note, tone = STATUS[device.get("status") or "expected"]
     details = [note] if note else []
     for kind in ("stock", "merlin"):
@@ -319,12 +320,21 @@ def issues() -> list[str]:
     )
 
 
+def model_label(device: dict[str, Any], default: str = "") -> str:
+    """Model with its hardware version, unless the model already names it."""
+    model = device["model"]
+    hardware = device.get("hardware") or default
+    if not hardware or model.endswith(f" {hardware}"):
+        return model
+    return f"{model} {hardware}"
+
+
 def variants(device: dict[str, Any]) -> str:
     """Links to the other hardware versions sold under the same name."""
     links = []
     for slug in device.get("variants", []):
         other = json.loads((REGISTRY / f"{slug}.json").read_text(encoding="utf-8"))
-        label = " ".join(filter(None, (other["model"], other.get("hardware") or "V1")))
+        label = model_label(other, "V1")
         links.append(f"[{label}]({slug}.md)")
     return " · Other hardware version: " + ", ".join(links) if links else ""
 
@@ -333,7 +343,7 @@ def header(device: dict[str, Any]) -> list[str]:
     """Picture with name, model names and links; status cards below."""
     slug = device["slug"]
     title = device.get("name") or device["model"]
-    model = " ".join(filter(None, (device["model"], device.get("hardware"))))
+    model = model_label(device)
     # name_alt: same device under another name, e.g. a special edition box
     models = [
         model,
@@ -881,7 +891,8 @@ def tag(text: str, tone: str = "", title: str = "") -> str:
 def support_tags(device: dict[str, Any]) -> list[str]:
     """Badges: AsusRouter, Asus firmware, Merlin or Gnuton."""
     status = device.get("status") or "expected"
-    tags = [tag(f"AsusRouter {status}", STATUS[status][2], STATUS[status][1])]
+    label, note, tone = STATUS[status]
+    tags = [tag(f"AsusRouter {label.lower()}", tone, note)]
     eol = device["support"].get("stock", {}).get("eol")
     if eol == "eu":
         tags.append(tag("Asus EOL (EU)", "warn", "End of life in the EU"))

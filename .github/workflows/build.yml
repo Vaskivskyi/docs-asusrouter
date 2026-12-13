@@ -5,10 +5,6 @@ on:
     branches:
       - main
   pull_request:
-  # Library device list changed
-  repository_dispatch:
-    types:
-      - devices_update
 
 concurrency:
   group: ${{ github.ref }}
@@ -32,6 +28,11 @@ jobs:
           PYTHONPATH: extensions
         run: uv run zensical build --strict
 
+      - name: Add device list for the READMEs
+        env:
+          PYTHONPATH: extensions
+        run: uv run python scripts/devices_list.py
+
       - name: Add redirects from former .html URLs
         run: uv run python scripts/html_redirects.py
 
@@ -49,3 +50,23 @@ jobs:
           folder: dist
           single-commit: true
           clean: true
+
+      # The library README bot downloads the device list, the integration follows the library
+      - name: Create GitHub App token
+        if: github.ref == 'refs/heads/main'
+        id: app_token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.AR_APP_ID }}
+          private-key: ${{ secrets.AR_APP_KEY }}
+          repositories: asusrouter
+
+      - name: Notify asusrouter
+        if: github.ref == 'refs/heads/main'
+        uses: peter-evans/repository-dispatch@v4.0.1
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          repository: Vaskivskyi/asusrouter
+          event-type: devices_update
+          client-payload: |
+            {"repo":"${{ github.repository }}","sha":"${{ github.sha }}"}
