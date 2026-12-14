@@ -1,0 +1,34 @@
+library:
+  - changed-files:
+      - any-glob-to-any-file: "docs/library/**"
+      - any-glob-to-any-file: "changelog/library/**"
+integration:
+  - changed-files:
+      - any-glob-to-any-file: "docs/integration/**"
+      - any-glob-to-any-file: "changelog/integration/**"
+devices:
+  - changed-files:
+      - any-glob-to-any-file: "devices/**"
+      - any-glob-to-any-file: "docs/devices/**"
+design:
+  - changed-files:
+      - any-glob-to-any-file: "overrides/**"
+      - any-glob-to-any-file: "docs/assets/**"
+      - any-glob-to-any-file: "docs/*.svg"
+      - any-glob-to-any-file: "docs/*.png"
+general:
+  - changed-files:
+      - any-glob-to-any-file: "docs/*.md"
+      - any-glob-to-any-file: "docs/help/**"
+      - any-glob-to-any-file: "docs/credits/**"
+      - any-glob-to-any-file: "roadmap.yml"
+      - any-glob-to-any-file: "mkdocs.yml"
+      - any-glob-to-any-file: "extensions/**"
+      - any-glob-to-any-file: "scripts/**"
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: "uv.lock"
+      - any-glob-to-any-file: "pyproject.toml"
+github_actions:
+  - changed-files:
+      - any-glob-to-any-file: ".github/workflows/**"

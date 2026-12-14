@@ -1,0 +1,76 @@
+name: Auto Label
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issues:
+    types: [opened]
+
+concurrency:
+  group: auto-label-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  label-pr:
+    name: Label PR
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request_target'
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Generate bot token
+        id: bot-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.AR_APP_ID }}
+          private-key: ${{ secrets.AR_APP_KEY }}
+
+      - name: Assign maintainer
+        if: github.event.action == 'opened'
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ steps.bot-token.outputs.token }}
+          script: |
+            await github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              assignees: ['vaskivskyi'],
+            });
+
+      - name: Label by changed files
+        uses: actions/labeler@v7
+        with:
+          repo-token: ${{ steps.bot-token.outputs.token }}
+          sync-labels: true
+
+  assign-issue:
+    name: Assign Issue
+    runs-on: ubuntu-latest
+    if: github.event_name == 'issues'
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Generate bot token
+        id: bot-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.AR_APP_ID }}
+          private-key: ${{ secrets.AR_APP_KEY }}
+
+      - name: Assign maintainer
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ steps.bot-token.outputs.token }}
+          script: |
+            await github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              assignees: ['vaskivskyi'],
+            });
