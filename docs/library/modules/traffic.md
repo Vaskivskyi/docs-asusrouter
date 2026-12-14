@@ -47,6 +47,7 @@ Each link is keyed by `ARMetricType` from `asusrouter.modules.common.metrics`:
 The traffic is read in two ways:
 
 - The router's interface counters give `RX`, `TX` and the rates computed from them. They are available for the connected router only, for every link except `BACKHAUL`. The rates are `0` on the first read and for reads less than a second apart
+- On PPPoE, PPTP and L2TP the router counts the WAN twice, on the WAN port and on the PPP interface. Only the WAN port is used. While the connection restarts, `WAN` is left out of the result
 - AiMesh measurements give the rates, averages and physical link rates of the WiFi bands, `WIRED` and `BACKHAUL`, for the router and each node. They require the `AIMESH` support flag
 
 When both report a link, the AiMesh rates are used.
