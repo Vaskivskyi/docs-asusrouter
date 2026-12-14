@@ -14,21 +14,16 @@ One `Aura zone {zone}` light per zone the device reports, numbered from 1. Aura 
 
 ## States
 
-The `effect` attribute of the lights shows the active scheme:
+The `effect` attribute of the lights shows the active scheme. The effect list holds the effects the device can be set to: most devices use the first set, older devices (GT-AC2900, GT-AX11000, GT-AXE11000, GT-AXY16000) the second.
 
-| Effect | Can be set |
+| Devices | Effects |
 |---|---|
-| `gradient` | Yes |
-| `static` | Yes |
-| `breathing` | Yes |
-| `evolution` | Yes |
-| `rainbow` | Yes |
-| `wave` | Yes |
-| `marquee` | Yes |
-| `custom` | No |
-| `blinking` | No |
+| Most | `gradient`, `static`, `breathing`, `evolution`, `rainbow`, `wave`, `marquee` |
+| Older | `static`, `breathing`, `flash`, `color_cycle`, `rainbow`, `strobing`, `comet`, `wave`, `yoyo`, `starry_night`. `event` only on the GT-AC2900 |
 
 `custom` and `blinking` are read-only: they can be shown, but are not in the effect list.
+
+On older devices there is one zone, and color and brightness apply only to `static`, `breathing` and `flash`.
 
 ## Actions
 
@@ -39,5 +34,5 @@ The `effect` attribute of the lights shows the active scheme:
 
 ## Requirements
 
-- `AURA` support flag
+- `AURA` support flag, or `LEGACY` in `AURA_CAPABILITIES` on older devices
 - Aura night mode: night mode in `AURA_CAPABILITIES`
