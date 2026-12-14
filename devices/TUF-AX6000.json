@@ -74,7 +74,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "MT7986"
     },
     "flash": {
       "capacity": 256,

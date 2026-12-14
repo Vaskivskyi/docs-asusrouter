@@ -7,10 +7,12 @@
   "name_alt": [],
   "bundles": [],
   "wifi": "be",
-  "status": "expected",
+  "status": "confirmed",
   "tested": {
     "stock": [],
-    "merlin": []
+    "merlin": [
+      "102.7_0"
+    ]
   },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-be86u/",
@@ -72,7 +74,7 @@
       "cores": 4,
       "frequency": "2.6",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4916"
     },
     "flash": {
       "capacity": 256,

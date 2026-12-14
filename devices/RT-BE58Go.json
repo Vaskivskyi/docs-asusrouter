@@ -65,7 +65,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM6764"
     },
     "flash": {
       "capacity": 256,

@@ -93,7 +93,7 @@
       "cores": 3,
       "frequency": "1.7",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM6753"
     },
     "flash": {
       "capacity": 256,

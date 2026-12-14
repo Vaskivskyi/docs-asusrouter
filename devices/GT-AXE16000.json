@@ -9,11 +9,14 @@
   "status": "confirmed",
   "tested": {
     "stock": [
-      "388_21617"
+      "388_21617",
+      "388_24329"
     ],
     "merlin": [
       "388.7_beta1_rog",
-      "388.7_0_rog"
+      "388.7_0_rog",
+      "388.8_2_rog",
+      "102.8_4"
     ]
   },
   "links": {
@@ -113,7 +116,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4912"
     },
     "flash": {
       "capacity": 256,

@@ -14,9 +14,12 @@
   "status": "confirmed",
   "tested": {
     "stock": [
-      "102_34372"
+      "102_34372",
+      "102_39448"
     ],
-    "merlin": []
+    "merlin": [
+      "102.4_1-gnuton1_rog"
+    ]
   },
   "links": {
     "asus": "https://rog.asus.com/networking/rog-rapture-gt-be98-model/",
@@ -110,7 +113,7 @@
       "cores": 4,
       "frequency": "2.6",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4916"
     },
     "flash": {
       "capacity": 256,

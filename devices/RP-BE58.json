@@ -56,6 +56,12 @@
         }
       }
     },
+    "cpu": {
+      "cores": 0,
+      "frequency": "",
+      "frequency_units": "GHz",
+      "model": "BCM6764"
+    },
     "ports": {
       "wan": {},
       "lan": {

@@ -54,7 +54,7 @@
       "cores": 1,
       "frequency": "",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "QCA9558"
     },
     "flash": {},
     "ram": {

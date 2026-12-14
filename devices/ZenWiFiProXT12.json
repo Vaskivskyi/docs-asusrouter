@@ -11,6 +11,7 @@
   "tested": {
     "stock": [
       "388_22127",
+      "102_35186",
       "102_35254"
     ],
     "merlin": []
@@ -95,7 +96,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4912"
     },
     "flash": {
       "capacity": 256,

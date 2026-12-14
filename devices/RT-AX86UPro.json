@@ -12,7 +12,9 @@
     "stock": [
       "388_23565"
     ],
-    "merlin": []
+    "merlin": [
+      "102.5_0"
+    ]
   },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-gaming-routers/rt-ax86u-pro/",
@@ -79,7 +81,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4912"
     },
     "flash": {
       "capacity": 256,

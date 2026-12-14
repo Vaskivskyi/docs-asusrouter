@@ -52,9 +52,9 @@
     },
     "cpu": {
       "cores": 1,
-      "frequency": "",
-      "frequency_units": "GHz",
-      "model": ""
+      "frequency": "580",
+      "frequency_units": "MHz",
+      "model": "MT7620A"
     },
     "flash": {},
     "ram": {
