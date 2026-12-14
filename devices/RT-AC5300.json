@@ -57,9 +57,9 @@
     },
     "cpu": {
       "cores": 2,
-      "frequency": "",
+      "frequency": "1.4",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM47094"
     },
     "flash": {},
     "ram": {

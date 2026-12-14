@@ -61,7 +61,7 @@
       "cores": 0,
       "frequency": "",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM6755"
     },
     "flash": {},
     "ram": {},

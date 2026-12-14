@@ -43,10 +43,10 @@
     "segment": "",
     "wifi": {},
     "cpu": {
-      "cores": 0,
-      "frequency": "",
-      "frequency_units": "GHz",
-      "model": ""
+      "cores": 2,
+      "frequency": "800",
+      "frequency_units": "MHz",
+      "model": "BCM4708"
     },
     "flash": {},
     "ram": {},

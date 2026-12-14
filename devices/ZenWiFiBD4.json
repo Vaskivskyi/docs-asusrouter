@@ -9,7 +9,9 @@
   "wifi": "be",
   "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "102_58396"
+    ],
     "merlin": []
   },
   "links": {

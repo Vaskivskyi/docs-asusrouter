@@ -84,10 +84,10 @@
       }
     },
     "cpu": {
-      "cores": 0,
-      "frequency": "",
+      "cores": 3,
+      "frequency": "1.8",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "MT7988D"
     },
     "flash": {
       "capacity": 128,

@@ -12,9 +12,14 @@
   "status": "confirmed",
   "tested": {
     "stock": [
+      "102_37563",
+      "102_38961",
+      "102_39063",
       "102_40311"
     ],
-    "merlin": []
+    "merlin": [
+      "102.9_0"
+    ]
   },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/asus-rt-be92u/",
@@ -85,7 +90,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM6765"
     },
     "flash": {
       "capacity": 256,

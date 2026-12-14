@@ -9,8 +9,11 @@
   "name_alt": [],
   "bundles": [],
   "wifi": "be",
+  "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "102_39447"
+    ],
     "merlin": []
   },
   "links": {
@@ -71,7 +74,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM6766"
     },
     "flash": {
       "capacity": 256,

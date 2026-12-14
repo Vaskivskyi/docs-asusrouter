@@ -48,10 +48,10 @@
       }
     },
     "cpu": {
-      "cores": 0,
-      "frequency": "",
-      "frequency_units": "GHz",
-      "model": ""
+      "cores": 2,
+      "frequency": "880",
+      "frequency_units": "MHz",
+      "model": "MT7621"
     },
     "flash": {
       "capacity": 128,

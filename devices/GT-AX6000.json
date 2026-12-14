@@ -13,7 +13,8 @@
   "tested": {
     "stock": [],
     "merlin": [
-      "388.7_beta1"
+      "388.7_beta1",
+      "102.5_0"
     ]
   },
   "links": {
@@ -83,7 +84,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4912"
     },
     "flash": {
       "capacity": 256,

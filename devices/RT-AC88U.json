@@ -80,7 +80,7 @@
       "cores": 2,
       "frequency": "1.4",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM47094"
     },
     "flash": {
       "capacity": 128,

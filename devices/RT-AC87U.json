@@ -9,7 +9,9 @@
   "wifi": "ac",
   "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "382_52545"
+    ],
     "merlin": [
       "384.13_10"
     ]
@@ -56,7 +58,7 @@
       "cores": 2,
       "frequency": "1.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4709"
     },
     "flash": {},
     "ram": {

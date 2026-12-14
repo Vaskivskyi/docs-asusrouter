@@ -60,7 +60,7 @@
       "cores": 2,
       "frequency": "1.3",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "MT7981"
     },
     "flash": {
       "capacity": 128,

@@ -11,7 +11,9 @@
   "wifi": "ac",
   "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "382_52134"
+    ],
     "merlin": []
   },
   "links": {

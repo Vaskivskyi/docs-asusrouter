@@ -16,7 +16,8 @@
       "388_22525"
     ],
     "merlin": [
-      "386.7_2"
+      "386.7_2",
+      "388.9_0"
     ]
   },
   "links": {
@@ -80,7 +81,7 @@
       "cores": 2,
       "frequency": "1.8",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4906"
     },
     "flash": {
       "capacity": 256,

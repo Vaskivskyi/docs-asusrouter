@@ -73,7 +73,7 @@
       "cores": 2,
       "frequency": "",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "MT7621"
     },
     "flash": {
       "capacity": 128,

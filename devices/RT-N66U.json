@@ -52,9 +52,9 @@
     },
     "cpu": {
       "cores": 1,
-      "frequency": "",
-      "frequency_units": "GHz",
-      "model": ""
+      "frequency": "600",
+      "frequency_units": "MHz",
+      "model": "BCM4706"
     },
     "flash": {},
     "ram": {

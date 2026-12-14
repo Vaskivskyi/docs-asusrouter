@@ -1,0 +1,60 @@
+{
+  "slug": "ZenWiFiXD4Pro",
+  "model": "ZenWiFi XD4 Pro",
+  "hardware": "",
+  "name": "ZenWiFi XD4 Pro",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "confirmed",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/me-en/supportonly/zenwifi%20xd4%20pro/",
+    "amazon": ""
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "388_24221",
+      "latest_date": "2026-10-22",
+      "stable": [
+        388
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "",
+    "wifi": {},
+    "cpu": {
+      "cores": 4,
+      "frequency": "1.7",
+      "frequency_units": "GHz",
+      "model": "BCM6756"
+    },
+    "flash": {},
+    "ram": {},
+    "ports": {
+      "wan": {},
+      "lan": {},
+      "wanlan": {}
+    },
+    "aura": false
+  },
+  "features": {}
+}

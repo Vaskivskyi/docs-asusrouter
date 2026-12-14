@@ -44,10 +44,10 @@
     "segment": "",
     "wifi": {},
     "cpu": {
-      "cores": 0,
-      "frequency": "",
-      "frequency_units": "GHz",
-      "model": ""
+      "cores": 1,
+      "frequency": "580",
+      "frequency_units": "MHz",
+      "model": "MT7628"
     },
     "flash": {},
     "ram": {},

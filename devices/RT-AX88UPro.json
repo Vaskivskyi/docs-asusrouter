@@ -9,9 +9,12 @@
   "wifi": "ax",
   "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "102_33308"
+    ],
     "merlin": [
-      "388.4_0"
+      "388.4_0",
+      "102.7_2"
     ]
   },
   "links": {
@@ -79,7 +82,7 @@
       "cores": 4,
       "frequency": "2.0",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4912"
     },
     "flash": {
       "capacity": 256,

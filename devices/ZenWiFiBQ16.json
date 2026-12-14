@@ -87,6 +87,12 @@
         ]
       }
     },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.6",
+      "frequency_units": "GHz",
+      "model": "BCM4916"
+    },
     "flash": {
       "capacity": 256,
       "units": "MB"

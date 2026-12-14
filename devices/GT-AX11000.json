@@ -9,7 +9,9 @@
   "wifi": "ax",
   "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "388_24403"
+    ],
     "merlin": [
       "386.7_2",
       "388.1_0",
@@ -95,7 +97,7 @@
       "cores": 4,
       "frequency": "1.8",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "BCM4908"
     },
     "flash": {
       "capacity": 256,
