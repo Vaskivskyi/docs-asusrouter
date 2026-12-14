@@ -35,5 +35,7 @@ nav:
       - Library changelog: changelog/library.md
       - Integration changelog: changelog/integration.md
       - Credits: credits
-  - Help: help.md
+  - Help:
+      - Help: help/README.md
+      - Firmware limitations: help/firmware-limitations.md
   - Support: support.md

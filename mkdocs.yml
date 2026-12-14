@@ -83,6 +83,7 @@ markdown_extensions:
   - footnotes
   - md_in_html
   - device_count
+  - firmware_limitations
   - changelog
   - roadmap
   - devices
@@ -160,6 +161,7 @@ extra:
   # Menu sections shown as a dropdown of their pages
   dropdown_tabs:
     - Project
+    - Help
   # Repositories in the header, with release, stars and forks
   repositories:
     - name: Vaskivskyi/asusrouter
