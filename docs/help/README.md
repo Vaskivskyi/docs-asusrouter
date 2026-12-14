@@ -62,7 +62,7 @@ Questions, setup help and experience of other users
 
 </div>
 
-Security issues must never be reported in public issues. Use the private reports listed in [Legal](legal.md#reporting).
+Security issues must never be reported in public issues. Use the private reports listed in [Legal](../legal.md#reporting).
 
 </div>
 
@@ -70,12 +70,14 @@ Security issues must never be reported in public issues. Use the private reports
 
 ## What to include
 
+Check the [firmware limitations](firmware-limitations.md) first: they cannot be fixed in the library or the integration.
+
 An issue can only be fixed when it can be understood. Add:
 
 - for the library: its version. For the integration: its version and the version of Home Assistant
 - the device model and its firmware version, including AiMesh nodes involved
 - what you expected and what happened instead
-- the diagnostics and the debug log, see [reporting an issue with the integration](integration/faq.md#i-want-to-report-an-issue) or [with the library](library/guides/diagnostics.md#reporting-an-issue)
+- the diagnostics and the debug log, see [reporting an issue with the integration](../integration/faq.md#i-want-to-report-an-issue) or [with the library](../library/guides/diagnostics.md#reporting-an-issue)
 
 Check every file before attaching it.
 
