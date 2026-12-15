@@ -28,5 +28,6 @@ Tested devices are listed in [Devices](../devices/README.md).
 
 - [Installation](installation.md)
 - [Configuration](configuration.md)
+- [Security](security.md)
 - [Migrating from 0.x](migration.md)
 - [FAQ](faq.md)

@@ -107,7 +107,7 @@ Current firmware runs one server per protocol, so `unit` matters on older firmwa
 | `state` | `bool` | Turn the profile on or off |
 | `unit` | `int` | `UNIT` of the profile. Keyword-only. Default `1` |
 
-On devices without VPN Fusion, other protocols return `success=False`.
+On devices without VPN Fusion, other protocols return `success=False`. There the action does what the web panel does: it sets the enable flag of the profile and reapplies its routing rules. An OpenVPN profile is not changed when the list of enabled profiles cannot be read: `success=False`.
 
 ```python
 from asusrouter.modules.vpn import ARVpnClientAction, ARVpnProtocol

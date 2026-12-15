@@ -29,6 +29,30 @@ The library and the integration cannot change it, so issues about it are closed 
 
 <div class="ar-section" markdown>
 
+## System {#system}
+
+### RAM cannot be cleaned on demand
+
+The firmware has no action to free its RAM: the device frees it by itself when it needs it. High RAM usage is expected, since RAM is there to be used. There is no reason to worry about it, unless the usage stays at 98% or more for a long time.
+
+The usage can grow with active API use, and some older models leak RAM over very long connections, so the usage grows until the device cleans it up. Restarting the HTTP daemon of the device (the [Restart HTTP daemon](../integration/features/service.md) button in Home Assistant) frees some of that RAM, but only for a while.
+
+</div>
+
+<div class="ar-section" markdown>
+
+## Third-party add-ons {#add-ons}
+
+### Add-ons with non-standard data
+
+Add-ons for ASUSWRT-Merlin, such as the ones installed with amtm, can change the router settings and data in a way which is not expected by AsusRouter. The library and the integration may then miss such data or read it in a different way.
+
+The library and the integration expect the data as the firmware itself reports it. If you want AsusRouter to support an add-on of your choice, consider [supporting the project](../support.md) to help get a device for testing it.
+
+</div>
+
+<div class="ar-section" markdown>
+
 ## Traffic {#traffic}
 
 ### Traffic totals start over at 4 GB

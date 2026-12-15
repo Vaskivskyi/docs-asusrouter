@@ -10,7 +10,7 @@ Installed firmware and available updates.
 |---|---|
 | `ARFirmwareSourceUniversal` | `ARFirmwareState` |
 
-When a newer stable firmware is available, its release note is fetched too.
+A stable update is available only when the device offers it, as in the web panel: `notify` is `AVAILABLE` or `FORCE` and the reported firmware is newer than the installed one. Its release note is fetched too.
 
 ## Data
 
@@ -29,9 +29,9 @@ When a newer stable firmware is available, its release note is fetched too.
 
 | Field | Type | Description |
 |---|---|---|
-| `state` | `bool` | Newer stable firmware available |
+| `state` | `bool` | Newer stable firmware offered by the device |
 | `state_beta` | `bool` | Newer beta firmware available |
-| `available` | `ARFirmware | None` | Available stable firmware. `None` unless newer than the installed one |
+| `available` | `ARFirmware | None` | Available stable firmware. `None` unless offered by the device and newer than the installed one |
 | `available_beta` | `ARFirmware | None` | Available beta firmware. `None` unless newer than the installed one |
 | `required` | `ARFirmware | None` | Firmware required by the device |
 | `release_note` | `str | None` | Release note of the available stable firmware |

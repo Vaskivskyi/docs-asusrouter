@@ -4,7 +4,7 @@ The integration has no options. Every entity is created from what the device rep
 
 ## Connection settings
 
-**Settings** > **Devices & services** > **AsusRouter** > entry menu > **Reconfigure** changes the hostname, username, password, port and SSL setting. The new settings must reach the same device: a device with another serial number is refused.
+**Settings** > **Devices & services** > **AsusRouter** > entry menu > **Reconfigure** changes the hostname, username, password, port and SSL setting. The new settings must reach the same device: a device with another serial number is refused. A device without a serial number is identified by its MAC address, and a device reporting neither cannot be added.
 
 ## Re-authentication
 
@@ -34,4 +34,4 @@ Clients can be grouped into monitored clients, each a device with every MAC addr
 
 ## Diagnostics
 
-The diagnostics download of an entry contains the device model, firmware and the data read from the device. Identifiers such as MAC and IP addresses are masked. Hostname, credentials, serial numbers, names, SSIDs, usernames, passwords and keys are redacted.
+The diagnostics download of an entry has the data read from the device, with sensitive data masked or redacted. See [Security](security.md#diagnostics).
