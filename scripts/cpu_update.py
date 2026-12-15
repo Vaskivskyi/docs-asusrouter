@@ -64,7 +64,7 @@ FAMILY = {
     "IPQ8074": "IPQ8072, IPQ8074 or IPQ8078",
 }
 # Broadcom builds some chips under the id of their platform. Sold names as
-# Asuswrt-Merlin builds and shows them (target.mak, httpd/sysinfo.c) and as
+# ASUSWRT-Merlin builds and shows them (target.mak, httpd/sysinfo.c) and as
 # measured on SNBForums: RT-AX58U BCM6750, RT-AX56U BCM6755, GT6 BCM6753
 SOLD = {
     "BCM47622": "BCM6755",

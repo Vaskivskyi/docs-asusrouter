@@ -21,6 +21,7 @@ nav:
       - Installation: integration/installation.md
       - Configuration: integration/configuration.md
       - Features: integration/features
+      - Security: integration/security.md
       - FAQ: integration/faq.md
       - Migrating from 0.x: integration/migration.md
       - Version 0.x:

@@ -66,4 +66,4 @@ Dual WAN `mode`: `failover`, `fallback`, `load_balance`.
 
 ## Requirements
 
-- Any operation mode. An AiMesh node added as its own entry gets the entities as well
+- Router operation mode. In other modes the device has no WAN connection of its own: the link of its WAN port is shown by the [Ports](ports.md) sensors
