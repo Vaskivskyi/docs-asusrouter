@@ -1,0 +1,236 @@
+{
+  "slug": "ZenWiFiBN12X",
+  "model": "ZenWiFi BN12X",
+  "name": "ZenWiFi BN12X",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "bn",
+  "status": "expected",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com.cn/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bn12x/",
+    "amazon": ""
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_42109",
+      "latest_date": "2026-11-03",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BN13000",
+    "wifi": {
+      "2ghz": {
+        "speed": 1376,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "5ghz2": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.6",
+      "frequency_units": "GHz",
+      "model": "BCM4916"
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 2,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "10000": 1,
+        "2500": 2
+      },
+      "wanlan": {
+        "10000": 1,
+        "2500": 1
+      },
+      "usb": {
+        "3.2 Gen 1": 1
+      }
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 8
+    },
+    "dimensions": {
+      "length": 173,
+      "width": 88,
+      "height": 218,
+      "units": "mm",
+      "weight": 1300,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true,
+      "reward": true
+    },
+    "guest_network": true,
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true
+    },
+    "traffic_control": {
+      "aqoe": {
+        "monitor": true,
+        "limiter": true
+      },
+      "qos": true,
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "dmz": true,
+      "ddns": true,
+      "forwarding": true,
+      "triggering": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true
+    },
+    "aiprotection": {
+      "assessment": true,
+      "malicious_sites": true,
+      "tracker_blocking": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ]
+  }
+}

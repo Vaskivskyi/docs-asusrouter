@@ -3,7 +3,9 @@
   "model": "TUF-AX6000",
   "hardware": "",
   "name": "TUF Gaming AX6000",
-  "model_alt": [],
+  "model_alt": [
+    "TX-AX6000"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "ax",

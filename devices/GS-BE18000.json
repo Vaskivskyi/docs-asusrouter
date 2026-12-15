@@ -2,7 +2,9 @@
   "slug": "GS-BE18000",
   "model": "GS-BE18000",
   "name": "ROG Strix GS-BE18000",
-  "model_alt": [],
+  "model_alt": [
+    "GS7 Pro"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "be",

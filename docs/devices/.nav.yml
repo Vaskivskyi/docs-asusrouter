@@ -3,22 +3,30 @@ nav:
   - All devices: README.md
   - WiFi 8:
       - ROG:
+          - GT-BN96X.md
           - GT-BN98.md
           - GT-BN98Pro.md
       - ZenWiFi:
           - ZenWiFiBN12.md
+          - ZenWiFiBN12X.md
   - WiFi 7:
       - ROG:
+          - GT-BE96.md
+          - GT-BE96AI.md
           - GT-BE98.md
           - GT-BE98Pro.md
           - GT-BE19000.md
           - GT-BE19000AI.md
+          - GS7.md
+          - GS7Air.md
+          - GS7ProMax.md
           - GS-BE7200.md
           - GS-BE7200X.md
           - GS-BE12000.md
           - GS-BE18000.md
       - TUF:
           - TUF-BE3600.md
+          - TUF-BE3600V2.md
           - TUF-BE6500.md
           - TUF-BE9400.md
       - ZenWiFi:
@@ -26,11 +34,13 @@ nav:
           - ZenWiFiBD4Outdoor.md
           - ZenWiFiBD5.md
           - ZenWiFiBD5Outdoor.md
+          - ZenWiFiBE5000Pro.md
           - ZenWiFiBQ16.md
           - ZenWiFiBQ16Pro.md
           - ZenWiFiBT6.md
           - ZenWiFiBT7.md
           - ZenWiFiBT8.md
+          - ZenWiFiBT8P.md
           - ZenWiFiBT10.md
       - Other:
           - 4G-BE58.md
@@ -76,6 +86,7 @@ nav:
           - TUF-AX6000.md
       - ZenWiFi:
           - ZenWiFiAX(XT8).md
+          - ZenWiFiAXHybrid(XC5).md
           - ZenWiFiAXHybrid(XP4).md
           - ZenWiFiAXMini(XD4).md
           - ZenWiFiProXT12.md

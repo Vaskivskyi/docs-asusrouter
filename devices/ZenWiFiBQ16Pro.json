@@ -3,7 +3,9 @@
   "model": "ZenWiFi BQ16 Pro",
   "hardware": "",
   "name": "ZenWiFi BQ16 Pro",
-  "model_alt": [],
+  "model_alt": [
+    "ZenWiFi BE30000"
+  ],
   "name_alt": [],
   "bundles": [
     "BQ16 Pro (W-1-PK)",

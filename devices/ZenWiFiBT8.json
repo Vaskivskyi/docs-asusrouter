@@ -3,7 +3,9 @@
   "model": "ZenWiFi BT8",
   "hardware": "",
   "name": "ZenWiFi BT8",
-  "model_alt": [],
+  "model_alt": [
+    "RT-BE14000"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "be",

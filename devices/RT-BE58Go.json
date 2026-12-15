@@ -3,7 +3,9 @@
   "model": "RT-BE58 Go",
   "hardware": "",
   "name": "RT-BE58 Go",
-  "model_alt": [],
+  "model_alt": [
+    "RT-BE3600 Go"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "be",

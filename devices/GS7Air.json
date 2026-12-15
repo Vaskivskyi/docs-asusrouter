@@ -1,0 +1,248 @@
+{
+  "slug": "GS7Air",
+  "model": "GS7 Air",
+  "name": "ROG Strix GS7 Air",
+  "model_alt": [],
+  "name_alt": [
+    "GS7 Air Phantom Blade Zero Edition"
+  ],
+  "bundles": [],
+  "wifi": "be",
+  "status": "expected",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://rog.asus.com.cn/networking/rog-strix-gs7-air/",
+    "amazon": "",
+    "asus_id": 34658
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_58892",
+      "latest_date": "2026-05-07",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BE7200",
+    "wifi": {
+      "2ghz": {
+        "speed": 1376,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 5,
+          "rx": 5
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.0",
+      "frequency_units": "GHz",
+      "model": "MT7987"
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 1,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {
+        "2500": 1
+      },
+      "lan": {
+        "2500": 4
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "wifi",
+      "wan",
+      "system"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 6
+    },
+    "dimensions": {
+      "length": 182.3,
+      "width": 80,
+      "height": 207,
+      "units": "mm"
+    },
+    "buttons": [
+      "power",
+      "wps",
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 2.5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap",
+      "media_bridge",
+      "repeater"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ],
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "reward": true,
+      "profiles": 64
+    },
+    "guest_network": {
+      "networks": 3,
+      "time_limit": true
+    },
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "open": true
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "ssh": true,
+      "security_scan": true
+    },
+    "traffic_control": {
+      "aqoe": {
+        "monitor": true,
+        "limiter": 32
+      },
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "period": [
+          "day",
+          "week",
+          "month"
+        ],
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "iptv": true,
+      "manual_ip": 128,
+      "wol": true
+    },
+    "wan": {
+      "type": [
+        "dhcp",
+        "static",
+        "pppoe",
+        "pptp",
+        "l2tp"
+      ]
+    },
+    "wifi": {
+      "mu_mimo": true
+    },
+    "aiprotection": {
+      "assessment": true,
+      "malicious_sites": true
+    },
+    "game": [
+      "game_boost",
+      "mobile_game_mode",
+      "rog_first",
+      "open_nat",
+      "gaming_port",
+      "gaming_network"
+    ]
+  }
+}

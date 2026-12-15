@@ -3,7 +3,9 @@
   "model": "ZenWiFi ET9",
   "hardware": "",
   "name": "ZenWiFi ET9",
-  "model_alt": [],
+  "model_alt": [
+    "ZenWiFi AXE7800"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "axe",

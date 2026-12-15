@@ -4,7 +4,9 @@
   "hardware": "",
   "name": "RT-AX82U",
   "model_alt": [],
-  "name_alt": [],
+  "name_alt": [
+    "RT-AX82U GUNDAM EDITION"
+  ],
   "bundles": [],
   "wifi": "ax",
   "status": "confirmed",

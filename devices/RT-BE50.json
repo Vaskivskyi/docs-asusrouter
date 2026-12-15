@@ -3,8 +3,13 @@
   "model": "RT-BE50",
   "hardware": "",
   "name": "RT-BE50",
-  "model_alt": [],
-  "name_alt": [],
+  "model_alt": [
+    "RT-BE57",
+    "RT-BE3600M"
+  ],
+  "name_alt": [
+    "RT-BE3600M Hatsune Miku Edition"
+  ],
   "bundles": [],
   "wifi": "be",
   "tested": {
@@ -71,7 +76,7 @@
       "cores": 4,
       "frequency": "",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "IPQ5332"
     },
     "flash": {
       "capacity": 128,

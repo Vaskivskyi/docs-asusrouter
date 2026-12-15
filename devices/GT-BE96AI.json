@@ -1,0 +1,287 @@
+{
+  "slug": "GT-BE96AI",
+  "model": "GT-BE96_AI",
+  "name": "ROG Rapture GT-BE96_AI",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "be",
+  "status": "expected",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://rog.asus.com.cn/networking/rog-rapture-gt-be96-ai/",
+    "amazon": "",
+    "asus_id": 32230
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_40931",
+      "latest_date": "2026-12-01",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BE13000",
+    "wifi": {
+      "2ghz": {
+        "speed": 1376,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "5ghz2": {
+        "speed": 5764,
+        "mu-mimo": {
+          "tx": 4,
+          "rx": 4
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "2.6",
+      "frequency_units": "GHz",
+      "model": "BCM4916"
+    },
+    "flash": {
+      "capacity": 32,
+      "units": "GB"
+    },
+    "ram": {
+      "capacity": 4,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "10000": 1,
+        "2500": 3,
+        "1000": 1
+      },
+      "wanlan": {
+        "10000": 1,
+        "2500": 1
+      },
+      "usb": {
+        "3.2 Gen 1": 1,
+        "2.0": 1
+      }
+    },
+    "led": [
+      "internet",
+      "lan_10g",
+      "lan_2500",
+      "wps",
+      "5ghz1",
+      "5ghz2",
+      "2ghz",
+      "power"
+    ],
+    "aura": true,
+    "antenna": {
+      "external": 8,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 350.41,
+      "width": 350.41,
+      "height": 220.6,
+      "units": "mm",
+      "weight": 2000,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch",
+      "led"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 5 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "reward": true,
+      "profiles": 64,
+      "content": 64
+    },
+    "guest_network": {
+      "time_limit": true
+    },
+    "firewall": true,
+    "security": {
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "ssh": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true
+    },
+    "traffic_control": {
+      "aqoe": {
+        "limiter": 32
+      },
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "period": [
+          "day",
+          "week",
+          "month"
+        ],
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "iptv": true,
+      "aggregation": true,
+      "manual_ip": 128,
+      "wol": true,
+      "vlan": true
+    },
+    "wan": {
+      "type": [
+        "dhcp",
+        "static",
+        "pppoe",
+        "pptp",
+        "l2tp"
+      ],
+      "dual": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "pptp",
+        "l2tp",
+        "ipsec",
+        "rtsp",
+        "h323",
+        "sip",
+        "pppoe_relay"
+      ],
+      "forwarding": 64,
+      "triggering": 32
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true,
+      "mu_mimo": true,
+      "wifi_radar": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "safe_remove": true,
+      "media_server": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true
+    },
+    "game": [
+      "mobile_game_mode",
+      "rog_first",
+      "open_nat",
+      "gaming_port",
+      "gaming_network"
+    ],
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ]
+  }
+}

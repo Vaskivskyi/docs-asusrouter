@@ -3,7 +3,9 @@
   "model": "ZenWiFi BN12",
   "hardware": "",
   "name": "ZenWiFi BN12",
-  "model_alt": [],
+  "model_alt": [
+    "ZenWiFi BN12 Z"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "bn",
