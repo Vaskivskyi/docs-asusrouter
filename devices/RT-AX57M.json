@@ -3,7 +3,10 @@
   "model": "RT-AX57M",
   "hardware": "",
   "name": "RT-AX57M",
-  "model_alt": [],
+  "model_alt": [
+    "RT-AX1800HP V2",
+    "RT-AX1800S V2"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "ax",

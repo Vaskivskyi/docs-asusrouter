@@ -3,7 +3,9 @@
   "model": "TUF-BE3600",
   "hardware": "",
   "name": "TUF Gaming BE3600",
-  "model_alt": [],
+  "model_alt": [
+    "TUF 3600"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "be",

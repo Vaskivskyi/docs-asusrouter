@@ -4,9 +4,11 @@ For each device with an Asus product page in ``links.asus``, reads the
 firmware list of the page's support tab and writes the newest release to
 ``support.stock.latest`` and ``support.stock.latest_date``:
 
-- ROG pages (rog.asus.com): the support API; the product group id it needs
-  is read once from the product page and kept as ``links.asus_id``
-- Asus pages (www.asus.com): the support page itself, rendered on the server
+- ROG pages (rog.asus.com, rog.asus.com.cn): the support API of the same
+  site; the product group id it needs is read once from the product page and
+  kept as ``links.asus_id``
+- Asus pages (www.asus.com, www.asus.com.cn): the support page itself, from
+  the page data rendered on the server
 
 Only firmware of the device's hardware version counts: ``hardware`` (e.g.
 ``V2``) must match the version in the firmware title, none for the first.
@@ -19,7 +21,6 @@ When no title names a version, all hardware versions share the firmware.
 from __future__ import annotations
 
 import argparse
-import html
 import json
 import re
 import sys
@@ -31,14 +32,13 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "devices"
 
-ROG_API = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS"
+ROG_API = "https://{host}/support/webapi/ProductV2/GetPDBIOS"
+# Website code of the ROG support API per site
+ROG_SITES = {"rog.asus.com": "global", "rog.asus.com.cn": "cn"}
+ASUS_SITES = {"www.asus.com", "www.asus.com.cn"}
 GROUP_ID = re.compile(r'"productGroupID":(\d+)')
-# One release on a www.asus.com support page: version, then size and date
-ASUS_RELEASE = re.compile(
-    r"fileTitle[^>]*>([^<]*)</div><div[^>]*><div>Version (3\.0\.0\.\d+\.[\d_.]+)</div>"
-    r".{0,400}?(\d{4}/\d{2}/\d{2})",
-    re.S,
-)
+# Page data of a www.asus.com support page: a flat JSON array, values by index
+PAGE_DATA = re.compile(r"<script[^>]*data-nuxt-data[^>]*>(.*?)</script>", re.S)
 # Hardware version in a firmware title, e.g. "ASUS RT-BE58U V2 Firmware version ..."
 HARDWARE = re.compile(r"\bV(\d+)\b")
 
@@ -107,11 +107,13 @@ def of_hardware(items: list[Any], title: Any, hardware: str) -> list[Any]:
     return [item for item in items if hardware_of(title(item)) == hardware]
 
 
-def latest_rog(model: str, asus_id: int, hardware: str) -> tuple[str, str]:
+def latest_rog(page: str, asus_id: int, hardware: str) -> tuple[str, str]:
     """Newest firmware version and release date from the ROG support API."""
+    host = urllib.parse.urlparse(page).netloc
+    model = rog_model(page)
     query = urllib.parse.urlencode(
         {
-            "website": "global",
+            "website": ROG_SITES[host],
             "model": model,
             "pdid": 0,
             "m1id": asus_id,
@@ -119,16 +121,15 @@ def latest_rog(model: str, asus_id: int, hardware: str) -> tuple[str, str]:
             "systemCode": "rog",
         }
     )
-    data = json.loads(fetch(f"{ROG_API}?{query}"))
+    data = json.loads(fetch(f"{ROG_API.format(host=host)}?{query}"))
     if data.get("Status") != "SUCCESS":
         raise ValueError(f"API answered {data.get('Message')}")
     files = of_hardware(
         [
             file
             for group in data["Result"]["Obj"]
-            if group.get("Name") == "Firmware"
             for file in group.get("Files", [])
-            if file.get("IsRelease") == "1"
+            if file.get("IsRelease") == "1" and VERSION_PREFIX.match(file["Version"])
         ],
         lambda file: file.get("Title", ""),
         hardware,
@@ -140,19 +141,26 @@ def latest_rog(model: str, asus_id: int, hardware: str) -> tuple[str, str]:
     return version, newest["ReleaseDate"].replace("/", "-")
 
 
+def page_releases(page: str) -> list[tuple[str, str, str]]:
+    """Title, version and release date of each release on a support page."""
+    # Asus redirects to the page with its own model name (e.g. ASUS-RT-BE92U)
+    match = PAGE_DATA.search(fetch(f"{page.rstrip('/')}/helpdesk_bios/"))
+    if not match:
+        raise ValueError("no page data on the support page")
+    values = json.loads(match.group(1))
+    return [
+        (values[item["Title"]], values[item["Version"]], values[item["ReleaseDate"]])
+        for item in values
+        if isinstance(item, dict)
+        and {"Title", "Version", "ReleaseDate", "IsRelease"} <= item.keys()
+        and values[item["IsRelease"]] == "1"
+        and VERSION_PREFIX.match(str(values[item["Version"]]))
+    ]
+
+
 def latest_asus(page: str, hardware: str, models: list[str]) -> tuple[str, str]:
     """Newest firmware version and release date from a www.asus.com support page."""
-    # Asus redirects to the page with its own model name (e.g. ASUS-RT-BE92U)
-    releases = of_hardware(
-        [
-            (html.unescape(title), version, date)
-            for title, version, date in ASUS_RELEASE.findall(
-                fetch(f"{page.rstrip('/')}/helpdesk_bios/")
-            )
-        ],
-        lambda release: release[0],
-        hardware,
-    )
+    releases = of_hardware(page_releases(page), lambda release: release[0], hardware)
     # Models sharing a page (RT-AX86U and RT-AX86S): only titles naming the model,
     # unless no title names it
     named = [release for release in releases if names_model(release[0], models)]
@@ -173,11 +181,11 @@ def update(path: Path) -> str:
     host = urllib.parse.urlparse(page).netloc
     # Asus sells hardware versions under one page, each with its own firmware
     hardware = device.get("hardware", "")
-    if host == "rog.asus.com":
+    if host in ROG_SITES:
         if not links.get("asus_id"):
             links["asus_id"] = group_id(page)
-        version, date = latest_rog(rog_model(page), links["asus_id"], hardware)
-    elif host == "www.asus.com":
+        version, date = latest_rog(page, links["asus_id"], hardware)
+    elif host in ASUS_SITES:
         models = [device.get("model", ""), *device.get("model_alt", [])]
         version, date = latest_asus(page, hardware, [m for m in models if m])
     else:

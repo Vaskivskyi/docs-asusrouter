@@ -53,6 +53,7 @@ PORTS = {
     "lan": ("material-ethernet", "LAN"),
     "wanlan": ("material-swap-horizontal", "Combined"),
     "sfp": ("material-ethernet-cable", "SFP+"),
+    "moca": ("material-cable-data", "MoCA"),
     "usb": ("material-usb-port", "USB"),
 }
 ACRONYMS = {

@@ -3,7 +3,9 @@
   "model": "TUF-AX4200",
   "hardware": "",
   "name": "TUF Gaming AX4200",
-  "model_alt": [],
+  "model_alt": [
+    "TUF-AX4200Q"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "ax",

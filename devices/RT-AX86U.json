@@ -4,7 +4,9 @@
   "hardware": "",
   "name": "RT-AX86U",
   "model_alt": [],
-  "name_alt": [],
+  "name_alt": [
+    "RT-AX86U ZAKU II EDITION"
+  ],
   "bundles": [],
   "wifi": "ax",
   "status": "confirmed",

@@ -1,0 +1,251 @@
+{
+  "slug": "ZenWiFiBT8P",
+  "model": "ZenWiFi BT8P",
+  "name": "ZenWiFi BT8P",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "be",
+  "status": "expected",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com.cn/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bt8p/",
+    "amazon": ""
+  },
+  "support": {
+    "stock": {
+      "eol": false,
+      "latest": "102_58601",
+      "latest_date": "2026-10-21",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "latest_beta": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "BE9400",
+    "wifi": {
+      "2ghz": {
+        "speed": 688,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 4324,
+        "mu-mimo": {
+          "tx": 3,
+          "rx": 3
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "5ghz2": {
+        "speed": 4324,
+        "mu-mimo": {
+          "tx": 3,
+          "rx": 3
+        },
+        "modulation": "4096 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 3,
+      "frequency": "1.8",
+      "frequency_units": "GHz",
+      "model": "MT7988D"
+    },
+    "flash": {
+      "capacity": 128,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 1,
+      "units": "GB"
+    },
+    "ports": {
+      "wan": {
+        "2500": 1
+      },
+      "lan": {
+        "2500": 1,
+        "1000": 2
+      },
+      "wanlan": {},
+      "usb": {
+        "3.0": 1
+      }
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 7
+    },
+    "dimensions": {
+      "length": 159,
+      "width": 72,
+      "height": 186,
+      "units": "mm"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 3 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh",
+      "ap"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true,
+      "reward": true
+    },
+    "guest_network": true,
+    "firewall": true,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ]
+      },
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "security_scan": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": true
+      },
+      "qos": true,
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "aggregation": true,
+      "wol": true
+    },
+    "wan": {
+      "dual": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "dmz": true,
+      "ddns": true,
+      "forwarding": true,
+      "triggering": true
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": true,
+      "schedule": true,
+      "atf": true,
+      "radius": true,
+      "ofdma": true,
+      "u_beam": true,
+      "e_beam": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "safe_remove": true,
+      "aicloud": true,
+      "download_master": true,
+      "aidisk": true,
+      "media_server": true,
+      "time_machine": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ]
+  }
+}

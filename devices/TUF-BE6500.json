@@ -3,7 +3,9 @@
   "model": "TUF-BE6500",
   "hardware": "",
   "name": "TUF Gaming BE6500",
-  "model_alt": [],
+  "model_alt": [
+    "TUF 6500"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "be",
@@ -70,7 +72,7 @@
       "cores": 4,
       "frequency": "1.5",
       "frequency_units": "GHz",
-      "model": ""
+      "model": "IPQ5332"
     },
     "flash": {
       "capacity": 256,

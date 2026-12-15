@@ -3,7 +3,9 @@
   "model": "ZenWiFi BT10",
   "hardware": "",
   "name": "ZenWiFi BT10",
-  "model_alt": [],
+  "model_alt": [
+    "RT-BE18000"
+  ],
   "name_alt": [],
   "bundles": [
     "BT10(W-1-PK)",

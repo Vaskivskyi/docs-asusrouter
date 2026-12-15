@@ -3,7 +3,9 @@
   "model": "RT-AX53U",
   "hardware": "",
   "name": "RT-AX53U",
-  "model_alt": [],
+  "model_alt": [
+    "RT-AX1800U"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "ax",
