@@ -73,7 +73,9 @@
       "wanlan": {},
       "usb": {}
     },
-    "led": [],
+    "led": [
+      "status"
+    ],
     "aura": false,
     "antenna": {
       "external": 0,

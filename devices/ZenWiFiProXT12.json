@@ -232,6 +232,7 @@
       "feedback",
       "system_log"
     ],
-    "game": []
+    "game": [],
+    "parental_control": true
   }
 }

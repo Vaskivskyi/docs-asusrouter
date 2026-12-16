@@ -608,9 +608,11 @@ def hardware(device: dict[str, Any]) -> list[str]:
     power_details = [f"or {value}" for value in outputs[1:]]
     if power.get("input"):
         power_details.append(f"Input {power['input']}")
+    # Devices powered straight from the mains have no adapter output
+    power_value = outputs[0] if outputs else ("Built-in" if power.get("builtin") else "")
     body = cards(
         [
-            card("material-power-plug", "Power", outputs[0] if outputs else "", power_details),
+            card("material-power-plug", "Power", power_value, power_details),
             card("material-ruler-square", "Size", size_text, ["L × W × H"] if size_text else []),
             card("material-weight-gram", "Weight", weight, []),
         ]

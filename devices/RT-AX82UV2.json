@@ -71,8 +71,8 @@
       }
     },
     "cpu": {
-      "cores": 0,
-      "frequency": "",
+      "cores": 3,
+      "frequency": "1.5",
       "frequency_units": "GHz",
       "model": ""
     },

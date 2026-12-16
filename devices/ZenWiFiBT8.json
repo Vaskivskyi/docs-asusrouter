@@ -157,7 +157,7 @@
       "safe_browsing": true
     },
     "guest_network": true,
-    "firewall": false,
+    "firewall": true,
     "security": {
       "wifi": {
         "wpa_personal": [
