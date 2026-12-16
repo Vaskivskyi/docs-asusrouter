@@ -14,6 +14,7 @@ To follow one device with several MACs, see [Monitored clients](monitored-client
 | Connected guest devices | `sensor` | Router | No | Diagnostic | Connected clients of guest networks |
 | Latest connected | `sensor` | Router | No | Diagnostic | When the latest connected client connected, timestamp |
 | Clean up clients | `button` | Router | Yes | Config | Removes clients no longer reported |
+| Rescan clients | `button` | Router | No | Config | Asks the router to rescan its network for clients |
 | New client | `event` | Router | Yes | — | A client not in the previous read appeared online |
 | Client connected | `event` | Router | No | — | A client came online |
 | Client disconnected | `event` | Router | No | — | A client went offline or is no longer reported |
@@ -69,6 +70,10 @@ Removes the entities of every client the router no longer reports, and removes t
 - MACs of a monitored client
 
 The button fails before the clients are read for the first time, and while the last read failed or was empty.
+
+### Rescan clients
+
+The router rescans its network in the background. New results arrive with the next polls. The press only fails when the router does not answer.
 
 ### Deleting a client device
 

@@ -72,6 +72,20 @@ A client that disappears from the router's list is kept as offline, with `connec
 
 The count is read from the router's diagnostics. When the `DIAGNOSTICS` support flag is `False`, or the diagnostics return nothing, it is counted from the client list.
 
+## Actions
+
+### `ARClientsRescanAction`
+
+No arguments.
+
+```python
+from asusrouter.modules.clients import ARClientsRescanAction
+
+await router.async_run_action(ARClientsRescanAction())
+```
+
+The router rescans its network in the background and replies with an empty body. The result is only a failure when the request does not reach the device. Read the clients again after a while to see the new results.
+
 ## Helpers
 
 | Function | Returns | Description |

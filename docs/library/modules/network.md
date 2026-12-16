@@ -73,7 +73,10 @@ Fields the device does not report are absent.
 | Argument | Type | Description |
 |---|---|---|
 | `handle` | `ARNetworkHandle` | `HANDLE` of the network |
-| `state` | `bool` | Turn the network on or off |
+| `state` | `bool | None` | Turn the network on or off |
+| `hidden` | `bool | None` | Hide or show the SSID |
+
+All arguments are keyword-only. Every setting given is applied, all in one request; an action without any setting is refused.
 
 Turning off a `MAINFH` network on a device without SDN turns off the radios of its bands.
 
@@ -89,7 +92,13 @@ data = await router.async_fetch_data(ARNetworkSourceUniversal)
 networks = data[ARNetworkSourceUniversal]
 guest = next(iter(networks[ARNetworkType.GUEST].values()))
 await router.async_run_action(
-    ARNetworkAction(guest[ARNetworkField.HANDLE], state=False)
+    ARNetworkAction(handle=guest[ARNetworkField.HANDLE], state=False)
+)
+# Turn the network on and hide its SSID at once
+await router.async_run_action(
+    ARNetworkAction(
+        handle=guest[ARNetworkField.HANDLE], state=True, hidden=True
+    )
 )
 ```
 

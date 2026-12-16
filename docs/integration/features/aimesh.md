@@ -21,6 +21,10 @@ Every AiMesh node gets a device, connected via the router device. The device is 
 | Backhaul RSSI | `sensor` | AiMesh nodes ¹ | No | Diagnostic | Signal strength of a wireless backhaul, dBm |
 | IP address | `sensor` | Router, AiMesh nodes ¹ | No | Diagnostic | IP address of the device |
 | Firmware | `update` | AiMesh nodes | Yes | — | Installed and latest firmware of the node, see [Firmware](firmware.md) |
+| Reboot | `button` | AiMesh nodes | No | Config | Reboot the node |
+| Reconnect | `button` | AiMesh nodes | Yes | Config | Reconnect the node to the AiMesh |
+| Reboot all nodes | `button` | Router | No | Config | Reboot every node, never the router |
+| Reconnect all nodes | `button` | Router | Yes | Config | Reconnect every node to the AiMesh |
 | New AiMesh node | `event` | Router | Yes | — | A node appeared online |
 | AiMesh node connected | `event` | Router | Yes | — | A node came online |
 | AiMesh node disconnected | `event` | Router | Yes | — | A node went offline or left the AiMesh |
@@ -34,6 +38,13 @@ Unavailable:
 - Backhaul: while the node is offline
 - Backhaul link rate: while the node is offline or its backhaul reports no link rate
 - Backhaul RSSI: while the node is offline or its backhaul is not wireless
+- Reboot, Reconnect: while the node is offline
+
+### Node buttons
+
+A node gets the Reboot and Reconnect buttons only when it reports it supports them. The router buttons are created while at least one node supports the command, and run it on every online node that supports it. Reconnect makes a node leave the AiMesh and connect again, choosing its backhaul again.
+
+The buttons never reboot the router: it has its own Reboot button, see [Service](service.md).
 
 Events compare two reads: nothing fires for the state at startup, a failed read fires nothing.
 

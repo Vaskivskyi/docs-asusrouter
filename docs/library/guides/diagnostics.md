@@ -18,7 +18,7 @@ async with router:
     dirs = await router.async_dump_data(ARWanSourceUniversal)
 ```
 
-Files are written to `{path}/{model}/{firmware}/{source}/{scenario}/`: `meta.json` with the source and capture details, and one `NN.content` (reply) / `NN.json` (request) pair per request. `{path}/{model}/{firmware}/device.json` holds the parsed identity of the device: model, firmware, supported features and WiFi bands, without MAC address and serial number.
+Files are written to `{path}/{model}/{firmware}/{source}/{scenario}/`: `meta.json` with the source and capture details, and one `NN.content` (reply) / `NN.json` (request) pair per request. `{path}/{model}/{firmware}/device.json` holds the parsed identity of the device: model, firmware, API level, HTTPD version, supported features and WiFi bands, without MAC address and serial number.
 
 !!! warning "Dumps contain your data"
     Dump files are raw device replies with MAC and IP addresses, SSIDs, serial numbers and credentials. Do not share them without removing that data first.

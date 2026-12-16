@@ -29,6 +29,18 @@ The library and the integration cannot change it, so issues about it are closed 
 
 <div class="ar-section" markdown>
 
+## Ports {#ports}
+
+### Ports cannot be turned off or restarted one by one
+
+The firmware has no setting or action to turn off, power down or restart a single Ethernet or SFP+ port. The web panel only shows the state of each port. The only service that restarts the ports restarts all of them together with the whole network, and the SFP+ port can only be set to Auto or ON.
+
+The firmware powers ports down only internally, such as while restarting the LAN, and always all of them at once.
+
+</div>
+
+<div class="ar-section" markdown>
+
 ## System {#system}
 
 ### RAM cannot be cleaned on demand

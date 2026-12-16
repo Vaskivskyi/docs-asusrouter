@@ -72,7 +72,7 @@ All arguments are keyword-only.
 |---|---|
 | `STATE` | Turn DDNS on or off |
 | `SET` | Write configuration fields. `None` as a value clears the field |
-| `UPDATE` | Force a registration update |
+| `UPDATE` | Run a registration update. The device skips it when IP, server and hostname are unchanged |
 | `DEREGISTER` | Release the registered Asus DDNS hostname |
 
 `SET` writes `HOSTNAME`, `SERVER`, `USERNAME`, `PASSWORD`, `WAN_UNIT`, `WILDCARD`, `IPV6_UPDATE`, `VERIFICATION`, `VERIFICATION_PERIOD` and `REFRESH_INTERVAL`. Other fields are ignored. A raw provider string is not accepted for `SERVER`. Changing `HOSTNAME` unbinds the previously registered hostname, as the web panel does.

@@ -138,6 +138,42 @@ for node in topology.nodes.values():
     print(node.model, node.online, node.backhaul)
 ```
 
+## Actions
+
+### `ARAiMeshAction`
+
+| Argument | Type | Description |
+|---|---|---|
+| `command` | `ARAiMeshCommand` | `REBOOT` or `RECONNECT` |
+| `nodes` | `tuple[MacAddress, ...] | None` | Nodes to run the command on. `None` = every node able to run it |
+
+Arguments are keyword-only.
+
+```python
+from asusrouter.modules.aimesh import ARAiMeshAction, ARAiMeshCommand
+
+# Reboot one node
+await router.async_run_action(
+    ARAiMeshAction(command=ARAiMeshCommand.REBOOT, nodes=(node.mac,))
+)
+
+# Reconnect every node to the AiMesh
+await router.async_run_action(
+    ARAiMeshAction(command=ARAiMeshCommand.RECONNECT)
+)
+```
+
+Reconnect makes a node leave the AiMesh and connect again, choosing its backhaul again.
+
+The action never runs on the router itself. Without a node list, the firmware would reboot the router together with the nodes, so the action always sends the nodes explicitly:
+
+- The device must be the AiMesh router
+- A node must be online and report the feature of the command: `MANUAL_REBOOT` or `MANUAL_RECONN`
+- The router, an unknown node, an offline node or a node without the feature refuses the whole action
+- An empty list, or no node able to run the command, is refused and nothing is sent
+
+To reboot the router, use the reboot service of the [Service](service.md) module.
+
 ## Support
 
 The source requires the `AIMESH` support flag. On other devices it returns an empty topology.
