@@ -32,6 +32,8 @@ The identity is read on connect and rebuilt after a reboot. It is available as `
 | `support` | `dict[ARSupportType, Any]` | Supported features, see [Support](support.md) |
 | `aimesh` | `ARAiMeshTopology` | Last AiMesh topology, see [AiMesh](aimesh.md) |
 | `username` | `Username | None` | Login name used to connect |
+| `api_level` | `int | None` | API level reported at login |
+| `httpd_version` | `int | None` | HTTPD version reported at login |
 | `boottime` | `datetime | None` | Boot time, see [Clock](clock.md) |
 | `uptime` | `int | None` | Uptime, seconds |
 | `device_time` | `datetime | None` | Device time as of the last read |

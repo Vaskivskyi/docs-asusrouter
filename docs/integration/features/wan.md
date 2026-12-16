@@ -15,12 +15,16 @@ Internet access, WAN units and their addresses, dual WAN and WAN aggregation. Li
 | Secondary WAN IP | `sensor` | Router | No | Diagnostic | IP address of WAN unit `1` |
 | WAN IP extra | `sensor` | Router | No | Diagnostic | Extra address of WAN unit `0` |
 | Secondary WAN IP extra | `sensor` | Router | No | Diagnostic | Extra address of WAN unit `1` |
+| WAN | `switch` | Router | No | Config | Turns WAN unit `0` on and off |
+| Secondary WAN | `switch` | Router | No | Config | Turns WAN unit `1` on and off |
 
 Internet is `on` only when the active unit is connected and the device reports internet access. It is unavailable while the internet state is unknown.
 
 WAN and Secondary WAN are unavailable while the unit is not reported or its state is unknown. The address sensors are unavailable while the unit is not reported.
 
 Dual WAN and WAN aggregation are created only when the device reports them.
+
+The WAN switches are disabled by default: turning a unit off cuts the internet, also the remote access to Home Assistant. A switch is unavailable while its unit is not reported.
 
 ## Attributes
 

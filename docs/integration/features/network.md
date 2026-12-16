@@ -7,6 +7,7 @@ WiFi networks of the router: guest networks and, on devices with SDN, every netw
 | Entity | Platform | Device | Enabled | Category | Description |
 |---|---|---|---|---|---|
 | Network {name} | `switch` | Router | No | Config | Turns the network on and off |
+| Network {name} hidden | `switch` | Router | No | Config | Hides the SSID of the network |
 | Backhaul network | `binary_sensor` | Router | No | Diagnostic | On while the dedicated backhaul network is on |
 
 ### Network switches
@@ -16,7 +17,12 @@ WiFi networks of the router: guest networks and, on devices with SDN, every netw
 - Without SDN: every guest network. The main networks are switched by their radio, see [WiFi](wifi.md)
 - `{name}` is the SSID. Until the SSID is read, `{name}` is `SDN {index}` with SDN, or `{unit}.{slot}` without SDN
 
-The backhaul network has no switch: turning it off breaks the AiMesh. Backhaul network is created even when the device reports no backhaul network, and stays unavailable then.
+### Network hidden switches
+
+- One switch per network, as for the network switches
+- Without SDN, also one per band of the main network, since each band hides its SSID on its own. Until the SSID is read, `{name}` is `{unit}`
+
+The backhaul network has no switches: changing it breaks the AiMesh. Backhaul network is created even when the device reports no backhaul network, and stays unavailable then.
 
 ## Attributes
 

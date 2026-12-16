@@ -117,3 +117,20 @@ wan = data[ARWanSourceUniversal]
 if wan.active is not None:
     print(wan.internet, wan.active.main.ip)
 ```
+
+## Actions
+
+### `ARWanAction`
+
+| Argument | Type | Description |
+|---|---|---|
+| `unit` | `int` | WAN unit: `0` or `1` |
+| `state` | `bool` | Turn the unit on or off |
+
+```python
+from asusrouter.modules.wan import ARWanAction
+
+await router.async_run_action(ARWanAction(unit=0, state=False))
+```
+
+The action restarts the WAN unit, the same way as the Enable WAN switch of the web panel. Any other unit is refused.

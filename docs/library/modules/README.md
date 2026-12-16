@@ -41,6 +41,7 @@ Each module under `asusrouter.modules` covers one domain of the device. A module
 |---|---|
 | [VPN](vpn.md) | VPN servers and VPN client profiles |
 | [DDNS](ddns.md) | Dynamic DNS |
+| [Firewall](firewall.md) | Firewall on or off |
 | [Port forwarding](port-forwarding.md) | Port forwarding rules |
 | [Parental control](parental-control.md) | Time scheduling rules and internet block for all devices |
 | [Ping](ping.md) | Ping of configured targets |

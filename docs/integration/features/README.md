@@ -15,6 +15,7 @@ Entities the integration creates, by feature.
 - [Clock](clock.md)
 - [DDNS](ddns.md)
 - [DSL](dsl.md)
+- [Firewall](firewall.md)
 - [Firmware](firmware.md)
 - [LED](led.md)
 - [Monitored clients](monitored-clients.md)
