@@ -108,7 +108,8 @@
     ],
     "power": {
       "input": "110–240 V, 50–60 Hz",
-      "output": []
+      "output": [],
+      "builtin": true
     }
   },
   "features": {

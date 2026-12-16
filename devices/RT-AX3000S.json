@@ -191,6 +191,9 @@
       "feedback",
       "system_log"
     ],
-    "game": []
+    "game": [],
+    "aiprotection": {
+      "pro": false
+    }
   }
 }

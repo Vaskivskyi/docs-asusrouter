@@ -72,7 +72,13 @@
       },
       "usb": {}
     },
-    "led": [],
+    "led": [
+      "system",
+      [
+        "signal",
+        3
+      ]
+    ],
     "aura": false,
     "antenna": {
       "external": 0,
