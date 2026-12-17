@@ -364,6 +364,10 @@ body:has(.ar-hero) .md-content__button {
   background-color: var(--md-accent-fg-color);
 }
 
+.md-typeset .ar-badge--prerelease {
+  background-color: var(--md-default-fg-color--light);
+}
+
 /* Section blocks inside a release */
 .md-typeset .ar-release-block {
   margin: 0.4rem 0 0.8rem;
