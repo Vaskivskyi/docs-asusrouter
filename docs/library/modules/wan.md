@@ -125,12 +125,37 @@ if wan.active is not None:
 | Argument | Type | Description |
 |---|---|---|
 | `unit` | `int` | WAN unit: `0` or `1` |
-| `state` | `bool` | Turn the unit on or off |
+| `command` | `ARWanCommand` | `ENABLE`, `DISABLE` or `RESTART` |
+
+Arguments are keyword-only.
 
 ```python
-from asusrouter.modules.wan import ARWanAction
+from asusrouter.modules.wan import ARWanAction, ARWanCommand
 
-await router.async_run_action(ARWanAction(unit=0, state=False))
+# Turn the secondary WAN off
+await router.async_run_action(
+    ARWanAction(unit=1, command=ARWanCommand.DISABLE)
+)
+
+# Reconnect the main WAN
+await router.async_run_action(
+    ARWanAction(unit=0, command=ARWanCommand.RESTART)
+)
 ```
 
-The action restarts the WAN unit, the same way as the Enable WAN switch of the web panel. Any other unit is refused.
+Every command restarts the WAN unit, the same way as the Enable WAN switch of the web panel. `ENABLE` and `DISABLE` also turn the unit on or off, `RESTART` only reconnects it. Any other unit is refused.
+
+### `ARWanRealIpAction`
+
+No arguments.
+
+```python
+from asusrouter.modules.wan import ARWanRealIpAction, real_ip_supported
+
+if real_ip_supported(router.description):
+    await router.async_run_action(ARWanRealIpAction())
+```
+
+Starts the public IP check of the device. The firmware picks the units: the primary WAN, or every connected unit in load balance mode. The check runs in the background, its result appears in `real_ip` and `real_ip_state` of the unit with the next read.
+
+The action requires the `REAL_IP` WAN capability, other devices refuse it.
