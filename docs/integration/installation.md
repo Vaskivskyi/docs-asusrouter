@@ -16,6 +16,15 @@ The Marketplace is built into Home Assistant 2026.11 and newer. On older version
 
 Installing from the `dev` branch is not supported.
 
+## Beta versions
+
+Version 1.0 is in beta. A normal install or update still gives version 0.x, documented in [Version 0.x](i0/getting-started.md). Read [Migrating from 0.x](migration.md) before you update
+
+The beta cannot be used together with the core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration in the same Home Assistant. Both use the `asusrouter` library: ASUSWRT needs version 1, the beta needs version 2
+
+- Marketplace: open AsusRouter in the Marketplace, open the menu (⋮) on the top right, select **Include pre-releases** and confirm with **Include**. Then install or update as usual
+- Manual: download the release marked as pre-release from the [releases](https://github.com/Vaskivskyi/ha-asusrouter/releases) page and install it as in [Manual](#manual)
+
 ## Adding a device
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=asusrouter)
