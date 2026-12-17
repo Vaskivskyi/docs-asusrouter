@@ -150,7 +150,8 @@ body:has(.ar-hero) .md-content__button {
 }
 
 /* Header without a page: muted band */
-.md-typeset .ar-card span.ar-card-header {
+.md-typeset .ar-card span.ar-card-header,
+.md-typeset .ar-card p.ar-card-header {
   color: var(--md-default-fg-color);
   background-color: var(--md-default-fg-color--lightest);
 }

@@ -44,7 +44,9 @@ The events fired on the event bus are replaced by event entities. Automations on
 
 ## Buttons
 
-- Removed: **Reboot AiMesh**, **Rebuild AiMesh**, **Refresh clients**. The other buttons are kept, see [Service](features/service.md)
+- **Reboot AiMesh** is replaced by **Reboot all nodes** and a **Reboot** button on each node, see [AiMesh](features/aimesh.md)
+- **Refresh clients** is replaced by **Rescan clients**, see [Clients](features/clients.md)
+- Removed: **Rebuild AiMesh**. The other buttons are kept, see [Service](features/service.md)
 
 ## Entities by feature
 
@@ -91,6 +93,7 @@ The events fired on the event bus are replaced by event entities. Automations on
 - The interface selection is removed: every link the device reports gets sensors. Only the WAN sensors of the router are enabled by default
 - WiFi links are named by their band. A radio named by its position in 0.x, such as a 6 GHz radio named `5 GHz-2`, gets new entities
 - New: LACP total, backhaul, average and PHY rates, AiMesh node links
+- Download and upload are seen from the clients, as in the router web panel. On wired, bridge, link aggregation and WiFi links the values are swapped compared to 0.x, so their long-term statistics jump once
 
 ### WiFi
 

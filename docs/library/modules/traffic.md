@@ -28,7 +28,7 @@ Where both report a value, `ARTrafficSource` takes the one of `ARTrafficAiMeshSo
 | `WAN` | WAN |
 | `USB` | USB WAN |
 | `WIRED` | Wired clients |
-| `BRIDGE` | LAN bridge |
+| `BRIDGE` | Traffic between the LAN and the router (routed to WAN included), not between clients |
 | `LACP1`, `LACP2` | Aggregated ports |
 | `LACP` | Both aggregated ports together |
 | `BACKHAUL` | AiMesh uplink of a node |
@@ -43,6 +43,12 @@ Each link is keyed by `ARMetricType` from `asusrouter.modules.common.metrics`:
 | `RX_SPEED`, `TX_SPEED` | Current rate, bits/s |
 | `RX_SPEED_AVG`, `TX_SPEED_AVG` | Average rate, bits/s |
 | `PHY_RX_SPEED`, `PHY_TX_SPEED` | Physical link rate, bits/s |
+| `DOWNLOAD`, `UPLOAD` | Toward and from the clients, bytes |
+| `DOWNLOAD_SPEED`, `UPLOAD_SPEED` | Current rate toward and from the clients, bits/s |
+| `DOWNLOAD_SPEED_AVG`, `UPLOAD_SPEED_AVG` | Average rate toward and from the clients, bits/s |
+| `PHY_DOWNLOAD_SPEED`, `PHY_UPLOAD_SPEED` | Physical link rate toward and from the clients, bits/s |
+
+`RX` and `TX` are counted by the router: received and sent by it on that link. On `WAN` and `USB` the router receives the download, so download is `RX`. On `WIRED`, `BRIDGE`, the `LACP` links and the WiFi bands the router sends the download to the clients, so download is `TX`. The download and upload metrics are copies of the matching `RX` and `TX` metrics. `BACKHAUL` has none of them
 
 The traffic is read in two ways:
 
@@ -52,7 +58,7 @@ The traffic is read in two ways:
 
 When both report a link, the AiMesh rates are used.
 
-`traffic_paths(link)` returns the ways a link can be read, as `ARTrafficPath.INTERFACE` and `ARTrafficPath.AIMESH`. `TRAFFIC_METRICS` lists the metrics of each.
+`traffic_paths(link)` returns the ways a link can be read, as `ARTrafficPath.INTERFACE` and `ARTrafficPath.AIMESH`. `TRAFFIC_METRICS` lists the `RX` and `TX` metrics of each. `traffic_metrics(link)` returns all metrics of a link, download and upload included.
 
 ```python
 from asusrouter.modules.common.metrics import ARMetricType
@@ -60,5 +66,5 @@ from asusrouter.modules.traffic import ARTrafficSource, ARTrafficType
 
 source = ARTrafficSource(link=ARTrafficType.WAN)
 data = await router.async_fetch_data(source)
-print(data[source][ARTrafficType.WAN][ARMetricType.RX_SPEED])
+print(data[source][ARTrafficType.WAN][ARMetricType.DOWNLOAD_SPEED])
 ```
