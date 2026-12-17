@@ -25,11 +25,11 @@ Python 3.11 or newer.
 pip install asusrouter
 ```
 
-!!! warning "Version 2 is not released yet"
-    `pip install asusrouter` installs version 1, documented in [Version 1](v1/README.md). To try version 2, install it from the `dev` branch:
+!!! warning "Version 2 is in beta"
+    `pip install asusrouter` installs version 1, documented in [Version 1](v1/README.md). To install version 2, allow pre-releases:
 
     ```
-    pip install git+https://github.com/Vaskivskyi/asusrouter@dev
+    pip install --pre asusrouter
     ```
 
 ## Next steps
