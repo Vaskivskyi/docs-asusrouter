@@ -37,6 +37,12 @@ MENTION = re.compile(r"(?<![\w/\[])@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)\b
 EMPTY_TEXT = "Maintenance release: dependency and development updates only."
 # Release files nest lists by 2 spaces, like GitHub; Python-Markdown needs 4
 NESTED_ITEM = re.compile(r"^( +)(?=[-*] |\d+\. )")
+# Version with an optional pre-release part, as in ``2.0.0b0``
+VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:(a|b|rc)(\d+))?$")
+# Pre-release stages in order; a final release sorts after all of them
+STAGES = {"a": 0, "b": 1, "rc": 2}
+STAGE_FINAL = len(STAGES)
+STAGE_LABELS = {"a": "Alpha", "b": "Beta", "rc": "Release candidate"}
 
 
 @dataclass(frozen=True)
@@ -52,7 +58,24 @@ class Release:
 
     @property
     def key(self) -> tuple[int, ...]:
-        return tuple(int(part) for part in self.version.split("."))
+        """Sort key: major, minor, patch, then the pre-release stage and number."""
+        match = VERSION.match(self.version)
+        if match is None:
+            raise ValueError(f"unsupported version {self.version}")
+        major, minor, patch, stage, number = match.groups()
+        return (
+            int(major),
+            int(minor),
+            int(patch),
+            STAGES[stage] if stage else STAGE_FINAL,
+            int(number or 0),
+        )
+
+    @property
+    def stage(self) -> str:
+        """Pre-release stage label, empty for a final release."""
+        match = VERSION.match(self.version)
+        return STAGE_LABELS[match.group(4)] if match and match.group(4) else ""
 
 
 def parse(path: Path) -> Release:
@@ -95,8 +118,11 @@ def link_references(text: str, repository: str) -> str:
 
 SECTIONS = {
     "Breaking changes": ("material-alert", "breaking"),
+    "New modules": ("material-puzzle-plus", "features"),
     "Features": ("material-star-four-points", "features"),
+    "Updated": ("material-update", "features"),
     "Bug fixes": ("material-bug", "fixes"),
+    "Under the hood": ("material-cog", "other"),
     "Translations": ("material-translate", "translations"),
 }
 
@@ -132,6 +158,8 @@ def release_lines(release: Release, repository: str, latest: bool) -> list[str]:
         title += f" — {release.title}"
     if latest:
         title += ' <span class="ar-badge ar-badge--latest">Latest</span>'
+    if release.stage:
+        title += f' <span class="ar-badge ar-badge--prerelease">{release.stage}</span>'
     if release.milestone:
         title += ' <span class="ar-badge ar-badge--milestone">Milestone</span>'
     anchor = release.version.replace(".", "-")
@@ -166,6 +194,8 @@ def render(product: str) -> list[str]:
     """Markdown lines of all releases: major headings, one card per minor."""
     repository = REPOSITORIES[product]
     items = releases(product)
+    # Latest is the newest final release, as on GitHub
+    latest = next((item for item in items if not item.stage), None)
     lines: list[str] = []
     for major, major_items in groupby(items, key=lambda item: item.key[0]):
         lines += [f"## {major}.x releases {{ #v{major} }}", ""]
@@ -177,7 +207,7 @@ def render(product: str) -> list[str]:
                 "",
             ]
             for item in group:
-                lines += release_lines(item, repository, item is items[0])
+                lines += release_lines(item, repository, item is latest)
             lines += ["</div>", ""]
     return lines
 

@@ -1,7 +1,8 @@
 """Draft changelog files from GitHub release notes.
 
 Writes ``changelog/<product>/<version>.md`` for each release, keeping only the
-sections users need: Breaking changes, Features, Bug fixes and Translations.
+sections users need: Breaking changes, New modules, Features, Updated, Bug fixes,
+Under the hood and Translations.
 Everything else (dependencies, testing, GitHub, refactoring, documentation) is
 dropped. Entries follow the changelog style:
 
@@ -41,7 +42,15 @@ OWNER = "Vaskivskyi"
 REPOSITORIES = {"library": "asusrouter", "integration": "ha-asusrouter"}
 MANIFEST = "custom_components/asusrouter/manifest.json"
 
-SECTIONS = ("Breaking changes", "Features", "Bug fixes", "Translations")
+SECTIONS = (
+    "Breaking changes",
+    "New modules",
+    "Features",
+    "Updated",
+    "Bug fixes",
+    "Under the hood",
+    "Translations",
+)
 
 # Heading text (lowercase, without emoji) to section; None drops the content
 HEADING_MAP: dict[str, str | None] = {
@@ -54,7 +63,11 @@ HEADING_MAP: dict[str, str | None] = {
     "features": "Features",
     "features and fixes": "Features",
     "new features": "Features",
+    "new modules": "New modules",
     "performance": "Features",
+    "performance and under the hood": "Under the hood",
+    "updated features": "Updated",
+    "updated modules": "Updated",
     "bug fixes": "Bug fixes",
     "fixes": "Bug fixes",
     "translation": "Translations",
@@ -64,7 +77,8 @@ HEADING_MAP: dict[str, str | None] = {
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 SHORTCODE = re.compile(r":[a-z0-9_+-]+:")
 LEADING_SYMBOLS = re.compile(r"^[^\w`]+")
-VERSION = re.compile(r"\d+\.\d+\.\d+")
+# Release version, with an optional pre-release part as in ``2.0.0b0``
+VERSION = re.compile(r"\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?")
 
 # Imperative first words of entries, to the past tense used everywhere
 PAST_TENSE = {
@@ -168,6 +182,9 @@ def plain_references(text: str, own: str) -> str:
         text,
     )
     text = re.sub(rf"{base}/{own}/(?:issues|pull)/(\d+)/?", r"#\1", text)
+    # Full ``owner/repository#123`` references, as GitHub writes them
+    text = re.sub(rf"\b{OWNER}/{own}#(\d+)", r"#\1", text)
+    text = re.sub(rf"\b{OWNER}/{other}#(\d+)", rf"{other}#\1", text)
     text = re.sub(rf"{base}/{other}/(?:issues|pull)/(\d+)/?", rf"{other}#\1", text)
     text = re.sub(
         r"\[#?C?\d+\]\((https://community\.home-assistant\.io/[^)?]*)(\?[^)]*)?\)",
@@ -355,7 +372,8 @@ def main() -> None:
         fixes_to_bug_fixes(sections)
         meta = {
             "version": version,
-            "date": release["date"],
+            # Date only, also from a full ISO timestamp
+            "date": release["date"][:10],
             "title": title_from_name(release.get("name") or "", version),
         }
         if args.product == "integration":
