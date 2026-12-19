@@ -1,0 +1,1133 @@
+/* Brand colour: AsusRouter blue (#1982ff), wired into Material's custom palette. */
+:root {
+  --md-primary-fg-color:        #1982ff;
+  --md-primary-fg-color--light: #4d9dff;
+  --md-primary-fg-color--dark:  #0e5fd9;
+  --md-primary-bg-color:        #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+
+  --md-accent-fg-color:         #0e5fd9;
+  --md-accent-fg-color--transparent: rgba(25, 130, 255, 0.1);
+
+  --md-typeset-a-color:         #1982ff;
+}
+
+/* Slate (dark) scheme: keep links legible on dark background. */
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color:  #4d9dff;
+  --md-typeset-a-color:  #4d9dff;
+}
+
+/* Home page hero: logo on the left, title, headline and buttons on the right */
+.ar-hero {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.ar-hero-logo {
+  flex: 0 0 auto;
+}
+
+.ar-hero-logo img {
+  display: block;
+  width: 280px;
+}
+
+.ar-hero-text {
+  flex: 1 1 auto;
+}
+
+/* Home page: the edit button floats over the hero instead of narrowing it */
+body:has(.ar-hero) .md-content__inner {
+  position: relative;
+}
+
+body:has(.ar-hero) .md-content__button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
+/* No permalink on the hero title: it would shift the centred title */
+.md-typeset .ar-hero h1 .headerlink {
+  display: none;
+}
+
+.md-typeset .ar-hero h1 {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .ar-hero .ar-hero-headline {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.md-typeset .ar-hero .ar-hero-tagline {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-hero .md-button {
+  margin: 0.25rem 0.5rem 0.25rem 0;
+}
+
+/* Narrow screens: stack logo above the text */
+@media screen and (max-width: 44.984375em) {
+  .ar-hero {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .ar-hero-logo img {
+    width: 200px;
+  }
+
+  /* Home page: everything centred, the cards, page date and footer too */
+  .md-typeset .ar-card .ar-card-body,
+  body:has(.ar-hero) .md-source-file,
+  body:has(.ar-hero) .md-footer-meta__inner,
+  body:has(.ar-hero) .md-footer__inner {
+    text-align: center;
+  }
+
+  body:has(.ar-hero) .md-footer-meta__inner,
+  body:has(.ar-hero) .md-social,
+  body:has(.ar-hero) .md-footer__inner {
+    justify-content: center;
+  }
+
+  body:has(.ar-hero) .md-footer__link {
+    margin: 0 auto;
+  }
+}
+
+/* Home page cards: linked header band on top, description below */
+.md-typeset .ar-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1em 0;
+}
+
+.md-typeset .ar-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+}
+
+.md-typeset .ar-card > p {
+  margin: 0;
+}
+
+.md-typeset .ar-card .ar-card-header {
+  display: block;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 125ms;
+}
+
+.md-typeset .ar-card a.ar-card-header:hover,
+.md-typeset .ar-card a.ar-card-header:focus {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color--dark);
+  text-decoration: none;
+}
+
+/* Header without a page: muted band */
+.md-typeset .ar-card span.ar-card-header,
+.md-typeset .ar-card p.ar-card-header {
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .ar-card .ar-card-body {
+  padding: 0.8rem 1rem 1rem;
+}
+
+/* Header: site name links home, keeps the header text style */
+.md-header__topic .ar-header-home,
+.md-header__topic .ar-header-home:hover {
+  color: inherit;
+}
+
+/* Header: two repository widgets side by side, sized to their content.
+   Shown from the width where the theme shows its source widget */
+@media screen and (min-width: 60em) {
+  .md-header__source {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.2rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
+.md-header__source .ar-source {
+  width: auto;
+}
+
+.md-header__source .ar-source .md-source__repository,
+.md-header__source .ar-source .md-source__facts,
+.md-header__source .ar-source .md-source__fact {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* Mobile menu: library and integration repositories one under the other */
+.md-nav__source .ar-source + .ar-source {
+  margin-top: 0.4rem;
+}
+
+/* Footer: social link with a text label next to the icon, on one line */
+.md-social__link.ar-social__link--label {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  width: auto;
+  white-space: nowrap;
+}
+
+/* SVG without own width collapses in a flex row */
+.md-social__link.ar-social__link--label svg {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.ar-social__label {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* Footer: room between labelled links */
+.md-social {
+  gap: 0.8rem;
+}
+
+/* Hero with an icon instead of the logo */
+.md-typeset .ar-hero-icon .twemoji {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ar-hero-icon .twemoji svg {
+  width: 100%;
+  max-height: none;
+  height: 100%;
+}
+
+/* Page sections: card groups set apart with a tinted background */
+.md-typeset .ar-section {
+  margin: 2rem 0;
+  padding: 0.2rem 1.2rem 0.4rem;
+  border-radius: 0.4rem;
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .ar-section h2 {
+  margin-top: 1rem;
+}
+
+/* Card headers inside sections: lighter than on the home page */
+.md-typeset .ar-section .ar-card {
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .ar-section .ar-card .ar-card-header {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.md-typeset .ar-thanks {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Tabs: dropdown for sections listed in extra.dropdown_tabs.
+   Tabs show from 76.25em; below, the drawer lists the pages */
+@media screen and (min-width: 76.25em) {
+  /* The theme clips the tab list: overflow, contain and an edge fade mask */
+  .md-tabs,
+  .md-tabs__list {
+    overflow: visible;
+    contain: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .ar-tabs__dropdown {
+    position: relative;
+  }
+
+  .ar-tabs__menu {
+    position: absolute;
+    top: 100%;
+    left: -0.6rem;
+    z-index: 5;
+    display: none;
+    min-width: 9rem;
+    margin: 0;
+    padding: 0.3rem 0;
+    list-style: none;
+    background-color: var(--md-default-bg-color);
+    border-radius: 0.2rem;
+    box-shadow: var(--md-shadow-z2);
+  }
+
+  .ar-tabs__dropdown:hover .ar-tabs__menu,
+  .ar-tabs__dropdown:focus-within .ar-tabs__menu {
+    display: block;
+  }
+
+  .ar-tabs__menu-link {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    color: var(--md-default-fg-color);
+  }
+
+  .ar-tabs__menu-link:hover,
+  .ar-tabs__menu-link--active {
+    color: var(--md-accent-fg-color);
+  }
+}
+
+/* Changelog: one card per minor version, styled like .ar-section */
+.md-typeset .ar-release {
+  margin: 1.5rem 0;
+  padding: 0 1.2rem 0.2rem;
+  border-radius: 0.4rem;
+  background-color: var(--md-code-bg-color);
+}
+
+/* Minor version heading at the top of the card */
+.md-typeset .ar-release h3 {
+  margin: 0;
+  padding-top: 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Releases inside the card, divided by a line */
+.md-typeset .ar-release-entry + .ar-release-entry {
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+/* Release title left, date and release link right; stacked when narrow */
+.md-typeset .ar-release-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding: 0.8rem 0 0.2rem;
+}
+
+.md-typeset .ar-release-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Latest and Milestone tags next to the release title */
+.md-typeset .ar-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.5em;
+  border-radius: 1em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ar-badge--milestone {
+  background-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .ar-badge--prerelease {
+  background-color: var(--md-default-fg-color--light);
+}
+
+/* Section blocks inside a release */
+.md-typeset .ar-release-block {
+  margin: 0.4rem 0 0.8rem;
+}
+
+/* Section labels: not headings, so not in the outline */
+.md-typeset .ar-release-section {
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-release-section .twemoji {
+  margin-right: 0.3rem;
+}
+
+.md-typeset .ar-release-block--breaking .ar-release-section .twemoji {
+  color: #d50032;
+}
+
+.md-typeset .ar-release-block--features .ar-release-section .twemoji {
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ar-release-block--fixes .ar-release-section .twemoji {
+  color: #ef6c00;
+}
+
+.md-typeset .ar-release-block ul {
+  margin-top: 0.2rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Compact list: theme spacing makes long releases very tall */
+.md-typeset .ar-release-block li {
+  margin-bottom: 0.15em;
+}
+
+.md-typeset .ar-release-block li > p {
+  margin: 0;
+}
+
+/* Date and icon as one link, grey until hovered */
+.md-typeset .ar-changelog-meta {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.md-typeset .ar-changelog-meta a {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-changelog-meta a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .ar-changelog-meta .twemoji {
+  margin-left: 0.2rem;
+}
+
+/* Roadmap: one row per feature on the line, library release left,
+   integration release right */
+.md-typeset .ar-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(10rem, 14rem) 1fr;
+  column-gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+/* Line in the middle */
+.md-typeset .ar-timeline::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: calc(50% - 0.1rem);
+  width: 0.2rem;
+  border-radius: 0.1rem;
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .ar-timeline-head,
+.md-typeset .ar-timeline-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.md-typeset .ar-timeline-head span {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.md-typeset .ar-timeline-head span:first-child,
+.md-typeset .ar-timeline-side--library {
+  text-align: right;
+}
+
+/* Year or status on the line */
+.md-typeset .ar-timeline-group {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 1.2rem 0 0.6rem;
+  padding: 0.1rem 0.8rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+}
+
+/* Feature name in a box on the line */
+.md-typeset .ar-timeline-feature {
+  position: relative;
+  margin: 0.25rem 0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  font-weight: 700;
+  text-align: center;
+  background-color: var(--md-code-bg-color);
+}
+
+/* Milestone: a major step, in the primary colour */
+.md-typeset .ar-timeline-feature--milestone {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ar-timeline-side p {
+  margin: 0;
+}
+
+/* Version and date, grey until hovered */
+.md-typeset .ar-timeline-meta {
+  font-size: 0.75rem;
+}
+
+.md-typeset .ar-timeline-meta a {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-timeline-meta a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+
+/* Narrow screens: feature, then both releases under it */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .ar-timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .md-typeset .ar-timeline::before,
+  .md-typeset .ar-timeline-head {
+    display: none;
+  }
+
+  .md-typeset .ar-timeline-feature {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-top: 0.6rem;
+  }
+
+  .md-typeset .ar-timeline-side--library {
+    text-align: left;
+  }
+
+  .md-typeset .ar-timeline-side--integration {
+    text-align: right;
+  }
+
+  .md-typeset .ar-timeline-side--library .ar-timeline-meta::before {
+    content: "Library ";
+  }
+
+  .md-typeset .ar-timeline-side--integration .ar-timeline-meta::before {
+    content: "Integration ";
+  }
+}
+
+/* Flag next to a language name */
+.md-typeset .ar-flag {
+  height: 0.9em;
+  margin-right: 0.3em;
+  vertical-align: -0.05em;
+  border-radius: 0.1em;
+}
+/* Device pages: compact header with picture, names and support facts */
+.md-typeset .ar-device-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.md-typeset .ar-device-head > p:first-child {
+  flex: 0 0 9rem;
+  margin: 0;
+}
+
+.md-typeset .ar-device-picture img {
+  display: block;
+  width: 9rem;
+  max-height: 9rem;
+  object-fit: contain;
+}
+
+.md-typeset .ar-device-placeholder {
+  display: block;
+  width: 9rem;
+  max-height: 9rem;
+  padding: 1.5rem;
+  opacity: 0.5;
+}
+
+.md-typeset .ar-device-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.md-typeset .ar-device-text h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .ar-device-models {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-device-links {
+  margin: 0.8rem 0 0;
+}
+
+.md-typeset .ar-device-links .md-button {
+  margin: 0 0.4rem 0.3rem 0;
+  padding: 0.3em 1em;
+  font-size: 0.7rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .ar-device-head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Device gallery: one scrolling row */
+.md-typeset .ar-gallery p {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.md-typeset .ar-gallery a {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.md-typeset .ar-gallery img {
+  display: block;
+  height: 7rem;
+  width: auto;
+  border-radius: 0.3rem;
+  background: var(--md-code-bg-color);
+}
+
+/* Spec tables: label column, fine row lines, no header row */
+.md-typeset table.ar-specs {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.md-typeset table.ar-specs th,
+.md-typeset table.ar-specs td {
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset table.ar-specs tr:first-child th,
+.md-typeset table.ar-specs tr:first-child td {
+  border-top: none;
+}
+
+.md-typeset table.ar-specs th {
+  width: 10rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Lightbox for device pictures */
+.ar-lightbox-dialog {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 0;
+  border: none;
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color);
+}
+
+.ar-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.ar-lightbox-dialog img {
+  display: block;
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.ar-lightbox-dialog button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.4rem 0.8rem;
+  font-size: 1.6rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.ar-lightbox-dialog .ar-lightbox-prev { left: 0.5rem; }
+.ar-lightbox-dialog .ar-lightbox-next { right: 0.5rem; }
+
+.ar-lightbox-dialog .ar-lightbox-close {
+  top: 0.5rem;
+  right: 0.5rem;
+  transform: none;
+}
+
+/* Spec cards: icon and label, big value, detail lines */
+.md-typeset .ar-spec-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.md-typeset .ar-spec-card {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-default-bg-color);
+  border-radius: 0.3rem;
+  box-shadow: var(--md-shadow-z1);
+}
+
+.md-typeset .ar-spec-card p {
+  margin: 0;
+}
+
+.md-typeset .ar-spec-card span {
+  display: block;
+}
+
+/* Short label when the full one does not fit the card */
+.md-typeset .ar-spec-card {
+  container-type: inline-size;
+}
+
+.md-typeset .ar-spec-card .ar-spec-label span.ar-label-full {
+  display: inline;
+}
+
+.md-typeset .ar-spec-card .ar-spec-label span.ar-label-short {
+  display: none;
+}
+
+@container (max-width: 8.5rem) {
+  .md-typeset .ar-spec-card .ar-spec-label span.ar-label-full {
+    display: none;
+  }
+
+  .md-typeset .ar-spec-card .ar-spec-label span.ar-label-short {
+    display: inline;
+  }
+}
+
+.md-typeset .ar-spec-card .ar-spec-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.md-typeset .ar-spec-card .ar-spec-label .twemoji {
+  display: inline-flex;
+  margin-right: 0.2rem;
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ar-spec-card .ar-spec-value {
+  margin: 0.1rem 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+/* Status colours on spec card values */
+.md-typeset .ar-spec-card--good .ar-spec-value {
+  color: #2e7d32;
+}
+
+.md-typeset .ar-spec-card--warn .ar-spec-value {
+  color: #b26a00;
+}
+
+.md-typeset .ar-spec-card--bad .ar-spec-value {
+  color: #c62828;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-spec-card--good .ar-spec-value {
+  color: #66bb6a;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-spec-card--warn .ar-spec-value {
+  color: #ffb74d;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-spec-card--bad .ar-spec-value {
+  color: #ef5350;
+}
+
+/* Missing data: visible as a gap, not as a value */
+.md-typeset .ar-unknown {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .ar-spec-card .ar-spec-value.ar-unknown {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--md-default-fg-color--lighter);
+}
+
+/* Software groups inside the section */
+.md-typeset .ar-section h3:has(+ table.ar-specs),
+.md-typeset .ar-section h3:has(+ .ar-spec-cards) {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Port pictures: full width under the port cards */
+/* One row: pictures share the width, scroll sideways when they do not fit */
+.md-typeset .ar-port-pictures p {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.md-typeset .ar-port-pictures a {
+  flex: 1 0 min(20rem, 85%);
+  scroll-snap-align: start;
+}
+
+.md-typeset .ar-port-pictures img {
+  display: block;
+  width: 100%;
+  max-height: 14rem;
+  object-fit: contain;
+  border-radius: 0.3rem;
+  background: var(--md-default-bg-color);
+}
+
+/* Phones: two cards per row instead of one */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .ar-spec-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .md-typeset .ar-spec-card {
+    padding: 0.5rem 0.6rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Device menu: product line groups inside a WiFi generation are always open headings (nav-groups.js) */
+.md-nav__item--nested.ar-nav-group > .md-nav__link {
+  pointer-events: none;
+  margin-top: 0.6em;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.md-nav__item--nested.ar-nav-group > .md-nav__link .md-nav__icon,
+.md-nav__item--nested.ar-nav-group > .md-nav > .md-nav__title {
+  display: none;
+}
+.md-nav__item--nested.ar-nav-group > .md-nav {
+  position: static;
+  display: block;
+  height: auto;
+  margin-left: 0;
+  background: none;
+  box-shadow: none;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.md-nav__item--nested.ar-nav-group > .md-nav > .md-nav__list {
+  overflow: visible;
+}
+
+/* Device list: toolbar (devices-list.js) */
+.md-typeset .ar-devices-toolbar {
+  margin: 1rem 0 1.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.4rem;
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .ar-devices-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.md-typeset .ar-devices-search {
+  flex: 1 1 12rem;
+}
+
+.md-typeset .ar-devices-toolbar input,
+.md-typeset .ar-devices-toolbar select {
+  padding: 0.3rem 0.5rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-bg-color);
+  font: inherit;
+  font-size: 0.7rem;
+}
+
+.md-typeset .ar-devices-toolbar input {
+  width: 100%;
+}
+
+.md-typeset .ar-devices-sort {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Filter groups side by side on wide screens, stacked on narrow ones */
+.md-typeset .ar-devices-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.4rem 1.5rem;
+}
+
+.md-typeset .ar-devices-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.md-typeset .ar-devices-filter-label {
+  min-width: 3.6rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-chip {
+  padding: 0.15rem 0.6rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+  color: var(--md-default-fg-color);
+  background: none;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.md-typeset .ar-chip:hover,
+.md-typeset .ar-chip:focus-visible {
+  border-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .ar-chip[aria-pressed="true"] {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .ar-devices-count {
+  margin: 0 0 0 auto;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Device list: card grid; cards share row tracks (subgrid) so rows align */
+.md-typeset .ar-device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0 0.8rem;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.md-typeset .ar-device-card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  padding: 0.6rem;
+  border-radius: 0.4rem;
+  background-color: var(--md-code-bg-color);
+  font-size: 0.65rem;
+}
+
+.md-typeset .ar-device-card[hidden],
+.md-typeset .ar-devices-gen[hidden],
+.md-typeset .ar-devices-line[hidden] {
+  display: none;
+}
+
+.md-typeset .ar-device-card-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7rem;
+  padding: 0.4rem;
+}
+
+.md-typeset .ar-device-card-picture img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Placeholder for devices without a picture */
+.md-typeset .ar-device-card-picture img.ar-device-card-placeholder {
+  max-width: 60%;
+  opacity: 0.5;
+}
+
+.md-typeset .ar-device-card-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset .ar-device-card-name:hover,
+.md-typeset .ar-device-card-name:focus-visible {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .ar-device-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.25rem;
+}
+
+/* Amazon link left, WiFi generation right */
+.md-typeset .ar-device-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+/* Other model names: one chip each, wrapping between chips only */
+.md-typeset .ar-device-card-models {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.2rem;
+}
+
+.md-typeset .ar-device-card-models code {
+  padding: 0 0.3em;
+  font-size: 0.55rem;
+  white-space: nowrap;
+}
+
+.md-typeset .ar-tag {
+  padding: 0 0.4rem;
+  border-radius: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .ar-tag--good {
+  color: #2e7d32;
+  background-color: rgba(46, 125, 50, 0.12);
+}
+
+.md-typeset .ar-tag--warn {
+  color: #b26a00;
+  background-color: rgba(178, 106, 0, 0.12);
+}
+
+.md-typeset .ar-tag--bad {
+  color: #c62828;
+  background-color: rgba(198, 40, 40, 0.12);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-tag--good {
+  color: #66bb6a;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-tag--warn {
+  color: #ffb74d;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-tag--bad {
+  color: #ef5350;
+}
+
+.md-typeset .ar-devices-empty,
+.md-typeset .ar-devices-note {
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Phones: filter label above its chips */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .ar-devices-filter-label {
+    flex-basis: 100%;
+  }
+}
