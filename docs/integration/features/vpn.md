@@ -62,6 +62,8 @@ A client, server unit or peer the router stops reporting removes its entities.
 
 Client and server state sensors: `connected`, `connecting`, `disconnected`, `error`.
 
+A server shows them as Running, Starting, Stopped and Error: `connected` means the server runs, not that a client is connected.
+
 ## Actions
 
 The switches turn a client profile or server unit on and off.
