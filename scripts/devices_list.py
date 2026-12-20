@@ -2,7 +2,8 @@
 
 The registry ``devices/*.json`` is the only source of device data. This
 script writes its short form, ``devices.json`` in the built site, which the
-README bots of the library and the integration download after each deploy.
+README bots and the issue labeler of the library and the integration download
+after each deploy.
 A device without a status is expected to work, as on the device pages.
 
 Run after the build: ``PYTHONPATH=extensions uv run python scripts/devices_list.py``
@@ -29,6 +30,18 @@ EMOJI = {"confirmed": "💚", "expected": "💛", "not_supported": "❌"}
 LABELS = {"expected": "Expected to work"}
 
 
+def aliases_of(device: dict[str, Any], known: set[str]) -> list[str]:
+    """Other names of one device."""
+    names = [
+        device["model"],
+        device["name"],
+        *device.get("model_alt", []),
+        *device.get("name_alt", []),
+        *device.get("bundles", []),
+    ]
+    return [name for name in dict.fromkeys(names) if name and name not in known]
+
+
 def sort_key(device: dict[str, Any]) -> list[Any]:
     """Sort by model, numbers by value: BT6 before BT10."""
     name = device["name"].lower()
@@ -49,6 +62,9 @@ def entry(device: dict[str, Any]) -> dict[str, Any]:
     amazon = device.get("links", {}).get("amazon")
     if amazon:
         item["amazon"] = amazon
+    aliases = aliases_of(device, {item["name"], item["slug"]})
+    if aliases:
+        item["aliases"] = aliases
     return item
 
 
