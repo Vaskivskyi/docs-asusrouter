@@ -69,10 +69,10 @@ def merlin() -> dict[str, dict]:
     """Merlin support by page name: stable, beta or the last version (EOL)."""
     found: dict[str, dict] = {}
     retired = False
-    for row in re.findall(r"<tr>(.*?)</tr>", get(MERLIN_URL), flags=re.S):
+    for row in re.findall(r"<tr>(.*?)</tr>", get(MERLIN_URL), flags=re.DOTALL):
         cells = [
             html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
-            for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)
+            for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.DOTALL)
         ]
         cells += [""] * (3 - len(cells))
         model, stable, beta = cells[:3]

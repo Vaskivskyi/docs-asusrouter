@@ -213,7 +213,9 @@ def table(rows: list[tuple[str, str]]) -> list[str]:
     """Spec table without a header row; a newline in a value breaks the line."""
     lines = ['<table class="ar-specs">']
     for label, value in rows:
-        text = html.escape(value).replace("\n", "<br>") if known(value) else UNKNOWN_HTML
+        text = (
+            html.escape(value).replace("\n", "<br>") if known(value) else UNKNOWN_HTML
+        )
         lines.append(f"<tr><th>{html.escape(label)}</th><td>{text}</td></tr>")
     return [*lines, "</table>", ""]
 
@@ -293,9 +295,7 @@ def tested(device: dict[str, Any]) -> list[str]:
     for kind in ("stock", "merlin"):
         versions = device.get("tested", {}).get(kind, [])
         if versions:
-            details.append(
-                f"Tested on {kind}: " + ", ".join(code(v) for v in versions)
-            )
+            details.append(f"Tested on {kind}: " + ", ".join(code(v) for v in versions))
     return card(
         "material-check-decagram",
         "AsusRouter",
@@ -355,8 +355,10 @@ def header(device: dict[str, Any]) -> list[str]:
     lines = ['<div class="ar-device-head" markdown>', ""]
     if (IMAGES / slug / "main.webp").exists():
         lines += [
-            f"[![{alt(device, 'main.webp')}]({slug}/main.webp)]({slug}/main.webp)"
-            "{ .ar-device-picture .ar-lightbox }",
+            (
+                f"[![{alt(device, 'main.webp')}]({slug}/main.webp)]({slug}/main.webp)"
+                "{ .ar-device-picture .ar-lightbox }"
+            ),
             "",
         ]
     else:
@@ -526,7 +528,12 @@ def system(specs: dict[str, Any], processor: str = "CPU") -> list[str]:
     return cards(
         [
             card("material-cpu-64-bit", processor, cpu_value, cpu_details),
-            card("material-memory", "RAM", size(ram), [ram["type"]] if ram.get("type") else []),
+            card(
+                "material-memory",
+                "RAM",
+                size(ram),
+                [ram["type"]] if ram.get("type") else [],
+            ),
             card("material-sd", "Storage", size(flash), ["Flash"] if flash else []),
         ]
     )
@@ -534,7 +541,11 @@ def system(specs: dict[str, Any], processor: str = "CPU") -> list[str]:
 
 def size(data: dict[str, Any]) -> str:
     """Capacity with units."""
-    return f"{data['capacity']} {data.get('units', '')}".strip() if data.get("capacity") else ""
+    return (
+        f"{data['capacity']} {data.get('units', '')}".strip()
+        if data.get("capacity")
+        else ""
+    )
 
 
 def speed(mbps: str) -> str:
@@ -561,7 +572,9 @@ def ports(device: dict[str, Any]) -> list[str]:
             f"{count} × {f'USB {rate}' if kind == 'usb' else speed(rate)}"
             for rate, count in rates.items()
         ]
-        items.append(card(icon, label, f"{total} port{'s' if total > 1 else ''}", details))
+        items.append(
+            card(icon, label, f"{total} port{'s' if total > 1 else ''}", details)
+        )
     pictures = strip(device, r"ports-\d+\.webp", "ar-port-pictures")
     return section("Ports", [*(cards(items) or [UNKNOWN_HTML, ""]), *pictures])
 
@@ -609,11 +622,18 @@ def hardware(device: dict[str, Any]) -> list[str]:
     if power.get("input"):
         power_details.append(f"Input {power['input']}")
     # Devices powered straight from the mains have no adapter output
-    power_value = outputs[0] if outputs else ("Built-in" if power.get("builtin") else "")
+    power_value = (
+        outputs[0] if outputs else ("Built-in" if power.get("builtin") else "")
+    )
     body = cards(
         [
             card("material-power-plug", "Power", power_value, power_details),
-            card("material-ruler-square", "Size", size_text, ["L × W × H"] if size_text else []),
+            card(
+                "material-ruler-square",
+                "Size",
+                size_text,
+                ["L × W × H"] if size_text else [],
+            ),
             card("material-weight-gram", "Weight", weight, []),
         ]
     )
@@ -636,7 +656,9 @@ def led_card(leds: list[Any]) -> list[str]:
     counts = [(entry, 1) if isinstance(entry, str) else tuple(entry) for entry in leds]
     total = sum(count for _, count in counts)
     value = f"{total} LED{'s' if total != 1 else ''}" if total else ""
-    details = [name(key) if count == 1 else f"{count} × {name(key)}" for key, count in counts]
+    details = [
+        name(key) if count == 1 else f"{count} × {name(key)}" for key, count in counts
+    ]
     return card("material-led-on", "LED", value, details)
 
 
@@ -778,7 +800,10 @@ def software(device: dict[str, Any]) -> list[str]:
     if wan.get("nat_passthrough"):
         wan_parts.append("NAT passthrough: " + names(wan["nat_passthrough"]))
     # A number is the rule limit, True means supported with no known limit
-    for key, label in (("forwarding", "port forwarding"), ("triggering", "port triggering")):
+    for key, label in (
+        ("forwarding", "port forwarding"),
+        ("triggering", "port triggering"),
+    ):
         if wan.get(key) is True:
             wan_parts.append(label.capitalize())
         elif wan.get(key):
@@ -867,9 +892,11 @@ def render(slug: str) -> list[str]:
             else []
         ),
         "!!! note",
-        "    Specifications may be incomplete or out of date. Corrections are "
-        "welcome as a [docs issue]"
-        "(https://github.com/Vaskivskyi/docs-asusrouter/issues/new/choose)",
+        (
+            "    Specifications may be incomplete or out of date. Corrections are "
+            "welcome as a [docs issue]"
+            "(https://github.com/Vaskivskyi/docs-asusrouter/issues/new/choose)"
+        ),
         "",
     ]
 
@@ -997,33 +1024,39 @@ def toolbar(devices: list[dict[str, Any]]) -> list[str]:
     lines_present = {line(d) for d in devices}
     return [
         '<div class="ar-devices-toolbar" hidden>',
-        '<div class="ar-devices-controls">'
-        '<label class="ar-devices-search"><span class="md-visually-hidden">'
-        "Search devices</span>"
-        '<input type="search" placeholder="Search models" autocomplete="off">'
-        "</label>"
-        '<label class="ar-devices-sort">Sort '
-        "<select>"
-        '<option value="grouped">By WiFi generation</option>'
-        '<option value="name">By name</option>'
-        '<option value="date">By latest firmware</option>'
-        '<option value="status">By status</option>'
-        "</select></label>"
-        '<p class="ar-devices-count" aria-live="polite"></p></div>',
+        (
+            '<div class="ar-devices-controls">'
+            '<label class="ar-devices-search"><span class="md-visually-hidden">'
+            "Search devices</span>"
+            '<input type="search" placeholder="Search models" autocomplete="off">'
+            "</label>"
+            '<label class="ar-devices-sort">Sort '
+            "<select>"
+            '<option value="grouped">By WiFi generation</option>'
+            '<option value="name">By name</option>'
+            '<option value="date">By latest firmware</option>'
+            '<option value="status">By status</option>'
+            "</select></label>"
+            '<p class="ar-devices-count" aria-live="polite"></p></div>'
+        ),
         '<div class="ar-devices-filters">',
         chips(
             "gen",
             "WiFi",
             [(key, label) for key, label in WIFI.items() if key in present],
         ),
-        chips("line", "Line", [(name, name) for name in LINES if name in lines_present]),
         chips(
-            "status", "Status", [(key, value[0]) for key, value in STATUS.items()]
+            "line", "Line", [(name, name) for name in LINES if name in lines_present]
         ),
+        chips("status", "Status", [(key, value[0]) for key, value in STATUS.items()]),
         chips(
             "firmware",
             "Firmware",
-            [("merlin", "Merlin"), ("gnuton", "Gnuton"), ("current", "Not end of life")],
+            [
+                ("merlin", "Merlin"),
+                ("gnuton", "Gnuton"),
+                ("current", "Not end of life"),
+            ],
         ),
         "</div>",
         "</div>",
@@ -1034,8 +1067,7 @@ def toolbar(devices: list[dict[str, Any]]) -> list[str]:
 def device_list() -> list[str]:
     """Device cards grouped by WiFi generation, then by product line."""
     devices = [
-        json.loads(path.read_text(encoding="utf-8"))
-        for path in REGISTRY.glob("*.json")
+        json.loads(path.read_text(encoding="utf-8")) for path in REGISTRY.glob("*.json")
     ]
     lines = toolbar(devices)
     for key, label in WIFI.items():
@@ -1066,8 +1098,10 @@ def device_list() -> list[str]:
         "",
         '<p class="ar-devices-empty" hidden>No devices match the filters</p>',
         "",
-        "Amazon links are affiliate links: as an Amazon Associate I earn from "
-        "qualifying purchases",
+        (
+            "Amazon links are affiliate links: as an Amazon Associate I earn from "
+            "qualifying purchases"
+        ),
         "{ .ar-devices-note }",
         "",
     ]

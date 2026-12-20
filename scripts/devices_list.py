@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from device_groups import WIFI
+
 from devices import STATUS, model_label
 
 ROOT = Path(__file__).resolve().parent.parent

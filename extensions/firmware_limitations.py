@@ -49,8 +49,10 @@ class FirmwareLimitationsPreprocessor(Preprocessor):
                 "",
                 '!!! note "Firmware limitations"',
                 "",
-                "    Some behaviour of this module comes from the firmware and"
-                f" cannot be changed, see [Firmware limitations]({LINK}#{name})",
+                (
+                    "    Some behaviour of this module comes from the firmware and"
+                    f" cannot be changed, see [Firmware limitations]({LINK}#{name})"
+                ),
             ]
             return lines[: index + 1] + note + lines[index + 1 :]
         return lines

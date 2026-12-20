@@ -117,8 +117,10 @@ def render() -> list[str]:
     lines = [
         '<div class="ar-timeline" markdown>',
         "",
-        '<div class="ar-timeline-head"><span>Library</span><span></span>'
-        "<span>Integration</span></div>",
+        (
+            '<div class="ar-timeline-head"><span>Library</span><span></span>'
+            "<span>Integration</span></div>"
+        ),
         "",
     ]
     group = None
