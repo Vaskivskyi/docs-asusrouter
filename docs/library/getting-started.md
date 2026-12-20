@@ -2,13 +2,6 @@
 
 This page walks through the basic flow: connect to a device, read data from it, change something on it and close the connection.
 
-!!! warning "Version 2 is in beta"
-    This documentation describes AsusRouter 2.0, which is in beta. `pip install asusrouter` still installs version 1, documented in [Version 1](v1/README.md). To install version 2, allow pre-releases:
-
-    ```
-    pip install --pre asusrouter
-    ```
-
 AsusRouter requires Python 3.11 or newer. The library is fully asynchronous, so every call below runs inside an `async` function.
 
 ## Connect

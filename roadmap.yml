@@ -11,8 +11,8 @@
 # Major versions
 - title: Library 2.0 and integration 1.0
   milestone: true
-  library: dev
-  integration: dev
+  library: 2.0.0
+  integration: 1.0.0
 
 # Monitoring
 - title: CPU and RAM monitoring
@@ -23,7 +23,7 @@
   integration: 0.1.0
 - title: Boot time
   library: 0.2.0
-  integration: dev
+  integration: 1.0.0
 - title: Temperature monitoring
   library: 0.5.0
   integration: 0.4.0
@@ -35,7 +35,7 @@
   integration: 0.36.0
 - title: Traffic of every link
   library: 1.21.0
-  integration: dev
+  integration: 1.0.0
 - title: Per-client traffic monitoring
   library: planned
   integration: planned
@@ -66,9 +66,17 @@
 - title: Ping
   library: 1.11.0
 - title: Offline clients
-  library: dev
+  library: 2.0.0
 - title: Monitored clients
-  integration: dev
+  integration: 1.0.0
+- title: Client events as event entities
+  integration: 1.0.0
+- title: Client rescan
+  library: 2.0.0
+  integration: 1.0.0
+- title: DHCP settings
+  library: planned
+  integration: planned
 
 # Network
 - title: Port status
@@ -81,7 +89,7 @@
   library: 0.10.0
   integration: 0.11.0
 - title: WiFi 8 support
-  library: planned
+  library: 2.0.0
   integration: planned
 - title: Port forwarding
   library: 0.20.0
@@ -96,17 +104,29 @@
   library: 1.18.0
   integration: 0.37.0
 - title: DDNS registration and update
-  library: dev
+  library: 2.0.0
 - title: Network profiles (SDN)
-  library: dev
-  integration: dev
+  library: 2.0.0
+  integration: 1.0.0
 - title: Port forwarding rule control
-  library: dev
-  integration: dev
+  library: 2.0.0
+  integration: 1.0.0
 - title: Cable diagnostics
-  library: dev
+  library: 2.0.0
 - title: USB devices
-  library: dev
+  library: 2.0.0
+- title: Firewall
+  library: 2.0.0
+  integration: 1.0.0
+- title: WAN reconnect and public IP
+  library: 2.0.0
+  integration: 1.0.0
+- title: WAN settings
+  library: planned
+  integration: planned
+- title: Content filter
+  library: planned
+  integration: planned
 
 - title: AiProtection
   library: planned
@@ -129,8 +149,8 @@
   library: 1.1.0
   integration: 0.24.0
 - title: VPN server peers
-  library: dev
-  integration: dev
+  library: 2.0.0
+  integration: 1.0.0
 
 # System
 - title: Reboot
@@ -151,9 +171,20 @@
   library: 1.12.0
   integration: 0.33.0
 - title: System log
-  library: dev
+  library: 2.0.0
 - title: Router credentials control
-  library: dev
+  library: 2.0.0
+- title: Service restarts
+  library: 2.0.0
+  integration: 1.0.0
+- title: NVRAM read
+  library: 2.0.0
+- title: Translations
+  integration: 1.0.0
+- title: JSON-ready data export
+  library: planned
+- title: Firmware installation (new)
+  integration: planned
 
 # AiMesh
 - title: AiMesh nodes
@@ -163,8 +194,14 @@
   library: 1.10.0
   integration: 0.32.0
 - title: AiMesh backhaul and connection priority
-  library: dev
-  integration: dev
+  library: 2.0.0
+  integration: 1.0.0
+- title: AiMesh reboot and reconnect of each node
+  library: 2.0.0
+  integration: 1.0.0
+- title: AI board of GT-BE19000AI
+  library: planned
+  integration: planned
 - title: AiMesh node onboarding
   library: planned
   integration: planned

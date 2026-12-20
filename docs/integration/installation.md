@@ -6,7 +6,7 @@
 2. Open it, select **Install** and confirm with **Install**
 3. Restart Home Assistant if the Marketplace asks for it
 
-The Marketplace is built into Home Assistant 2026.11 and newer. On older versions, install AsusRouter from HACS
+The Marketplace is built into Home Assistant 2026.11 and newer. If you use HACS, AsusRouter is available there as well
 
 ## Manual
 
@@ -16,14 +16,9 @@ The Marketplace is built into Home Assistant 2026.11 and newer. On older version
 
 Installing from the `dev` branch is not supported.
 
-## Beta versions
+## Core ASUSWRT integration
 
-Version 1.0 is in beta. A normal install or update still gives version 0.x, documented in [Version 0.x](i0/getting-started.md). Read [Migrating from 0.x](migration.md) before you update
-
-The beta cannot be used together with the core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration in the same Home Assistant. Both use the `asusrouter` library: ASUSWRT needs version 1, the beta needs version 2
-
-- Marketplace: open AsusRouter in the Marketplace, open the menu (⋮) on the top right, select **Include pre-releases** and confirm with **Include**. Then install or update as usual
-- Manual: download the release marked as pre-release from the [releases](https://github.com/Vaskivskyi/ha-asusrouter/releases) page and install it as in [Manual](#manual)
+The integration can have issues when it runs at the same time as the core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration: both use the `asusrouter` library, and they may need different versions of it. Check the [release notes](https://github.com/Vaskivskyi/ha-asusrouter/releases) of the version you use: each release mentions its limitations
 
 ## Adding a device
 

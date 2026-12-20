@@ -70,7 +70,7 @@ A client that disappears from the router's list is kept as offline, with `connec
 | `nodes` | `dict[MacAddress, int]` | Online clients of each node |
 | `total` | `int | None` | Sum of all nodes. `None` when no node is reported |
 
-The count is read from the router's diagnostics. When the `DIAGNOSTICS` support flag is `False`, or the diagnostics return nothing, it is counted from the client list.
+The count of each node is read from the router's diagnostics. A node without a non-zero count there is counted from the client list, as some nodes keep reporting zero while clients are connected. When the `DIAGNOSTICS` support flag is `False`, every node is counted from the client list.
 
 ## Actions
 
