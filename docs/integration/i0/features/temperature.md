@@ -77,4 +77,3 @@
 -   Details:
 
     The temperature of the device 6 GHz radio module.
-

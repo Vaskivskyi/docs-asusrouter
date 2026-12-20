@@ -53,7 +53,8 @@ BOARD = re.compile(rb"\b(mt79\d\d)([a-z])-[a-z0-9_-]+")
 VARIANTS = {"MT7988D"}
 # System chips only: WiFi chips of the same vendors are named in the images too
 NAMED = re.compile(
-    rb"\b(ipq\d{4}|mt76(?:21|22|23|28)|mt798[1678]|bcm470[89]|bcm4906|bcm5301x)\b", re.I
+    rb"\b(ipq\d{4}|mt76(?:21|22|23|28)|mt798[1678]|bcm470[89]|bcm4906|bcm5301x)\b",
+    re.IGNORECASE,
 )
 # Names of a chip family, not of one chip: Qualcomm images name the platform
 FAMILY = {

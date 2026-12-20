@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args:
+          - --fix
+      - id: ruff-format
+        # Code examples in the pages keep their own layout
+        types_or: [python, pyi]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args:
+          - --branch=main
+      - id: check-yaml
+        # mkdocs.yml uses Python tags
+        args:
+          - --unsafe
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace

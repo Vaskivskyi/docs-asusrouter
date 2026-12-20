@@ -1,0 +1,30 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prek-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  prek:
+    name: prek
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+
+      # The branch guard is for local commits only
+      - name: Run prek
+        env:
+          SKIP: no-commit-to-branch
+        run: uvx prek run --all-files --show-diff-on-failure

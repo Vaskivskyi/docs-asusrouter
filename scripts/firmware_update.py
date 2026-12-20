@@ -38,7 +38,7 @@ ROG_SITES = {"rog.asus.com": "global", "rog.asus.com.cn": "cn"}
 ASUS_SITES = {"www.asus.com", "www.asus.com.cn"}
 GROUP_ID = re.compile(r'"productGroupID":(\d+)')
 # Page data of a www.asus.com support page: a flat JSON array, values by index
-PAGE_DATA = re.compile(r"<script[^>]*data-nuxt-data[^>]*>(.*?)</script>", re.S)
+PAGE_DATA = re.compile(r"<script[^>]*data-nuxt-data[^>]*>(.*?)</script>", re.DOTALL)
 # Hardware version in a firmware title, e.g. "ASUS RT-BE58U V2 Firmware version ..."
 HARDWARE = re.compile(r"\bV(\d+)\b")
 
@@ -47,6 +47,8 @@ def hardware_of(title: str) -> str:
     """Hardware version named in a firmware title, empty for the first one."""
     match = HARDWARE.search(title)
     return f"V{match.group(1)}" if match else ""
+
+
 # Firmware versions start with 3.0.0.4. (up to WiFi 6E) or 3.0.0.6. (WiFi 7)
 VERSION_PREFIX = re.compile(r"^3\.0\.0\.\d+\.")
 # Some old releases write the build with a dot: 386.51312
@@ -72,6 +74,8 @@ def model_code(model: str) -> str:
 def names_model(title: str, models: list[str]) -> bool:
     """Whether a firmware title names one of the models."""
     return any(model_code(model) in compact(title) for model in models)
+
+
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 TIMEOUT = 30
 
