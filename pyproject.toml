@@ -3,5 +3,5 @@ name = "docs-asusrouter"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "zensical>=0.1.6",
+    "zensical>=0.1.7",
 ]
