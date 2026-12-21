@@ -11,6 +11,8 @@ Devices known to the router: online clients with their current connection, and o
 | `ARClientsSourceUniversal` | | `dict[MacAddress, ARClient]` |
 | `ARClientsCountSourceUniversal` | | `ARClientsCount` |
 | `ARClientsCountSource` | `target`: MAC address of one device | `ARClientsCount`, one node |
+| `ARClientsWirelessCountSourceUniversal` | | `ARClientsCount` |
+| `ARClientsWirelessCountSource` | `target`: MAC address of one device | `ARClientsCount`, one node |
 
 ## Data
 
@@ -70,7 +72,9 @@ A client that disappears from the router's list is kept as offline, with `connec
 | `nodes` | `dict[MacAddress, int]` | Online clients of each node |
 | `total` | `int | None` | Sum of all nodes. `None` when no node is reported |
 
-The count of each node is read from the router's diagnostics. A node without a non-zero count there is counted from the client list, as some nodes keep reporting zero while clients are connected. When the `DIAGNOSTICS` support flag is `False`, every node is counted from the client list.
+`ARClientsCountSource` counts the online clients of each node from the client list, as the router web panel does. Every requested node is reported, a node without clients with `0`.
+
+`ARClientsWirelessCountSource` reads the clients on the WiFi radios of each node from the router's diagnostics. A node the diagnostics do not report is left out. When the `DIAGNOSTICS` support flag is `False`, the source returns no nodes.
 
 ## Actions
 
