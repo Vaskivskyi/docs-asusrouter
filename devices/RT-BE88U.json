@@ -36,15 +36,13 @@
     },
     "merlin": {
       "eol": false,
-      "latest": "102.9",
+      "latest": "102.10",
       "latest_date": "",
-      "latest_beta": "102.10-beta3",
+      "latest_beta": "",
       "stable": [
         102
       ],
-      "beta": [
-        102
-      ],
+      "beta": [],
       "alpha": [],
       "gnuton": false,
       "plan": false
