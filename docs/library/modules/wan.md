@@ -16,7 +16,7 @@ WAN connections of the router: state, addresses, configuration, dual WAN and WAN
 
 | Field | Type | Description |
 |---|---|---|
-| `active_unit` | `int | None` | Index of the active WAN unit |
+| `active_unit` | `int | None` | Index of the WAN unit in use, as in the router web panel: with load balance the first connected unit, else the primary unit |
 | `active` | `ARWanUnit | None` | The active WAN unit |
 | `units` | `dict[int, ARWanUnit]` | WAN units `0` and `1` |
 | `internet` | `bool | None` | Router has internet access. `None` when unknown |

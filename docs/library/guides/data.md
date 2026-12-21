@@ -19,7 +19,7 @@ Some sources take parameters:
 
 | Source | Parameters |
 |---|---|
-| `ARSystemStatusSource`, `ARClientsCountSource` | `target`: MAC address of one device. Without it, the router and all AiMesh nodes are reported |
+| `ARSystemStatusSource`, `ARClientsCountSource`, `ARClientsWirelessCountSource` | `target`: MAC address of one device. Without it, the router and all AiMesh nodes are reported |
 | `ARTrafficSource`, `ARTrafficAiMeshSource` | `link`, `target`: one link or one device |
 | `ARSpeedTestSource` | `server_id`, `iface` |
 | `ARNvramIndexSource` | `kind`, `index` |
