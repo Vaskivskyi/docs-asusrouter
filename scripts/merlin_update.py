@@ -15,13 +15,20 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
+from collections.abc import Callable
+from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "devices"
 MERLIN_URL = "https://asuswrt-merlin.net/"
 GNUTON_URL = "https://gnuton.asuswrt-merlin.net/firmware/"
+# The Merlin page fails now and then; delay in seconds
+ATTEMPTS = 3
+RETRY_DELAY = 20
 
 # Names on the Merlin / Gnuton pages that differ from the registry slug
 ALIASES = {
@@ -51,10 +58,37 @@ GNUTON_RELEASE = re.compile(
 )
 
 
-def get(url: str) -> str:
+def get(url: str) -> tuple[int, str]:
+    """Status and text of a page, also of an error page."""
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read().decode("utf-8")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, response.read().decode("utf-8")
+    except HTTPError as error:
+        return error.code, error.read().decode("utf-8", errors="replace")
+
+
+def summary(page: str) -> str:
+    """Start of the visible text of a page."""
+    text = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", page, flags=re.DOTALL)
+    return " ".join(html.unescape(text).replace("`", "'").split())[:300]
+
+
+def releases(url: str, parse: Callable[[str], dict[str, dict]]) -> dict[str, dict]:
+    """Releases of a page, empty when every attempt failed."""
+    for attempt in range(1, ATTEMPTS + 1):
+        if attempt > 1:
+            time.sleep(RETRY_DELAY)
+        try:
+            status, page = get(url)
+        except (HTTPException, OSError, UnicodeDecodeError) as error:
+            result = f"{type(error).__name__}: {error}"
+        else:
+            if status == 200 and (found := parse(page)):
+                return found
+            result = f"status {status}, {len(page)} characters: {summary(page)}"
+        print(f"{url} attempt {attempt} of {ATTEMPTS}: no releases, {result}")
+    return {}
 
 
 def version(text: str) -> str:
@@ -65,11 +99,11 @@ def branch(text: str) -> int:
     return int(re.match(r"\d+", text).group())
 
 
-def merlin() -> dict[str, dict]:
+def merlin(page: str) -> dict[str, dict]:
     """Merlin support by page name: stable, beta or the last version (EOL)."""
     found: dict[str, dict] = {}
     retired = False
-    for row in re.findall(r"<tr>(.*?)</tr>", get(MERLIN_URL), flags=re.DOTALL):
+    for row in re.findall(r"<tr>(.*?)</tr>", page, flags=re.DOTALL):
         cells = [
             html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
             for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.DOTALL)
@@ -89,10 +123,10 @@ def merlin() -> dict[str, dict]:
     return found
 
 
-def gnuton() -> dict[str, dict]:
+def gnuton(page: str) -> dict[str, dict]:
     """Gnuton latest build by page name, with its date."""
     found: dict[str, dict] = {}
-    for m in GNUTON_RELEASE.finditer(get(GNUTON_URL)):
+    for m in GNUTON_RELEASE.finditer(page):
         pre = m["pre"] == "true"
         found[m["model"]] = {
             "latest": "" if pre else version(m["version"]),
@@ -106,7 +140,10 @@ def main() -> int:
     slugs = {p.stem for p in REGISTRY.glob("*.json")}
     support: dict[str, dict] = {}
     unknown = []
-    for source, gnuton_build in ((merlin(), False), (gnuton(), True)):
+    for source, gnuton_build in (
+        (releases(MERLIN_URL, merlin), False),
+        (releases(GNUTON_URL, gnuton), True),
+    ):
         if not source:
             print(
                 f"no releases found on the {'Gnuton' if gnuton_build else 'Merlin'} page"
