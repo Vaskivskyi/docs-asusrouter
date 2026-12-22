@@ -77,13 +77,14 @@ WireGuard: `PUBLIC_KEY`, `PRIVATE_KEY` (`Password`), `PSK` (pre-shared keys on),
 | `DEFAULT_WAN` | `bool` | Profile is the default route |
 | `DEFAULT_WAN_SUPPORT` | `bool` | Profile can be the default route |
 | `POSITION`, `VPNC_INDEX` | `int` | Position and ID in the VPN Fusion list |
+| `ADDRESS` | `IpAddress`, `IpInterface` | Address of the client in the VPN. `IpAddress` for OpenVPN, the Local IP of the router VPN status page, `IpInterface` for WireGuard |
 | `CONNECTED_SINCE` | `datetime` | Start of the connection, timezone-aware |
 | `REMOTE_ADDRESS`, `REMOTE_PORT` | `IpAddress`, `int` | Server endpoint reached |
 | `RX_BYTES`, `TX_BYTES` | `int` | Tunnel transport traffic, bytes |
 | `TUN_TAP_RX_BYTES`, `TUN_TAP_TX_BYTES`, `AUTH_RX_BYTES`, `PRE_COMPRESS_BYTES`, `POST_COMPRESS_BYTES`, `PRE_DECOMPRESS_BYTES`, `POST_DECOMPRESS_BYTES` | `int` | OpenVPN statistics, bytes |
 | `PPTP_OPTIONS` | `str` | PPTP options |
 
-WireGuard clients also report `ADDRESS`, `ALLOWED_IPS`, `DNS`, `ENDPOINT_ADDRESS`, `ENDPOINT_PORT`, `KEEPALIVE`, `MTU`, `NAT`, `PRIVATE_KEY`, `PUBLIC_KEY` and `PSK`.
+WireGuard clients also report `ALLOWED_IPS`, `DNS`, `ENDPOINT_ADDRESS`, `ENDPOINT_PORT`, `KEEPALIVE`, `MTU`, `NAT`, `PRIVATE_KEY`, `PUBLIC_KEY` and `PSK`.
 
 The connection and statistics fields are reported on devices without VPN Fusion only. VPN Fusion is used when `VPN_CAPABILITIES` has `FUSION`; while support is not known yet, when the device reports a VPN Fusion client list. Fields the device does not report are absent.
 
