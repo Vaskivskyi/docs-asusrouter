@@ -1,36 +1,39 @@
-# AsusRouter Documentation
+<div align="center">
 
-This repository contains the documentation for the [AsusRouter library](https://github.com/Vaskivskyi/asusrouter) and the [AsusRouter Home Assistant integration](https://github.com/Vaskivskyi/ha-asusrouter), and all needed for building and deploying [asusrouter.vaskivskyi.com](https://asusrouter.vaskivskyi.com).
+![AsusRouter](https://asusrouter.vaskivskyi.com/logo-small.svg)
 
-The site is built with [Zensical](https://zensical.org/).
+</div>
 
-## Local preview
+[☕ Buy Me A Coffee](https://www.buymeacoffee.com/vaskivskyi) | [📖 Docs](https://asusrouter.vaskivskyi.com/) | 📑 Changelog: [Library](https://asusrouter.vaskivskyi.com/changelog/library/) & [Integration](https://asusrouter.vaskivskyi.com/changelog/integration/) | ⭐️ Star: [Library](https://github.com/Vaskivskyi/asusrouter) & [Integration](https://github.com/Vaskivskyi/ha-asusrouter)
 
-```
-uv sync
-PYTHONPATH=extensions uv run zensical serve
-```
+## AsusRouter documentation
 
-On Windows PowerShell, set the path first: `$env:PYTHONPATH = "extensions"`.
+**AsusRouter** monitors and controls network devices running ASUSWRT, from Python or from Home Assistant. This repository is the source of its website, [asusrouter.vaskivskyi.com](https://asusrouter.vaskivskyi.com/)
 
-## Device pages
+## What you can find there
 
-Each device has its data in `devices/<slug>.json` and pictures in `docs/devices/<slug>/` (`main.png`, `ports-NNN.png`, numbered `NNN.png`). The page `docs/devices/<slug>.md` holds `{{ device <slug> }}` and the device list holds `{{ device_list }}`: `extensions/devices.py` renders both at build time.
+| Section | What it is about |
+|---|---|
+| [Library](https://asusrouter.vaskivskyi.com/library/) | Monitor and control your router from your own Python code |
+| [Integration](https://asusrouter.vaskivskyi.com/integration/) | Installation, configuration and every feature in Home Assistant |
+| [Devices](https://asusrouter.vaskivskyi.com/devices/) | Supported devices, their hardware and latest firmware |
+| [Integration compatibility](https://asusrouter.vaskivskyi.com/compatibility/integration/) | Home Assistant versions for every release, also next to the core ASUSWRT integration |
+| [Roadmap](https://asusrouter.vaskivskyi.com/roadmap/) | What is done and what is planned |
+| [Help](https://asusrouter.vaskivskyi.com/help/) | Where to look when something does not work |
 
-After adding a device, rebuild the device menu `docs/devices/.nav.yml` (WiFi generation, then ROG / TUF / ZenWiFi / Other):
+## Where to report
 
-```
-PYTHONPATH=extensions uv run python scripts/devices_nav.py
-```
+- Something on the website is wrong or outdated: [issue in this repository](https://github.com/Vaskivskyi/docs-asusrouter/issues/new)
+- A bug in the library: [library issues](https://github.com/Vaskivskyi/asusrouter/issues/new/choose)
+- A bug in the Home Assistant integration: [integration issues](https://github.com/Vaskivskyi/ha-asusrouter/issues/new/choose)
+- A security issue: see [Security](SECURITY.md)
 
-To update the latest stock firmware of all devices from the Asus support pages:
+You can also fix a page yourself, see [Contributing](CONTRIBUTING.md)
 
-```
-uv run python scripts/firmware_update.py
-```
+## Support the project
 
-To update Merlin and Gnuton support of all devices from asuswrt-merlin.net and the Gnuton firmware page:
+AsusRouter is a free-time project. If you like it, you can [buy me a coffee](https://www.buymeacoffee.com/vaskivskyi) or choose [another way to support it](https://asusrouter.vaskivskyi.com/support/)
 
-```
-uv run python scripts/merlin_update.py
-```
+## License
+
+Published under the [Apache License 2.0](LICENSE). Trademarks and pictures of devices belong to their owners, see [Legal](https://asusrouter.vaskivskyi.com/legal/)
