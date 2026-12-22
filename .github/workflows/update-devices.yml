@@ -72,9 +72,40 @@ jobs:
             echo "- Merlin and Gnuton: ${{ steps.merlin.outcome }}"
             echo "- End of life: ${{ steps.eol.outcome }}"
           } >> report.md
-          echo "::warning::A source failed, see the step log"
+
+      # Any failure of the check, also a crash, leaves the pull request for a review
+      - name: Check the changes
+        id: check
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { echo "### Check"; echo '```'; } > body.md
+          uv run python scripts/devices_check.py 2>&1 | tee -a body.md
+
+      - name: Finish the report
+        run: |
+          {
+            echo '```'
+            echo "Automerge: ${{ steps.check.outcome == 'success' && 'on' || 'off, needs a review' }}"
+            echo
+            cat report.md
+          } >> body.md
+
+      # Before the push, so an earlier automerge cannot take unchecked changes
+      - name: Disable automerge
+        if: steps.check.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          PR=$(gh pr list --head bot-devices-update --state open \
+            --json number,autoMergeRequest \
+            --jq '.[] | select(.autoMergeRequest != null) | .number')
+          if [ -n "$PR" ]; then
+            gh pr merge "$PR" --disable-auto
+          fi
 
       - name: Create (update) Pull Request if changes
+        id: create_pr
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ steps.app_token.outputs.token }}
@@ -83,7 +114,23 @@ jobs:
           branch: "bot-devices-update"
           add-paths: devices
           title: "Update device firmware data"
-          body-path: report.md
+          body-path: body.md
           author: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
           committer: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
           delete-branch: true
+
+      # The required checks decide the merge, only for the checked commit
+      - name: Enable automerge
+        if: steps.check.outcome == 'success' && steps.create_pr.outputs.pull-request-number != '' && steps.create_pr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          HEAD_SHA: ${{ steps.create_pr.outputs.pull-request-head-sha }}
+          PR: ${{ steps.create_pr.outputs.pull-request-number }}
+        run: gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA"
+
+      # Last, so a failed source does not hold back the others
+      - name: Fail on failed sources
+        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.eol.outcome == 'failure'
+        run: |
+          echo "::error::A source failed, see the report in the step logs"
+          exit 1
