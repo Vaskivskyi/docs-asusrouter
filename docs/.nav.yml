@@ -35,6 +35,7 @@ nav:
       - Roadmap: roadmap.md
       - Library changelog: changelog/library.md
       - Integration changelog: changelog/integration.md
+      - Integration compatibility: compatibility/integration.md
       - Credits: credits
   - Help:
       - Help: help/README.md

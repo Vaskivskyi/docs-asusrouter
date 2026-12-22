@@ -18,7 +18,7 @@ Installing from the `dev` branch is not supported.
 
 ## Core ASUSWRT integration
 
-The integration can have issues when it runs at the same time as the core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration: both use the `asusrouter` library, and they may need different versions of it. Check the [release notes](https://github.com/Vaskivskyi/ha-asusrouter/releases) of the version you use: each release mentions its limitations
+The integration works together with the core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration only when both need the same version of the `asusrouter` library. See [Integration compatibility](../compatibility/integration.md) for the current status
 
 ## Adding a device
 

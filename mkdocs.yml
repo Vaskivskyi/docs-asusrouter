@@ -23,6 +23,7 @@ use_directory_urls: true
 watch:
   - changelog
   - roadmap.yml
+  - compatibility.yml
   - devices
 
 theme:
@@ -86,6 +87,7 @@ markdown_extensions:
   - firmware_limitations
   - changelog
   - roadmap
+  - compatibility
   - devices
   - tables
   - pymdownx.details
