@@ -43,6 +43,10 @@ PAGE_DATA = re.compile(r"<script[^>]*data-nuxt-data[^>]*>(.*?)</script>", re.DOT
 HARDWARE = re.compile(r"\bV(\d+)\b")
 
 
+class NoFirmwareError(ValueError):
+    """Asus lists no firmware for the device."""
+
+
 def hardware_of(title: str) -> str:
     """Hardware version named in a firmware title, empty for the first one."""
     match = HARDWARE.search(title)
@@ -139,7 +143,7 @@ def latest_rog(page: str, asus_id: int, hardware: str) -> tuple[str, str]:
         hardware,
     )
     if not files:
-        raise ValueError("no firmware in the answer")
+        raise NoFirmwareError("no firmware in the answer")
     newest = max(files, key=lambda file: file["ReleaseDate"])
     version = version_of(newest["Version"])
     return version, newest["ReleaseDate"].replace("/", "-")
@@ -170,7 +174,7 @@ def latest_asus(page: str, hardware: str, models: list[str]) -> tuple[str, str]:
     named = [release for release in releases if names_model(release[0], models)]
     releases = named or releases
     if not releases:
-        raise ValueError("no firmware on the support page")
+        raise NoFirmwareError("no firmware on the support page")
     _, version, date = max(releases, key=lambda release: release[2])
     return version_of(version), date.replace("/", "-")
 
@@ -220,6 +224,12 @@ def main() -> int:
     for path in paths:
         try:
             status = update(path)
+        except NoFirmwareError as error:
+            # New devices are listed before their first firmware
+            stock = json.loads(path.read_text(encoding="utf-8"))["support"]["stock"]
+            known = bool(stock.get("latest"))
+            status = f"{'failed' if known else 'skipped'}: {error}"
+            failed = failed or known
         except (OSError, ValueError, KeyError) as error:
             status, failed = f"failed: {error}", True
         print(f"{path.stem}: {status}")
