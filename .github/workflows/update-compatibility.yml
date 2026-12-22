@@ -1,6 +1,8 @@
 name: Update Home Assistant compatibility
 
 on:
+  repository_dispatch:
+    types: [ar_integration_release]
   workflow_dispatch:
   schedule:
     - cron: "41 * * * *"
