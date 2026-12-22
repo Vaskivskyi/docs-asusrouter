@@ -5,7 +5,7 @@ Version 1.0 is a rebuild of the integration on version 2 of the [AsusRouter libr
 ## Before you update
 
 - Home Assistant `2026.11.0` or newer is required
-- The core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration cannot be used in the same Home Assistant: it needs version 1 of the `asusrouter` library, 1.x needs version 2
+- The core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration works in the same Home Assistant only when both need the same library version: see [Integration compatibility](../compatibility/integration.md)
 - Back up Home Assistant
 - Note automations that use AsusRouter events, device triggers or entity attributes: these are the parts most likely to change
 - The update keeps every entry with its address, credentials, port and SSL setting. All other 0.x options are removed

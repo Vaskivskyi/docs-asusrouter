@@ -1131,3 +1131,212 @@ body:has(.ar-hero) .md-content__button {
     flex-basis: 100%;
   }
 }
+
+/* Home Assistant compatibility: a timeline as on the roadmap, the release
+   on the line, dev commits left and Home Assistant releases right */
+.md-typeset .ar-compat {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(9rem, 12rem) 1fr;
+  column-gap: 1rem;
+  row-gap: 0.3rem;
+  margin: 2rem 0;
+}
+
+/* Line in the middle */
+.md-typeset .ar-compat::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: calc(50% - 0.1rem);
+  width: 0.2rem;
+  border-radius: 0.1rem;
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .ar-compat-head,
+.md-typeset .ar-compat-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.md-typeset .ar-compat-head span {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.md-typeset .ar-compat-head span:first-child,
+.md-typeset .ar-compat-side--minimum {
+  text-align: right;
+}
+
+/* Right side: a condition, not the normal case */
+.md-typeset .ar-compat-head span:last-child {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.md-typeset .ar-compat-head span:last-child {
+  text-align: left;
+}
+
+.md-typeset .ar-compat .ar-timeline-group {
+  margin: 1.4rem 0 0.6rem;
+}
+
+/* A new minor version leaves a gap, patches stay close */
+.md-typeset .ar-compat-row--minor {
+  margin-top: 1rem;
+}
+
+/* Release on the line */
+.md-typeset .ar-compat-release {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .ar-compat-release a {
+  color: inherit;
+}
+
+/* Pre-release: outlined, not filled, as not meant for everyone; the page
+   colour hides the timeline line */
+.md-typeset .ar-compat-release--prerelease {
+  border: 0.05rem dashed var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-default-bg-color);
+}
+
+/* The changelog badge has a left margin for its place after a title */
+.md-typeset .ar-compat-release .ar-badge {
+  margin: 0.15rem 0 0;
+}
+
+.md-typeset .ar-compat-release strong {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.md-typeset .ar-compat-date {
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Range as a badge */
+.md-typeset .ar-compat-badge {
+  display: inline-block;
+  margin: 0.1rem 0;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  color: #1b5e20;
+  background-color: rgba(46, 125, 50, 0.15);
+}
+
+.md-typeset .ar-compat-badge a {
+  color: inherit;
+  text-decoration: underline dotted;
+}
+
+.md-typeset .ar-compat-badge code {
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+}
+
+/* Right side: one line for releases, one for dev, each range under the
+   one before */
+.md-typeset .ar-compat-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.md-typeset .ar-compat-label {
+  padding-top: 0.2rem;
+}
+
+.md-typeset .ar-compat-ranges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.md-typeset .ar-compat-label {
+  min-width: 3.6rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ar-compat-badge--none {
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-code-bg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ar-compat-badge:not(.ar-compat-badge--none) {
+  color: #81c784;
+}
+
+/* Narrow screens: the release, then both sides under it */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .ar-compat {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .md-typeset .ar-compat::before,
+  .md-typeset .ar-compat-head {
+    display: none;
+  }
+
+  .md-typeset .ar-compat-release {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-top: 0.5rem;
+  }
+
+  .md-typeset .ar-compat-side--minimum {
+    text-align: left;
+  }
+
+  .md-typeset .ar-compat-side--minimum::before {
+    content: "Home Assistant ";
+    font-size: 0.65rem;
+  }
+
+  .md-typeset .ar-compat-side--asuswrt {
+    text-align: right;
+  }
+
+  .md-typeset .ar-compat-side--asuswrt::before {
+    content: "Simultaneously with ASUSWRT integration";
+    display: block;
+    font-size: 0.65rem;
+  }
+
+  .md-typeset .ar-compat-line {
+    justify-content: flex-end;
+  }
+
+  .md-typeset .ar-compat-ranges {
+    align-items: flex-end;
+  }
+}
