@@ -35,34 +35,31 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       # Each source runs on its own: one failing source does not stop the others.
-      # The output of every script goes into the pull request for the review
+      # The pull request shows the errors and the output of every script.
       # First, the firmware step reads the new state
       - name: End of life
         id: eol
         continue-on-error: true
         run: |
           set -o pipefail
-          { echo "### End of life"; echo '```'; } >> report.md
-          uv run python scripts/eol_update.py --pending bot-devices-update 2>&1 | tee -a report.md
-          echo '```' >> report.md
+          mkdir -p logs
+          uv run --quiet python scripts/eol_update.py --pending bot-devices-update 2>&1 | tee logs/eol.log
 
       - name: Stock firmware
         id: stock
         continue-on-error: true
         run: |
           set -o pipefail
-          { echo "### Stock firmware"; echo '```'; } >> report.md
-          uv run python scripts/firmware_update.py 2>&1 | grep -v ': unchanged$' | tee -a report.md
-          echo '```' >> report.md
+          mkdir -p logs
+          uv run --quiet python scripts/firmware_update.py 2>&1 | tee logs/stock.log
 
       - name: Merlin and Gnuton
         id: merlin
         continue-on-error: true
         run: |
           set -o pipefail
-          { echo "### Merlin and Gnuton"; echo '```'; } >> report.md
-          uv run python scripts/merlin_update.py 2>&1 | tee -a report.md
-          echo '```' >> report.md
+          mkdir -p logs
+          uv run --quiet python scripts/merlin_update.py 2>&1 | tee logs/merlin.log
 
       - name: Merlin and Gnuton history
         id: merlin_history
@@ -71,20 +68,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          { echo "### Merlin and Gnuton history"; echo '```'; } >> report.md
-          uv run python scripts/merlin_history.py 2>&1 | tee -a report.md
-          echo '```' >> report.md
-
-      - name: Report failed sources
-        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.merlin_history.outcome == 'failure' || steps.eol.outcome == 'failure'
-        run: |
-          {
-            echo "### Failed sources"
-            echo "- Stock firmware: ${{ steps.stock.outcome }}"
-            echo "- Merlin and Gnuton: ${{ steps.merlin.outcome }}"
-            echo "- Merlin and Gnuton history: ${{ steps.merlin_history.outcome }}"
-            echo "- End of life: ${{ steps.eol.outcome }}"
-          } >> report.md
+          mkdir -p logs
+          uv run --quiet python scripts/merlin_history.py 2>&1 | tee logs/merlin_history.log
 
       # Any failure of the check, also a crash, leaves the pull request for a review
       - name: Check the changes
@@ -92,17 +77,23 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          { echo "### Check"; echo '```'; } > body.md
-          uv run python scripts/devices_check.py 2>&1 | tee -a body.md
+          mkdir -p logs
+          uv run --quiet python scripts/devices_check.py 2>&1 | tee logs/check.log
 
-      - name: Finish the report
+      # A broken report must not hold back the data
+      - name: Write the report
+        env:
+          PYTHONPATH: extensions
+          CHECK: ${{ steps.check.outcome }}
+          FAILED: >-
+            ${{ steps.eol.outcome == 'failure' && 'eol' || '' }}
+            ${{ steps.stock.outcome == 'failure' && 'stock' || '' }}
+            ${{ steps.merlin.outcome == 'failure' && 'merlin' || '' }}
+            ${{ steps.merlin_history.outcome == 'failure' && 'merlin_history' || '' }}
         run: |
-          {
-            echo '```'
-            echo "Automerge: ${{ steps.check.outcome == 'success' && 'on' || 'off, needs a review' }}"
-            echo
-            cat report.md
-          } >> body.md
+          # shellcheck disable=SC2086
+          uv run --quiet python scripts/devices_report.py --check "$CHECK" --failed $FAILED > body.md \
+            || echo "The report failed, see the workflow run. Check of the changes: $CHECK" > body.md
 
       # Before the push, so an earlier automerge cannot take unchecked changes
       - name: Disable automerge
@@ -175,18 +166,12 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Update the devices
-        run: |
-          set -o pipefail
-          {
-            echo "More devices than usual lost their state on the [Asus EOL list](https://www.asus.com/event/network/EOL-product/)."
-            echo
-            echo "- The change is real: merge this pull request"
-            echo "- The page is broken: do nothing, this pull request closes when the devices are back"
-            echo
-            echo '```'
-          } > body.md
-          uv run python scripts/eol_update.py --confirm --pending bot-devices-eol | tee -a body.md
-          echo '```' >> body.md
+        run: uv run --quiet python scripts/eol_update.py --confirm --pending bot-devices-eol
+
+      - name: Write the report
+        env:
+          PYTHONPATH: extensions
+        run: uv run --quiet python scripts/devices_report.py --confirm > body.md
 
       - name: Create (update) or close Pull Request
         uses: peter-evans/create-pull-request@v8
