@@ -8,7 +8,7 @@ hide:
 
 # Merlin and Gnuton firmware
 
-[ASUSWRT-Merlin](https://www.asuswrt-merlin.net/) is a third-party firmware for some Asus routers, based on the stock firmware. [Gnuton](https://gnuton.asuswrt-merlin.net/) builds it for more devices. Both are checked every day. See also the [stock firmware](firmware.md).
+[ASUSWRT-Merlin](https://www.asuswrt-merlin.net/) is a third-party firmware for some Asus routers, based on the stock firmware. [Gnuton](https://gnuton.asuswrt-merlin.net/) builds it for more devices. Both are checked several times a day. See also the [stock firmware](firmware.md).
 
 <p class="ar-device-links" markdown>[Full history](firmware-merlin-history.md){ .md-button } [RSS feed](https://asusrouter.vaskivskyi.com/merlin.xml){ .md-button }</p>
 
