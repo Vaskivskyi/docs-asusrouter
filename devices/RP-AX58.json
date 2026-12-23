@@ -13,6 +13,9 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "released": "2023-02"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/range-extenders/all-series/rp-ax58/",
     "amazon": "https://link.amazon/B0663MJpn"

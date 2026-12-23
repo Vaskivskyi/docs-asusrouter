@@ -28,6 +28,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2018-07-25",
       "latest": "380.70",
       "latest_date": "",
       "latest_beta": "",

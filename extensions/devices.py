@@ -23,6 +23,7 @@ from markdown.preprocessors import Preprocessor
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "devices"
+MERLIN_HISTORY = REGISTRY.parent / "merlin"
 IMAGES = ROOT / "docs" / "devices"
 
 PLACEHOLDER = re.compile(r"^\{\{ device ([\w()+-]+) \}\}$")
@@ -241,7 +242,7 @@ def code(value: str) -> str:
     return f"<code>{html.escape(value)}</code>"
 
 
-def firmware(support: dict[str, Any], merlin: bool) -> list[str]:
+def firmware(slug: str, support: dict[str, Any], merlin: bool) -> list[str]:
     """Firmware card: support status, latest version and date."""
     # eol: false, "global" (Asus EOL list) or "eu" (EOL in the EU only)
     eol = support.get("eol")
@@ -278,6 +279,8 @@ def firmware(support: dict[str, Any], merlin: bool) -> list[str]:
             markup=True,
             tone=tone,
             short=f"{fork} FW",
+            link="#timeline" if (MERLIN_HISTORY / f"{slug}.json").exists() else "",
+            view="fork",
         )
     return card(
         "material-chip",
@@ -287,6 +290,8 @@ def firmware(support: dict[str, Any], merlin: bool) -> list[str]:
         markup=True,
         tone=tone,
         short="Stock FW",
+        link="#timeline",
+        view="stock",
     )
 
 
@@ -390,8 +395,8 @@ def header(device: dict[str, Any]) -> list[str]:
         lines += [" ".join(links), "{ .ar-device-links }", ""]
     statuses = cards(
         [
-            firmware(device["support"].get("stock", {}), False),
-            firmware(device["support"].get("merlin", {}), True),
+            firmware(device["slug"], device["support"].get("stock", {}), False),
+            firmware(device["slug"], device["support"].get("merlin", {}), True),
             tested(device),
             issues(),
         ]
@@ -450,17 +455,24 @@ def card(
     markup: bool = False,
     tone: str = "",
     short: str = "",
+    link: str = "",
+    view: str = "",
 ) -> list[str]:
     """One spec card: icon and label, big value, detail lines (HTML if markup).
 
     ``tone`` colours the value: ``good``, ``warn`` or ``bad``. ``short`` is
-    the label shown when the card is too narrow for the full one.
+    the label shown when the card is too narrow for the full one. ``link``
+    makes the whole card a link, ``view`` is what the timeline shows then.
     """
     if known(value):
         value_html = f'<span class="ar-spec-value">{html.escape(value)}</span>'
     else:
         value_html = f'<span class="ar-spec-value ar-unknown">{UNKNOWN}</span>'
     modifier = f" ar-spec-card--{tone}" if tone else ""
+    if link:
+        shown = f' data-timeline-view="{view}"' if view else ""
+        value_html = f'<a class="ar-spec-link" href="{link}"{shown}>{value_html}</a>'
+        modifier += " ar-spec-card--link"
     label_html = html.escape(label)
     if short:
         label_html = (
@@ -881,10 +893,22 @@ def render(slug: str) -> list[str]:
     return [
         *header(device),
         *gallery(device),
+        '<div class="ar-device-columns" markdown>',
+        "<div markdown>",
+        "",
         *wireless(device),
         *ports(device),
         *hardware(device),
         *other(device),
+        "</div>",
+        "",
+        '<div class="ar-device-side" markdown>',
+        "",
+        # Filled by firmware_history.py
+        *section("Timeline", [f"{{{{ device_timeline {slug} }}}}", ""]),
+        "</div>",
+        "</div>",
+        "",
         *software(device),
         *(
             [
@@ -945,6 +969,13 @@ def support_tags(device: dict[str, Any]) -> list[str]:
     return tags
 
 
+def search_text(device: dict[str, Any]) -> str:
+    """All names of a device, lower case, for the search fields."""
+    title = device.get("name") or device["model"]
+    other = [*device.get("model_alt", []), *device.get("name_alt", [])]
+    return " ".join([title, device["model"], *other]).lower()
+
+
 def device_card(device: dict[str, Any]) -> str:
     """One device card in raw HTML, with data attributes for the filters."""
     slug = device["slug"]
@@ -954,10 +985,9 @@ def device_card(device: dict[str, Any]) -> str:
     stock = device["support"].get("stock", {})
     eol = stock.get("eol") or ""
     fork = merlin_fork(device)
-    search = " ".join([title, device["model"], *other]).lower()
     attrs = {
         "data-name": title,
-        "data-search": search,
+        "data-search": search_text(device),
         "data-gen": device["wifi"],
         "data-line": line(device),
         "data-status": status,

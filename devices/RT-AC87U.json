@@ -16,6 +16,9 @@
       "384.13_10"
     ]
   },
+  "dates": {
+    "announced": "2014-01"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/rt-ac87u/",
     "amazon": "https://link.amazon/B04RZuC2w"
@@ -32,6 +35,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2020-08-28",
       "latest": "384.13_10",
       "latest_date": "",
       "latest_beta": "",

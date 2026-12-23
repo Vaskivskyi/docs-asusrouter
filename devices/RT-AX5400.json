@@ -12,6 +12,9 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "released": "2023-08-25"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax5400/",
     "amazon": "https://link.amazon/B03u5bylN"

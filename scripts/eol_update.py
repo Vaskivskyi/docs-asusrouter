@@ -106,8 +106,17 @@ def fetch_pending(branch: str) -> str:
     if not heads:
         return ""
     sha = heads.split()[0]
+    # A depth would cut the history of a full clone
+    shallow = subprocess.run(
+        ["git", "rev-parse", "--is-shallow-repository"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        encoding="utf-8",
+    ).stdout.strip()
+    depth = ["--depth=1"] if shallow == "true" else []
     subprocess.run(
-        ["git", "fetch", "--quiet", "--depth=1", "origin", sha], cwd=ROOT, check=True
+        ["git", "fetch", "--quiet", *depth, "origin", sha], cwd=ROOT, check=True
     )
     return sha
 

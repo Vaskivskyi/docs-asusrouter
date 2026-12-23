@@ -1,6 +1,7 @@
 {#-
   Theme tab item with one change: sections listed in extra.dropdown_tabs
-  render as a dropdown of their pages instead of a link to the first page
+  render as a dropdown of their pages instead of a link to the first page,
+  extra.dropdown_pages limits the number of pages
 -#}
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
@@ -20,7 +21,8 @@
         {{ nav_item.title }}
       </a>
       <ul class="ar-tabs__menu">
-        {% for child in nav_item.children %}
+        {% set pages = (config.extra.dropdown_pages or {})[nav_item.title] or nav_item.children | length %}
+        {% for child in nav_item.children[:pages] %}
           {% set target = child.children[0] if child.children else child %}
           <li>
             <a href="{{ target.url | url }}" class="ar-tabs__menu-link{% if child.active %} ar-tabs__menu-link--active{% endif %}">

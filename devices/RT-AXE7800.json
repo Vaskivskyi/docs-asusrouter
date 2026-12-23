@@ -14,6 +14,10 @@
     ],
     "merlin": []
   },
+  "dates": {
+    "announced": "2022-05",
+    "released": "2022-09"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-axe7800/",
     "amazon": "https://link.amazon/B08VBWhg0"

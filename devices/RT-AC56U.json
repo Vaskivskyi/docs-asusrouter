@@ -11,6 +11,9 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2013-05"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/rt-ac56u/",
     "amazon": "https://link.amazon/B0bT1FDyD"
@@ -27,6 +30,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2018-11-16",
       "latest": "384.6",
       "latest_date": "",
       "latest_beta": "",

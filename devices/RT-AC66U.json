@@ -17,6 +17,9 @@
       "380.70_0"
     ]
   },
+  "dates": {
+    "announced": "2012-06"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/rt-ac66u/",
     "amazon": "https://link.amazon/B0byVZpf6"
@@ -33,6 +36,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2018-07-25",
       "latest": "380.70",
       "latest_date": "",
       "latest_beta": "",

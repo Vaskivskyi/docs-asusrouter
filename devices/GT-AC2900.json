@@ -11,6 +11,9 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2019-01"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/rog%20rapture%20gt-ac2900/",
     "amazon": "https://link.amazon/B0iUU3eXI"
@@ -27,6 +30,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2025-01-11",
       "latest": "386.14_2",
       "latest_date": "",
       "latest_beta": "",

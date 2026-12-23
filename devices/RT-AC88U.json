@@ -19,6 +19,10 @@
       "386.14_2"
     ]
   },
+  "dates": {
+    "announced": "2015-10",
+    "released": "2015-12"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ac88u/",
     "amazon": "https://link.amazon/B0eQumLgW"
@@ -35,6 +39,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2025-01-11",
       "latest": "386.14_2",
       "latest_date": "",
       "latest_beta": "",

@@ -11,6 +11,10 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2020-05",
+    "released": "2020-05-15"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-gaming-routers/tuf-gaming-ax3000/",
     "amazon": "https://link.amazon/B0bMgWj1L"

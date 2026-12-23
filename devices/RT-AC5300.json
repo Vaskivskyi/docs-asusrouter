@@ -14,6 +14,9 @@
       "386.7_2"
     ]
   },
+  "dates": {
+    "announced": "2015-09"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/rt-ac5300/",
     "amazon": "https://link.amazon/B06LrTeDn"
@@ -30,6 +33,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2025-01-11",
       "latest": "386.14_2",
       "latest_date": "",
       "latest_beta": "",

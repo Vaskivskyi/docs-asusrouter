@@ -13,6 +13,10 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2026-06",
+    "released": "2026-10-20"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bn12/",
     "amazon": "https://link.amazon/B01e3QH3b"
@@ -20,8 +24,8 @@
   "support": {
     "stock": {
       "eol": false,
-      "latest": "",
-      "latest_date": "",
+      "latest": "102_42018",
+      "latest_date": "2026-10-06",
       "stable": [],
       "beta": []
     },

@@ -12,13 +12,34 @@ Asus publishes a [list of the products](https://www.asus.com/event/network/EOL-p
 
 End of life is about the support from Asus. It does not change how AsusRouter works with a device.
 
+<p class="ar-device-links" markdown>[RSS feed](https://asusrouter.vaskivskyi.com/eol.xml){ .md-button }</p>
+
+<div class="ar-firmware-columns" markdown>
+<div markdown>
+
 ## Latest changes
+
+`EOL` is end of life everywhere, `EOL EU` only in the EU. Asus changes are known since 2026-12-23.
+
+`Merlin EOL` marks devices no longer supported by [ASUSWRT-Merlin](https://www.asuswrt-merlin.net/).
 
 {{ eol_timeline }}
 
+</div>
+<div markdown>
+
+## Is my device on the list?
+
+All devices on the list of Asus. Devices with [Merlin or Gnuton firmware](firmware-merlin.md) can still get updates from there.
+
+{{ eol_devices }}
+
+</div>
+</div>
+
 ## Data
 
-The same data is available as a file for your own projects: [eol.json](https://asusrouter.vaskivskyi.com/eol.json)
+The data of the Asus list is available as a file for your own projects: [eol.json](https://asusrouter.vaskivskyi.com/eol.json)
 
 | Field | Description |
 |---|---|
@@ -26,7 +47,3 @@ The same data is available as a file for your own projects: [eol.json](https://a
 | `state` | `global` is end of life everywhere, `eu` is end of life only in the EU, `none` is removed from the list |
 | `date` | The day this state was first seen, `null` when it is not known |
 | `history` | Every known state of the device with its `date`, oldest first |
-
-## All devices
-
-{{ eol_devices }}

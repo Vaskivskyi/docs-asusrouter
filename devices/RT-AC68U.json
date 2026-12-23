@@ -19,6 +19,9 @@
       "386.14_0"
     ]
   },
+  "dates": {
+    "announced": "2013-06"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rtac68u/",
     "amazon": "https://link.amazon/B0hY3Lmd5"
@@ -35,6 +38,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2025-01-11",
       "latest": "386.14_2",
       "latest_date": "",
       "latest_beta": "",
