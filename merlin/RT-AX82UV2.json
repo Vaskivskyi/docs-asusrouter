@@ -1,0 +1,189 @@
+[
+  {
+    "version": "388.13_2-gnuton0_beta1",
+    "date": "2026-12-16",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.11_1-gnuton1",
+    "date": "2026-06-10",
+    "gnuton": true
+  },
+  {
+    "version": "388.11_1-gnuton0_beta1",
+    "date": "2026-01-30",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.11_1-gnuton0_alpha1",
+    "date": "2025-12-28",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.10_2-gnuton1",
+    "date": "2025-11-15",
+    "gnuton": true
+  },
+  {
+    "version": "388.10_2-gnuton0_beta2",
+    "date": "2025-11-05",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.10_0-gnuton0_beta1",
+    "date": "2025-10-23",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.10_0-gnuton0_alpha3",
+    "date": "2025-10-16",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.10_0-gnuton0_alpha2",
+    "date": "2025-10-16",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.10_0-gnuton0_alpha1",
+    "date": "2025-10-10",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.9_2-gnuton2",
+    "date": "2025-07-31",
+    "gnuton": true
+  },
+  {
+    "version": "388.9_2-gnuton2_beta1",
+    "date": "2025-07-17",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.9_2-gnuton1",
+    "date": "2025-06-24",
+    "gnuton": true
+  },
+  {
+    "version": "388.9_2-gnuton0_beta3",
+    "date": "2025-06-11",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.9_2-gnuton0_beta2",
+    "date": "2025-06-04",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.9_2-gnuton0_beta1",
+    "date": "2025-06-02",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.8_4-gnuton1",
+    "date": "2025-01-12",
+    "gnuton": true
+  },
+  {
+    "version": "388.8_4-gnuton0_alpha1",
+    "date": "2024-11-24",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.8_2-gnuton1",
+    "date": "2024-08-06",
+    "gnuton": true
+  },
+  {
+    "version": "388.8_0-gnuton0_alpha1",
+    "date": "2024-07-05",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.7_1-gnuton1",
+    "date": "2024-06-10",
+    "gnuton": true
+  },
+  {
+    "version": "388.7_1-gnuton0_beta1",
+    "date": "2024-05-10",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.7_1-gnuton0_alpha1",
+    "date": "2024-04-24",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.6_2-gnuton1",
+    "date": "2024-04-05",
+    "gnuton": true
+  },
+  {
+    "version": "388.6_2-gnuton0_beta1",
+    "date": "2024-03-29",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.6_2-gnuton0_alpha1",
+    "date": "2024-03-08",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.6_0-gnuton1",
+    "date": "2024-02-25",
+    "gnuton": true
+  },
+  {
+    "version": "388.6_0-gnuton0_beta2",
+    "date": "2024-02-14",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.6_0-gnuton0_beta1",
+    "date": "2024-01-26",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.5_0-gnuton1",
+    "date": "2023-12-31",
+    "gnuton": true
+  },
+  {
+    "version": "388.5_0-gnuton0_beta1",
+    "date": "2023-12-06",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "388.4_0-gnuton1",
+    "date": "2023-10-26",
+    "gnuton": true
+  },
+  {
+    "version": "388.4_0-gnuton0_beta1",
+    "date": "2023-09-22",
+    "gnuton": true,
+    "beta": true
+  }
+]

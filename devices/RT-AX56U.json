@@ -36,6 +36,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2023-07-25",
       "latest": "388.8_4",
       "latest_date": "",
       "latest_beta": "",

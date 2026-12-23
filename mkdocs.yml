@@ -25,6 +25,8 @@ watch:
   - roadmap.yml
   - compatibility.yml
   - devices
+  - firmware
+  - merlin
 
 theme:
   name: material
@@ -75,6 +77,8 @@ extra_javascript:
   - assets/lightbox.js
   - assets/nav-groups.js
   - assets/devices-list.js
+  - assets/timeline.js
+  - assets/firmware-search.js
   - assets/external-links.js
 
 markdown_extensions:
@@ -91,6 +95,7 @@ markdown_extensions:
   - compatibility
   - devices
   - end_of_life
+  - firmware_history
   - tables
   - pymdownx.details
   - pymdownx.superfences
@@ -164,8 +169,12 @@ extra:
   generator: false
   # Menu sections shown as a dropdown of their pages
   dropdown_tabs:
+    - Devices
     - Project
     - Help
+  # Only the first pages of a section in its dropdown
+  dropdown_pages:
+    Devices: 4
   # Repositories in the header, with release, stars and forks
   repositories:
     - name: Vaskivskyi/asusrouter

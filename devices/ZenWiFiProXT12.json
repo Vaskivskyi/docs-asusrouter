@@ -16,6 +16,10 @@
     ],
     "merlin": []
   },
+  "dates": {
+    "announced": "2021-08-30",
+    "released": "2022-03-02"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-pro-xt12/",
     "amazon": "https://link.amazon/B07ukVn9q"

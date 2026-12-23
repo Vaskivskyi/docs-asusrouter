@@ -19,6 +19,10 @@
     ],
     "merlin": []
   },
+  "dates": {
+    "announced": "2023-05",
+    "released": "2024-05-26"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bq16-pro/",
     "amazon": "https://link.amazon/B006yrPAg"

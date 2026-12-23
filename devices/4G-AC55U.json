@@ -14,6 +14,9 @@
     ],
     "merlin": []
   },
+  "dates": {
+    "announced": "2015-06"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/4g-ac55u/",
     "amazon": "https://link.amazon/B0eQOrnF2"
@@ -21,8 +24,8 @@
   "support": {
     "stock": {
       "eol": "global",
-      "latest": "380_8102",
-      "latest_date": "2017-10-23",
+      "latest": "380_8102_M14",
+      "latest_date": "2018-03-22",
       "stable": [
         380
       ],

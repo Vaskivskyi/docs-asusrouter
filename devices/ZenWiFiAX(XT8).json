@@ -19,6 +19,10 @@
       "386.7_2-gnuton1"
     ]
   },
+  "dates": {
+    "announced": "2020-01",
+    "released": "2020-01"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-ax-xt8/",
     "amazon": "https://link.amazon/B0apPmuZf"

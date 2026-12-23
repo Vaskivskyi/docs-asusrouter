@@ -1,0 +1,32 @@
+[
+  {
+    "version": "102.10_1-gnuton1_beta3",
+    "date": "2026-12-22",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "102.10_1-gnuton1_beta2",
+    "date": "2026-12-14",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "102.10_1-gnuton1_beta1",
+    "date": "2026-12-10",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "102.9_1-gnuton1_beta3",
+    "date": "2026-11-10",
+    "gnuton": true,
+    "beta": true
+  },
+  {
+    "version": "102.9_1-gnuton1_beta2",
+    "date": "2026-11-06",
+    "gnuton": true,
+    "beta": true
+  }
+]

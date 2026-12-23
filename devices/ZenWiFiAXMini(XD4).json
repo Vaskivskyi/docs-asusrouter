@@ -15,8 +15,11 @@
     ],
     "merlin": []
   },
+  "dates": {
+    "announced": "2020-06"
+  },
   "links": {
-    "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-ax-mini-xd4/",
+    "asus": "https://www.asus.com/supportonly/zenwifi%20mini%20ax%20xd4/",
     "amazon": "https://link.amazon/B08gTYISg"
   },
   "support": {

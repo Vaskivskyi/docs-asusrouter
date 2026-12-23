@@ -545,8 +545,7 @@ body:has(.ar-hero) .md-content__button {
     text-align: left;
   }
 
-  .md-typeset .ar-timeline-side--integration,
-  .md-typeset .ar-timeline-side--state {
+  .md-typeset .ar-timeline-side--integration {
     text-align: right;
   }
 
@@ -556,6 +555,364 @@ body:has(.ar-hero) .md-content__button {
 
   .md-typeset .ar-timeline-side--integration .ar-timeline-meta::before {
     content: "Integration ";
+  }
+}
+
+/* Firmware releases: day left of the line, its releases right */
+.md-typeset .ar-timeline--days {
+  --ar-day: 4.6rem;
+
+  grid-template-columns: var(--ar-day) 1fr;
+}
+
+/* Room for the end of life points between the days and the line */
+.md-typeset .ar-timeline--device {
+  --ar-day: 6.5rem;
+}
+
+.md-typeset .ar-timeline--device .ar-timeline-side--date {
+  padding-right: 2.2rem;
+}
+
+.md-typeset .ar-timeline--days::before {
+  display: block;
+  top: 1.5rem;
+  left: calc(var(--ar-day) + 0.5rem);
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-group {
+  justify-self: start;
+  margin-left: calc(var(--ar-day) + 0.6rem);
+  transform: translateX(-50%);
+}
+
+/* Months are links, below the sticky header when opened by their address */
+.md-typeset .ar-timeline--days .ar-timeline-group {
+  scroll-margin-top: 6rem;
+  text-decoration: none;
+}
+
+/* Link to the full history at the end of the line */
+.md-typeset .ar-timeline--days .ar-timeline-more {
+  margin-bottom: 0;
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-group a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-group:has(a:hover) {
+  color: var(--md-accent-bg-color);
+  background-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-row {
+  align-items: start;
+  padding: 0.3rem 0;
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-side--date {
+  padding-top: 0.2rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* One thing that happened to a device: day, label on the line, details */
+.md-typeset .ar-timeline--days .ar-timeline-point {
+  position: relative;
+  align-items: center;
+}
+
+.md-typeset .ar-timeline-point > * {
+  grid-row: 1;
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-point .ar-timeline-side--date {
+  grid-column: 1;
+  padding-top: 0;
+}
+
+.md-typeset .ar-timeline-label {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-left: calc(var(--ar-day) + 0.6rem);
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color: var(--md-default-bg-color);
+  box-shadow: 0 0 0 0.05rem var(--md-default-fg-color--lighter);
+  transform: translateX(-50%);
+}
+
+.md-typeset .ar-timeline-label--warn {
+  color: #fff;
+  background-color: #b26a00;
+  box-shadow: none;
+}
+
+.md-typeset .ar-timeline-label--bad {
+  color: #fff;
+  background-color: #c62828;
+  box-shadow: none;
+}
+
+.md-typeset .ar-timeline-label--good {
+  color: #fff;
+  background-color: #2e7d32;
+  box-shadow: none;
+}
+
+.md-typeset .ar-timeline-event {
+  grid-column: 2;
+  margin-left: 1.4rem;
+}
+
+.md-typeset .ar-timeline-event code {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-typeset .ar-timeline-event [title] {
+  cursor: help;
+}
+
+
+/* Never break inside a tag */
+.md-typeset .ar-timeline--days .ar-tag {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Release Asus removed: outlined and faded */
+.md-typeset .ar-timeline-removed .ar-timeline-label {
+  outline: 0.05rem dashed var(--md-default-fg-color--light);
+  color: var(--md-default-fg-color--light);
+  box-shadow: none;
+}
+
+.md-typeset .ar-timeline-removed .ar-timeline-side--date,
+.md-typeset .ar-timeline-removed code,
+.md-typeset .ar-firmware--removed code,
+.md-typeset .ar-firmware--removed .ar-firmware-models {
+  opacity: 0.5;
+}
+
+.md-typeset .ar-firmware--removed code {
+  outline: 0.05rem dashed var(--md-default-fg-color--light);
+}
+
+/* Day not known: joined with a dashed line to what was before and after */
+.md-typeset .ar-timeline--days .ar-timeline-unknown {
+  padding-bottom: 2rem;
+}
+
+.md-typeset .ar-timeline--days .ar-timeline-unknown::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: -0.3rem;
+  left: calc(var(--ar-day) + 0.5rem);
+  width: 0.2rem;
+  background: repeating-linear-gradient(
+    var(--md-default-fg-color--lighter) 0 0.3rem,
+    var(--md-default-bg-color) 0.3rem 0.6rem
+  );
+}
+
+/* Not the first one shown */
+.md-typeset .ar-timeline--days:not([data-view]) > * ~ .ar-timeline-unknown,
+.md-typeset .ar-timeline--days[data-view="all"] > * ~ .ar-timeline-unknown,
+.md-typeset .ar-timeline--days[data-view="stock"] > :not(.ar-only-fork) ~ .ar-timeline-unknown,
+.md-typeset .ar-timeline--days[data-view="fork"] > :not(.ar-only-stock) ~ .ar-timeline-unknown {
+  padding-top: 2rem;
+}
+
+.md-typeset .ar-timeline--days:not([data-view]) > * ~ .ar-timeline-unknown::before,
+.md-typeset .ar-timeline--days[data-view="all"] > * ~ .ar-timeline-unknown::before,
+.md-typeset .ar-timeline--days[data-view="stock"] > :not(.ar-only-fork) ~ .ar-timeline-unknown::before,
+.md-typeset .ar-timeline--days[data-view="fork"] > :not(.ar-only-stock) ~ .ar-timeline-unknown::before {
+  top: -0.3rem;
+}
+
+/* Firmware and end of life pages: timeline next to the device tables */
+@media screen and (min-width: 76.25em) {
+  .md-typeset .ar-firmware-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27rem;
+    column-gap: 2rem;
+  }
+}
+
+/* The same columns in all tables, wide enough for the longest name and tag */
+.md-typeset .ar-table-scroll {
+  overflow-x: auto;
+}
+
+/* The wrapper of the theme is wider than its table */
+.md-typeset .ar-table-scroll .md-typeset__scrollwrap {
+  margin: 1em 0;
+  overflow: visible;
+}
+
+.md-typeset .ar-table-scroll .md-typeset__table {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset .ar-table-scroll table:not([class]) {
+  display: table;
+  table-layout: fixed;
+  width: 27rem;
+  max-width: none;
+}
+
+.md-typeset .ar-table-scroll table:not([class]) :is(th, td) {
+  width: 27%;
+  min-width: 0;
+  padding: 0.4rem 0.45rem;
+}
+
+.md-typeset .ar-table-scroll table:not([class]) :is(th, td):first-child {
+  width: 28%;
+}
+
+.md-typeset .ar-table-scroll table:not([class]) :is(th, td):nth-child(3) {
+  width: 18%;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .ar-table-scroll table:not([class]) {
+    width: max(100%, 22rem);
+  }
+
+  .md-typeset .ar-table-scroll table:not([class]) :is(th, td) {
+    padding: 0.4rem 0.3rem;
+  }
+
+  .md-typeset .ar-table-scroll table:not([class]) :is(th, td):nth-child(3) {
+    width: 20%;
+  }
+}
+
+/* Device timeline: firmware to show */
+.md-typeset .ar-timeline-switch {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0 0 0.8rem;
+}
+
+.md-typeset .ar-timeline--days[data-view="stock"] > .ar-only-fork,
+.md-typeset .ar-timeline--days[data-view="fork"] > .ar-only-stock {
+  display: none;
+}
+
+/* Phones: the latest part, the rest with a button */
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .ar-timeline-scroll--short {
+    max-height: 32rem;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 calc(100% - 5rem), transparent);
+  }
+
+  .md-typeset .ar-timeline-older:not([hidden]) {
+    display: block;
+    margin: 0.4rem auto 0.8rem;
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .ar-timeline-older {
+    display: none;
+  }
+}
+
+/* Device page: timeline next to the specifications */
+.md-typeset .ar-device-columns .ar-timeline {
+  margin: 0;
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .ar-device-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15.8rem;
+    column-gap: 1.2rem;
+  }
+
+  /* As tall as the specifications at most, then it scrolls */
+  .md-typeset .ar-device-side {
+    position: relative;
+  }
+
+  .md-typeset .ar-device-side .ar-section {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-height: calc(100% - 4rem);
+  }
+
+  .md-typeset .ar-timeline-scroll {
+    min-height: 0;
+    margin-right: -0.8rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  /* Three cards in a row */
+  .md-typeset .ar-device-columns .ar-spec-cards {
+    grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr));
+  }
+}
+
+/* One version and its devices */
+.md-typeset .ar-firmware {
+  display: grid;
+  grid-template-columns: 8.4rem 1fr;
+  align-items: baseline;
+  padding: 0.15rem 0;
+}
+
+.md-typeset .ar-firmware code {
+  font-weight: 700;
+}
+
+.md-typeset .ar-firmware .ar-tag {
+  margin-left: 0.3rem;
+}
+
+.md-typeset .ar-firmware-models {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+}
+
+.md-typeset .ar-firmware-models > span {
+  white-space: nowrap;
+}
+
+/* After the model, so a wrapped line never starts with it */
+.md-typeset .ar-firmware-models > span:not(:last-child)::after {
+  content: "|";
+  margin-left: 0.5rem;
+  color: var(--md-default-fg-color--lighter);
+}
+
+/* The theme sets a display on tables */
+.md-typeset .ar-firmware-columns [hidden][hidden] {
+  display: none;
+}
+
+/* Models below the version on phones */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .ar-firmware {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -748,6 +1105,28 @@ body:has(.ar-hero) .md-content__button {
   display: block;
 }
 
+/* Linked card: the link covers the whole card */
+.md-typeset .ar-spec-card--link {
+  position: relative;
+  transition: box-shadow 125ms;
+}
+
+.md-typeset .ar-spec-card--link:hover,
+.md-typeset .ar-spec-card--link:focus-within {
+  box-shadow: 0 0 0 0.05rem var(--md-accent-fg-color);
+}
+
+.md-typeset .ar-spec-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.md-typeset .ar-spec-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
 /* Short label when the full one does not fit the card */
 .md-typeset .ar-spec-card {
   container-type: inline-size;
@@ -928,6 +1307,7 @@ body:has(.ar-hero) .md-content__button {
   flex: 1 1 12rem;
 }
 
+.md-typeset .ar-firmware-search input,
 .md-typeset .ar-devices-toolbar input,
 .md-typeset .ar-devices-toolbar select {
   padding: 0.3rem 0.5rem;
@@ -939,6 +1319,7 @@ body:has(.ar-hero) .md-content__button {
   font-size: 0.7rem;
 }
 
+.md-typeset .ar-firmware-search input,
 .md-typeset .ar-devices-toolbar input {
   width: 100%;
 }

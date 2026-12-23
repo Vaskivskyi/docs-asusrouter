@@ -11,6 +11,9 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2014-06"
+  },
   "links": {
     "asus": "https://www.asus.com/supportonly/rt-ac3200/",
     "amazon": "https://link.amazon/B01lbcOKb"
@@ -27,6 +30,7 @@
     },
     "merlin": {
       "eol": true,
+      "eol_date": "2020-08-28",
       "latest": "384.13_10",
       "latest_date": "",
       "latest_beta": "",

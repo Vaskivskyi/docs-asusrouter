@@ -64,13 +64,25 @@ jobs:
           uv run python scripts/merlin_update.py 2>&1 | tee -a report.md
           echo '```' >> report.md
 
+      - name: Merlin and Gnuton history
+        id: merlin_history
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          { echo "### Merlin and Gnuton history"; echo '```'; } >> report.md
+          uv run python scripts/merlin_history.py 2>&1 | tee -a report.md
+          echo '```' >> report.md
+
       - name: Report failed sources
-        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.eol.outcome == 'failure'
+        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.merlin_history.outcome == 'failure' || steps.eol.outcome == 'failure'
         run: |
           {
             echo "### Failed sources"
             echo "- Stock firmware: ${{ steps.stock.outcome }}"
             echo "- Merlin and Gnuton: ${{ steps.merlin.outcome }}"
+            echo "- Merlin and Gnuton history: ${{ steps.merlin_history.outcome }}"
             echo "- End of life: ${{ steps.eol.outcome }}"
           } >> report.md
 
@@ -113,7 +125,10 @@ jobs:
           sign-commits: true
           commit-message: "🤖 Update device firmware data"
           branch: "bot-devices-update"
-          add-paths: devices
+          add-paths: |
+            devices
+            firmware
+            merlin
           title: "Update device firmware data"
           body-path: body.md
           author: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
@@ -131,7 +146,7 @@ jobs:
 
       # Last, so a failed source does not hold back the others
       - name: Fail on failed sources
-        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.eol.outcome == 'failure'
+        if: steps.stock.outcome == 'failure' || steps.merlin.outcome == 'failure' || steps.merlin_history.outcome == 'failure' || steps.eol.outcome == 'failure'
         run: |
           echo "::error::A source failed, see the report in the step logs"
           exit 1

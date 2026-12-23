@@ -14,6 +14,11 @@ Only firmware of the device's hardware version counts: ``hardware`` (e.g.
 ``V2``) must match the version in the firmware title, none for the first.
 When no title names a version, all hardware versions share the firmware.
 
+Beta versions start with 9.0.0. and never count as the latest firmware.
+Every listed release is kept in ``firmware/<slug>.json``, newest first, also
+after Asus removes it from the page. A release missing between listed ones has
+the day it was first missing as ``removed``, until Asus lists it again.
+
     uv run python scripts/firmware_update.py           # all devices
     uv run python scripts/firmware_update.py GT6       # some devices
 """
@@ -26,11 +31,16 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "devices"
+HISTORY = ROOT / "firmware"
+
+# Version, release date and whether it is a beta
+Release = tuple[str, str, bool]
 
 ROG_API = "https://{host}/support/webapi/ProductV2/GetPDBIOS"
 # Website code of the ROG support API per site
@@ -53,8 +63,10 @@ def hardware_of(title: str) -> str:
     return f"V{match.group(1)}" if match else ""
 
 
-# Firmware versions start with 3.0.0.4. (up to WiFi 6E) or 3.0.0.6. (WiFi 7)
-VERSION_PREFIX = re.compile(r"^3\.0\.0\.\d+\.")
+# Firmware versions start with 3.0.0.4. (up to WiFi 6E) or 3.0.0.6. (WiFi 7),
+# betas with 9.0.0. Asus also writes 30.0.4., 3.00.4. and 3.0.0.4_
+VERSION_PREFIX = re.compile(r"^(?:3\.0\.0|30\.0|3\.00|9\.0\.0)\.\d+[._]")
+BETA_PREFIX = "9.0.0."
 # Some old releases write the build with a dot: 386.51312
 DOTTED_BUILD = re.compile(r"^(\d{3})\.(\d{4,})$")
 
@@ -62,6 +74,23 @@ DOTTED_BUILD = re.compile(r"^(\d{3})\.(\d{4,})$")
 def version_of(full: str) -> str:
     """Version without the 3.0.0.x. prefix, build joined with an underscore."""
     return DOTTED_BUILD.sub(r"\1_\2", VERSION_PREFIX.sub("", full))
+
+
+def is_firmware(version: str, release: str) -> bool:
+    """Whether a listed file is a firmware release or a beta."""
+    # Asus marks most betas as not released, but not all
+    return bool(VERSION_PREFIX.match(version)) and (
+        release == "1" or version.startswith(BETA_PREFIX)
+    )
+
+
+def release_of(version: str, date: str) -> Release:
+    """Release from the version and date Asus shows."""
+    return (
+        version_of(version),
+        date.replace("/", "-"),
+        version.startswith(BETA_PREFIX),
+    )
 
 
 def compact(text: str) -> str:
@@ -115,8 +144,8 @@ def of_hardware(items: list[Any], title: Any, hardware: str) -> list[Any]:
     return [item for item in items if hardware_of(title(item)) == hardware]
 
 
-def latest_rog(page: str, asus_id: int, hardware: str) -> tuple[str, str]:
-    """Newest firmware version and release date from the ROG support API."""
+def releases_rog(page: str, asus_id: int, hardware: str) -> list[Release]:
+    """Firmware releases from the ROG support API."""
     host = urllib.parse.urlparse(page).netloc
     model = rog_model(page)
     query = urllib.parse.urlencode(
@@ -137,16 +166,14 @@ def latest_rog(page: str, asus_id: int, hardware: str) -> tuple[str, str]:
             file
             for group in data["Result"]["Obj"]
             for file in group.get("Files", [])
-            if file.get("IsRelease") == "1" and VERSION_PREFIX.match(file["Version"])
+            if is_firmware(file["Version"], file.get("IsRelease", ""))
         ],
         lambda file: file.get("Title", ""),
         hardware,
     )
     if not files:
         raise NoFirmwareError("no firmware in the answer")
-    newest = max(files, key=lambda file: file["ReleaseDate"])
-    version = version_of(newest["Version"])
-    return version, newest["ReleaseDate"].replace("/", "-")
+    return [release_of(file["Version"], file["ReleaseDate"]) for file in files]
 
 
 def page_releases(page: str) -> list[tuple[str, str, str]]:
@@ -161,13 +188,12 @@ def page_releases(page: str) -> list[tuple[str, str, str]]:
         for item in values
         if isinstance(item, dict)
         and {"Title", "Version", "ReleaseDate", "IsRelease"} <= item.keys()
-        and values[item["IsRelease"]] == "1"
-        and VERSION_PREFIX.match(str(values[item["Version"]]))
+        and is_firmware(str(values[item["Version"]]), values[item["IsRelease"]])
     ]
 
 
-def latest_asus(page: str, hardware: str, models: list[str]) -> tuple[str, str]:
-    """Newest firmware version and release date from a www.asus.com support page."""
+def releases_asus(page: str, hardware: str, models: list[str]) -> list[Release]:
+    """Firmware releases from a www.asus.com support page."""
     releases = of_hardware(page_releases(page), lambda release: release[0], hardware)
     # Models sharing a page (RT-AX86U and RT-AX86S): only titles naming the model,
     # unless no title names it
@@ -175,8 +201,38 @@ def latest_asus(page: str, hardware: str, models: list[str]) -> tuple[str, str]:
     releases = named or releases
     if not releases:
         raise NoFirmwareError("no firmware on the support page")
-    _, version, date = max(releases, key=lambda release: release[2])
-    return version_of(version), date.replace("/", "-")
+    return [release_of(version, date) for _, version, date in releases]
+
+
+def update_history(slug: str, releases: list[Release]) -> None:
+    """Add the listed releases to the known ones, mark those Asus removed."""
+    path = HISTORY / f"{slug}.json"
+    known: dict[tuple[str, bool], dict[str, Any]] = {}
+    if path.exists():
+        for item in json.loads(path.read_text(encoding="utf-8")):
+            known[item["version"], item.get("beta", False)] = item
+    listed: dict[tuple[str, bool], dict[str, Any]] = {}
+    for version, date, beta in releases:
+        # A version listed twice keeps its first date
+        first = listed.get((version, beta), {"date": date})["date"]
+        listed[version, beta] = {"version": version, "date": min(date, first)} | (
+            {"beta": True} if beta else {}
+        )
+    # Asus drops the oldest releases over time, only a gap in the list is a removal
+    oldest = min(item["date"] for item in listed.values())
+    today = datetime.now(UTC).date().isoformat()
+    for key, item in known.items():
+        if key not in listed and item["date"] > oldest:
+            item.setdefault("removed", today)
+    history = sorted(
+        (known | listed).values(),
+        key=lambda item: (item["date"], item["version"]),
+        reverse=True,
+    )
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(
+        json.dumps(history, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def update(path: Path) -> str:
@@ -192,12 +248,17 @@ def update(path: Path) -> str:
     if host in ROG_SITES:
         if not links.get("asus_id"):
             links["asus_id"] = group_id(page)
-        version, date = latest_rog(page, links["asus_id"], hardware)
+        releases = releases_rog(page, links["asus_id"], hardware)
     elif host in ASUS_SITES:
         models = [device.get("model", ""), *device.get("model_alt", [])]
-        version, date = latest_asus(page, hardware, [m for m in models if m])
+        releases = releases_asus(page, hardware, [m for m in models if m])
     else:
         return f"skipped: unknown host {host}"
+    update_history(path.stem, releases)
+    stable = [release for release in releases if not release[2]]
+    if not stable:
+        raise NoFirmwareError("only beta firmware")
+    version, date, _ = max(stable, key=lambda release: release[1])
     stock = device.setdefault("support", {}).setdefault("stock", {})
     old = (stock.get("latest"), stock.get("latest_date"))
     stock["latest"], stock["latest_date"] = version, date

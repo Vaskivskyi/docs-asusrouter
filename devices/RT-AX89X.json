@@ -12,6 +12,10 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2020-01",
+    "released": "2020-01"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax89x/",
     "amazon": "https://link.amazon/B0bVD2YuW"

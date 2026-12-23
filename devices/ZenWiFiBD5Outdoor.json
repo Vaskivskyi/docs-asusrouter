@@ -11,6 +11,10 @@
     "stock": [],
     "merlin": []
   },
+  "dates": {
+    "announced": "2025-01",
+    "released": "2025-01"
+  },
   "links": {
     "asus": "https://www.asus.com/networking-iot-servers/whole-home-mesh-systems/asus-zenwifi/asus-zenwifi-bd5-outdoor/",
     "amazon": "https://link.amazon/B087I93XG"

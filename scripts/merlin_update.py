@@ -18,6 +18,7 @@ import sys
 import time
 import urllib.request
 from collections.abc import Callable
+from datetime import UTC, datetime
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
@@ -158,6 +159,7 @@ def main() -> int:
                 unknown.append(name)
                 continue
             support[slug] = {**data, "gnuton": gnuton_build}
+    today = datetime.now(UTC).date().isoformat()
     for path in sorted(REGISTRY.glob("*.json")):
         device = json.loads(path.read_text(encoding="utf-8"))
         old = device["support"]["merlin"]
@@ -165,6 +167,8 @@ def main() -> int:
         latest, beta = data.get("latest", ""), data.get("beta", "")
         new = {
             "eol": data.get("eol", False),
+            # First day on the list, only for models without support
+            **({"eol_date": old.get("eol_date", today)} if data.get("eol") else {}),
             "latest": latest,
             "latest_date": data.get("date", ""),
             "latest_beta": beta,
