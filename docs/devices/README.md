@@ -9,4 +9,6 @@ hide:
 
 !!! tip "AsusRouter supports virtually every ASUSWRT-powered device"
 
+See also the devices which reached their [end of life](end-of-life.md).
+
 {{ device_list }}

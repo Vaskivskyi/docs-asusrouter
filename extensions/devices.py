@@ -258,6 +258,9 @@ def firmware(support: dict[str, Any], merlin: bool) -> list[str]:
     else:
         status, tone = "Not supported", "bad"
     details = []
+    history = support.get("eol_history")
+    if eol and history and history[-1]["date"]:
+        details.append(f"First seen {html.escape(history[-1]['date'])}")
     if support.get("latest"):
         details.append(f"Latest {code(support['latest'])}")
         if support.get("latest_date"):
