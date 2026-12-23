@@ -11,13 +11,14 @@ it is not known. A device without the ``eol`` field is new in the registry and
 gets its state without a date.
 
 A broken page looks like many models removed from the list. When more than
-``MAX_DROPS`` devices lose a state, nothing is written and the script fails.
-After a check by hand, ``--accept-drops`` writes them.
+``MAX_DROPS`` devices lose a state, these changes are left out and reported.
+``--confirm`` writes only them, for a pull request of their own: merging it
+confirms them.
 ``--pending`` takes the branch of an open update, so its dates stay while it
 waits for a review.
 Stdlib only.
 
-Run: ``uv run python scripts/eol_update.py [--pending REF] [--accept-drops]``
+Run: ``uv run python scripts/eol_update.py [--pending BRANCH] [--confirm]``
 """
 
 from __future__ import annotations
@@ -92,6 +93,25 @@ def names(device: dict[str, Any]) -> set[str]:
     }
 
 
+def fetch_pending(branch: str) -> str:
+    """Fetch the branch of an open update, empty when there is none."""
+    # Any other failure stops the script: the dates would start again
+    heads = subprocess.run(
+        ["git", "ls-remote", "--heads", "origin", f"refs/heads/{branch}"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        encoding="utf-8",
+    ).stdout
+    if not heads:
+        return ""
+    sha = heads.split()[0]
+    subprocess.run(
+        ["git", "fetch", "--quiet", "--depth=1", "origin", sha], cwd=ROOT, check=True
+    )
+    return sha
+
+
 def pending_history(ref: str, path: Path) -> History:
     """EOL history of a device in an update which is not merged yet."""
     result = subprocess.run(
@@ -127,9 +147,12 @@ def update(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Update the Asus EOL state")
-    parser.add_argument("--pending", metavar="REF", help="branch of an open update")
-    parser.add_argument("--accept-drops", action="store_true")
+    parser.add_argument("--pending", metavar="BRANCH", help="branch of an open update")
+    parser.add_argument(
+        "--confirm", action="store_true", help="only the changes left out"
+    )
     args = parser.parse_args()
+    ref = fetch_pending(args.pending) if args.pending else ""
 
     listed = eol_list()
     if not listed:
@@ -137,7 +160,7 @@ def main() -> int:
         return 1
 
     changes = []
-    drops = 0
+    drops = []
     for path in sorted(REGISTRY.glob("*.json")):
         device = json.loads(path.read_text(encoding="utf-8"))
         old = device["support"]["stock"].get("eol", False)
@@ -147,18 +170,22 @@ def main() -> int:
         )
         if new == old:
             continue
-        drops += RANK[new] < RANK[old]
-        changes.append((path, device, new))
-        print(f"{path.stem}: {old or 'none'} -> {new or 'none'}")
+        text = f"{path.stem}: {old or 'none'} -> {new or 'none'}"
+        (drops if RANK[new] < RANK[old] else changes).append((path, device, new, text))
 
-    if drops > MAX_DROPS and not args.accept_drops:
-        print(f"{drops} devices lost a state, more than {MAX_DROPS}: nothing written")
-        print("check the EOL page, then run with --accept-drops")
-        return 1
+    broken = len(drops) > MAX_DROPS
+    if args.confirm:
+        changes = drops if broken else []
+    elif broken:
+        print(f"{len(drops)} devices lost a state, more than {MAX_DROPS}: left out")
+        print("they wait in a pull request of their own")
+    else:
+        changes += drops
 
     today = datetime.now(UTC).date().isoformat()
-    for path, device, new in changes:
-        pending = pending_history(args.pending, path) if args.pending else []
+    for path, device, new, text in changes:
+        print(text)
+        pending = pending_history(ref, path) if ref else []
         update(device["support"]["stock"], new, today, pending)
         path.write_text(
             json.dumps(device, indent=2, ensure_ascii=False) + "\n",
