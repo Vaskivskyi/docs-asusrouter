@@ -33,6 +33,11 @@ jobs:
           PYTHONPATH: extensions
         run: uv run python scripts/devices_list.py
 
+      - name: Add end of life data
+        env:
+          PYTHONPATH: extensions
+        run: uv run python scripts/eol_list.py
+
       - name: Add redirects from former .html URLs
         run: uv run python scripts/html_redirects.py
 

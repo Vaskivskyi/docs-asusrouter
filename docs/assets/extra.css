@@ -469,6 +469,7 @@ body:has(.ar-hero) .md-content__button {
 }
 
 .md-typeset .ar-timeline-head span:first-child,
+.md-typeset .ar-timeline-side--date,
 .md-typeset .ar-timeline-side--library {
   text-align: right;
 }
@@ -539,11 +540,13 @@ body:has(.ar-hero) .md-content__button {
     margin-top: 0.6rem;
   }
 
+  .md-typeset .ar-timeline-side--date,
   .md-typeset .ar-timeline-side--library {
     text-align: left;
   }
 
-  .md-typeset .ar-timeline-side--integration {
+  .md-typeset .ar-timeline-side--integration,
+  .md-typeset .ar-timeline-side--state {
     text-align: right;
   }
 

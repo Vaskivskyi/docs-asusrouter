@@ -90,6 +90,7 @@ markdown_extensions:
   - roadmap
   - compatibility
   - devices
+  - end_of_life
   - tables
   - pymdownx.details
   - pymdownx.superfences

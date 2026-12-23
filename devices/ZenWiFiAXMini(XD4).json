@@ -21,14 +21,24 @@
   },
   "support": {
     "stock": {
-      "eol": "eu",
+      "eol": "global",
       "latest": "388_25164",
       "latest_date": "2026-10-21",
       "stable": [
         386,
         388
       ],
-      "beta": []
+      "beta": [],
+      "eol_history": [
+        {
+          "state": "eu",
+          "date": null
+        },
+        {
+          "state": "global",
+          "date": "2026-12-23"
+        }
+      ]
     },
     "merlin": {
       "eol": false,

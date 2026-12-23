@@ -60,7 +60,12 @@ jobs:
         run: |
           set -o pipefail
           { echo "### End of life"; echo '```'; } >> report.md
-          uv run python scripts/eol_update.py 2>&1 | tee -a report.md
+          # An open update keeps the dates it already has
+          PENDING=""
+          if git fetch --depth=1 origin bot-devices-update 2>/dev/null; then
+            PENDING="--pending FETCH_HEAD"
+          fi
+          uv run python scripts/eol_update.py $PENDING 2>&1 | tee -a report.md
           echo '```' >> report.md
 
       - name: Report failed sources
