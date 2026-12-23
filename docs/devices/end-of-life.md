@@ -8,7 +8,7 @@ hide:
 
 # End of life devices
 
-Asus publishes a [list of the products](https://www.asus.com/event/network/EOL-product/) it no longer supports, everywhere or only in the EU. The list has no dates, so AsusRouter checks it every day and keeps the day a change was first seen. This is not a date announced by Asus.
+Asus publishes a [list of the products](https://www.asus.com/event/network/EOL-product/) it no longer supports, everywhere or only in the EU. The list has no dates, so AsusRouter checks it several times a day and keeps the day a change was first seen. This is not a date announced by Asus.
 
 End of life is about the support from Asus. It does not change how AsusRouter works with a device.
 

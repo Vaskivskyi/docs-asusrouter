@@ -8,7 +8,7 @@ hide:
 
 # Stock firmware
 
-The stock firmware Asus released for its devices, checked every day. Release notes and downloads are on the support page of each device. See also the [Merlin and Gnuton firmware](firmware-merlin.md).
+The stock firmware Asus released for its devices, checked several times a day. Release notes and downloads are on the support page of each device. See also the [Merlin and Gnuton firmware](firmware-merlin.md).
 
 <p class="ar-device-links" markdown>[Full history](firmware-history.md){ .md-button } [RSS feed](https://asusrouter.vaskivskyi.com/firmware.xml){ .md-button }</p>
 
