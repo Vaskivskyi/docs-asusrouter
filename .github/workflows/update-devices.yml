@@ -36,6 +36,16 @@ jobs:
 
       # Each source runs on its own: one failing source does not stop the others.
       # The output of every script goes into the pull request for the review
+      # First, the firmware step reads the new state
+      - name: End of life
+        id: eol
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          { echo "### End of life"; echo '```'; } >> report.md
+          uv run python scripts/eol_update.py --pending bot-devices-update 2>&1 | tee -a report.md
+          echo '```' >> report.md
+
       - name: Stock firmware
         id: stock
         continue-on-error: true
@@ -52,15 +62,6 @@ jobs:
           set -o pipefail
           { echo "### Merlin and Gnuton"; echo '```'; } >> report.md
           uv run python scripts/merlin_update.py 2>&1 | tee -a report.md
-          echo '```' >> report.md
-
-      - name: End of life
-        id: eol
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          { echo "### End of life"; echo '```'; } >> report.md
-          uv run python scripts/eol_update.py --pending bot-devices-update 2>&1 | tee -a report.md
           echo '```' >> report.md
 
       - name: Report failed sources

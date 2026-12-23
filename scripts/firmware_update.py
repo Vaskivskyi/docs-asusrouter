@@ -225,11 +225,12 @@ def main() -> int:
         try:
             status = update(path)
         except NoFirmwareError as error:
-            # New devices are listed before their first firmware
+            # New devices are listed before their first firmware, and Asus can
+            # remove the files at the end of life: the last known version stays
             stock = json.loads(path.read_text(encoding="utf-8"))["support"]["stock"]
-            known = bool(stock.get("latest"))
-            status = f"{'failed' if known else 'skipped'}: {error}"
-            failed = failed or known
+            expected = not stock.get("latest") or stock.get("eol") == "global"
+            status = f"{'skipped' if expected else 'failed'}: {error}"
+            failed = failed or not expected
         except (OSError, ValueError, KeyError) as error:
             status, failed = f"failed: {error}", True
         print(f"{path.stem}: {status}")
