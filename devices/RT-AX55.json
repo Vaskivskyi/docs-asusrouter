@@ -25,8 +25,8 @@
   "support": {
     "stock": {
       "eol": false,
-      "latest": "386_53370",
-      "latest_date": "2026-09-04",
+      "latest": "386_53536",
+      "latest_date": "2026-12-24",
       "stable": [
         386
       ],
