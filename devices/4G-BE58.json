@@ -3,7 +3,9 @@
   "model": "4G-BE58",
   "hardware": "",
   "name": "4G-BE58",
-  "model_alt": [],
+  "model_alt": [
+    "4G-BE58 Z"
+  ],
   "name_alt": [],
   "bundles": [],
   "wifi": "be",

@@ -1,0 +1,26 @@
+[
+  {
+    "version": "102_46374",
+    "notes": "Security Fixes\n- Enhanced DNS name handling to address a potential memory issue that could occur in rare cases during name format conversion, improving system security and robustness.\n- Improved safeguards for execution modules to reduce the risk of substitution during certain processes."
+  },
+  {
+    "version": "102_46298",
+    "notes": "Bug Fixes and Enhancements\n•https://portal.expertwifi.net/ is now supported, by accessing portal, you won't need to download windows or mac utility to access sites remotely.\n\nSecurity Fixes\n•Enhanced input validation and protection to reduce the risk of command injection and SQL injection.\n•Hardened environment variable handling.\n•Hardened protections around specific logging/command composition flows to reduce potential injection risks.\n•Patched a command injection risk in a specific network diagnostic function.\nWe recommend upgrading to this version to maintain best protection."
+  },
+  {
+    "version": "102_45868",
+    "notes": "Security Fixes:\n1.Enhanced input parameter handling techniques to improve data processing stability and system security.\n2.Enhance system access control mechanisms.\n\nNew features:\n1.New Client List Design: Provides a unified overview of all connected devices (wired and wireless), with options to sort by type, OUI, or connected mesh node. You can also track wireless device history, including connection time and signal strength.\n2.Improved responsive web design, easier access on mobile devices.\n3.Enlarge SDN subnet, supports up to 1021.\n\nBug fixes:\n1.Resolved internet instability issue when Traffic Analyzer is enabled.\n2.Improved storage protection to prevent abnormal read and write operations.\n3.AiMesh node synchronization to improve data processing accuracy and stability.\n4.Fixed vpn related issues.\n5.Improved GUI display on site manager."
+  },
+  {
+    "version": "102_45537",
+    "notes": "New feature:\n1. Add flexibility in SDN, access intra, now you can deside access rights between SDN/VLAN.\n2. Add header bar notice while there are new access points to be adopted.\n3. Add new dashboard card, you can add internet connection statictics.\n4. Add Per-SDN mac filter.\n5. Add ad guard DNS support in SDN.\n6. Add DHCP IP binding support in SDN.\n\nBug fix and enhancement:\n1. GUI layout enhancement.\n2. Fixed few GUI bugs."
+  },
+  {
+    "version": "102_44416",
+    "notes": "Security\n- Fixed command injection vulnerability.\n- Fixed the ARP poisoning vulnerability. Thanks to the contribution of Xin'an Zhou.\n- Fixed code execution in custom OVPN. Thanks to the contrubution of Jacob Baines.\n- Fixed stack buffer overflow in lighttpd. Special thanks to Viktor Edstrom.\n- Fixed CVE-2023-35720\n- Fixed the XSS and Self-reflected HTML injection vulnerability. Thanks to the contrubution of Redfox Cyber Security.\n- Fixed CVE-2024-1655 command injection vulnerability.\n\nFeature:\n- Icon display improvment on AiMesh page.\n- Fixed compatiblility issue with EBP15.\n- Fixed stability issues.\n- Fixed openvpn GUI issues.\n- Fixed GUI issues.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: f0d4d7189a40a828fbe0df8ce08e3eb8c21df8cca3e03e03330350d7bf647ad0"
+  },
+  {
+    "version": "102_44136",
+    "notes": "Initial firmware release\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 163b76d6607213eb4e1081cffa8ad68a896907508e3bd65748680f6fc1f0adbe"
+  }
+]

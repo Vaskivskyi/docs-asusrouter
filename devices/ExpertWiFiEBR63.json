@@ -1,0 +1,246 @@
+{
+  "slug": "ExpertWiFiEBR63",
+  "model": "ExpertWiFi EBR63",
+  "hardware": "",
+  "name": "ExpertWiFi EBR63",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/business-network-solutions/asus-expertwifi/asus-expertwifi-ebr63/",
+    "amazon": "https://link.amazon/B0j4aFZGY"
+  },
+  "support": {
+    "stock": {
+      "latest": "102_46763",
+      "latest_date": "2026-12-04",
+      "stable": [
+        102
+      ],
+      "beta": [],
+      "eol": "eu"
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX3000",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 2402,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "1.7",
+      "frequency_units": "GHz",
+      "model": "BCM6756"
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 4
+      },
+      "wanlan": {},
+      "usb": {
+        "3.2 Gen 1": 1,
+        "2.0": 1
+      }
+    },
+    "led": [
+      "power",
+      "wan",
+      "lan",
+      "2ghz",
+      "5ghz"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 4,
+      "removable": false,
+      "internal": 0
+    },
+    "dimensions": {
+      "length": 225,
+      "width": 127,
+      "height": 146,
+      "units": "mm",
+      "weight": 436,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "wps",
+      "reset",
+      "power_switch"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "12 V, 2 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "ap",
+      "aimesh"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "safe_browsing": true,
+      "profiles": 12,
+      "content": 12
+    },
+    "guest_network": true,
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "wps": true,
+      "lets_encrypt": true,
+      "dot": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true,
+      "surfshark": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": true
+      },
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ],
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "vlan": true
+    },
+    "wan": {
+      "type": [
+        "l2tp",
+        "pptp",
+        "pppoe"
+      ],
+      "dual": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "forwarding": true,
+      "triggering": true,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "ipsec",
+        "l2tp",
+        "pptp"
+      ]
+    },
+    "wifi": {
+      "mu_mimo": true,
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "ofdma": true
+    },
+    "usb": {
+      "auto_tethering": true,
+      "media_server": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ],
+    "game": []
+  }
+}

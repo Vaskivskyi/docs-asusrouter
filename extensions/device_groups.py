@@ -12,8 +12,9 @@ WIFI = {
     "ax": "WiFi 6",
     "ac": "WiFi 5",
     "n": "WiFi 4",
+    "wired": "Wired",
 }
-LINES = ("ROG", "TUF", "ZenWiFi", "Other")
+LINES = ("ROG", "TUF", "ZenWiFi", "ExpertWiFi", "Other")
 
 
 def line(device: dict[str, Any]) -> str:
@@ -25,6 +26,8 @@ def line(device: dict[str, Any]) -> str:
         return "TUF"
     if slug.startswith("ZenWiFi"):
         return "ZenWiFi"
+    if slug.startswith("ExpertWiFi"):
+        return "ExpertWiFi"
     return "Other"
 
 

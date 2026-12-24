@@ -163,6 +163,7 @@ NAMES = {
     "ipsec": "IPsec",
     "media_server": "Media server",
     "openvpn": "OpenVPN",
+    "poe": "PoE",
     "pppoe": "PPPoE",
     "radius": "RADIUS client",
     "real_time": "Real time",
@@ -595,7 +596,9 @@ def ports(device: dict[str, Any]) -> list[str]:
 
 
 def wireless(device: dict[str, Any]) -> list[str]:
-    """WiFi section: band cards, then standard and antennas."""
+    """WiFi section: band cards, then standard and antennas, none for wired devices."""
+    if device["wifi"] == "wired":
+        return []
     specs = device.get("specs", {})
     segment = specs.get("segment", "")
     standard = card(
@@ -875,8 +878,9 @@ def software(device: dict[str, Any]) -> list[str]:
         ],
     }
     body = []
-    # Extenders lack most router features: show only what is known
-    if device.get("type") == "extender":
+    # Extenders lack most router features, wired devices the WiFi ones: show only
+    # what is known
+    if device.get("type") == "extender" or device["wifi"] == "wired":
         groups = {
             title: kept
             for title, rows in groups.items()

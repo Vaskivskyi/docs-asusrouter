@@ -104,6 +104,10 @@ nav:
           - ZenWiFiXD6.md
           - ZenWiFiXD6S.md
           - ZenWiFiXT9.md
+      - ExpertWiFi:
+          - ExpertWiFiEBA63.md
+          - ExpertWiFiEBM68.md
+          - ExpertWiFiEBR63.md
       - Other:
           - 4G-AX56.md
           - DSL-AX82U.md
@@ -169,3 +173,6 @@ nav:
           - RT-ACRH17.md
   - WiFi 4:
       - RT-N66U.md
+  - Wired:
+      - ExpertWiFiEBG15.md
+      - ExpertWiFiEBG19P.md
