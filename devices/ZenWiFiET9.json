@@ -9,9 +9,11 @@
   "name_alt": [],
   "bundles": [],
   "wifi": "axe",
-  "status": "expected",
+  "status": "confirmed",
   "tested": {
-    "stock": [],
+    "stock": [
+      "388_25307"
+    ],
     "merlin": []
   },
   "links": {
