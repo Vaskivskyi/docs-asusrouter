@@ -1,0 +1,208 @@
+{
+  "slug": "ExpertWiFiEBG19P",
+  "model": "ExpertWiFi EBG19P",
+  "hardware": "",
+  "name": "ExpertWiFi EBG19P",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "wired",
+  "tested": {
+    "stock": [],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/business-network-solutions/asus-expertwifi/asus-expertwifi-ebg19p/",
+    "amazon": "https://link.amazon/B0j1pqtCc"
+  },
+  "support": {
+    "stock": {
+      "latest": "102_46374",
+      "latest_date": "2026-05-12",
+      "stable": [
+        102
+      ],
+      "beta": []
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "cpu": {
+      "cores": 2,
+      "frequency": "1.8",
+      "frequency_units": "GHz",
+      "model": "BCM4906"
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {
+        "1000": 1
+      },
+      "lan": {
+        "1000": 6
+      },
+      "wanlan": {
+        "1000": 2
+      },
+      "usb": {
+        "3.2 Gen 1": 1
+      }
+    },
+    "led": [
+      "power",
+      "poe"
+    ],
+    "aura": false,
+    "dimensions": {
+      "length": 212,
+      "width": 95,
+      "height": 26,
+      "units": "mm",
+      "weight": 530,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "reset"
+    ],
+    "power": {
+      "input": "110–240 V, 50–60 Hz",
+      "output": [
+        "54 V, 2.278 A"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "router",
+      "aimesh"
+    ],
+    "aimesh": {
+      "router": true,
+      "node": true
+    },
+    "parental_control": {
+      "block": true,
+      "internet_schedule": true,
+      "safe_browsing": true,
+      "profiles": 12,
+      "content": 12
+    },
+    "guest_network": true,
+    "firewall": {
+      "keyword": 64,
+      "service": 32,
+      "url": 64
+    },
+    "security": {
+      "lets_encrypt": true,
+      "dot": true,
+      "ssh": true
+    },
+    "vpn": {
+      "client": [
+        "pptp",
+        "l2tp",
+        "openvpn",
+        "wireguard"
+      ],
+      "server": [
+        "pptp",
+        "ipsec",
+        "openvpn",
+        "wireguard"
+      ],
+      "fusion": true,
+      "surfshark": true
+    },
+    "traffic_control": {
+      "aqos": {
+        "monitor": true,
+        "limiter": true
+      },
+      "qos": true,
+      "monitor": [
+        "real_time",
+        "wired"
+      ],
+      "analyzer": {
+        "history": true
+      }
+    },
+    "lan": {
+      "dhcp": true,
+      "igmp": true,
+      "iptv": true,
+      "aggregation": true,
+      "manual_ip": true,
+      "wol": true,
+      "vlan": true
+    },
+    "wan": {
+      "type": [
+        "pppoe",
+        "pptp",
+        "l2tp",
+        "dhcp",
+        "static"
+      ],
+      "dual": true,
+      "aggregation": true,
+      "usb_dongle": true,
+      "usb_tethering": true,
+      "forwarding": 64,
+      "triggering": 32,
+      "dmz": true,
+      "ddns": true,
+      "nat_passthrough": [
+        "pptp",
+        "l2tp",
+        "ipsec",
+        "rtsp",
+        "h323",
+        "pppoe_relay"
+      ]
+    },
+    "usb": {
+      "auto_tethering": true,
+      "safe_remove": true,
+      "media_server": true,
+      "samba": true,
+      "ftp": true,
+      "shared_folders": true
+    },
+    "aiprotection": {
+      "pro": true,
+      "assessment": true,
+      "malicious_sites": true,
+      "ips": true,
+      "infected_devices": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ],
+    "game": []
+  }
+}

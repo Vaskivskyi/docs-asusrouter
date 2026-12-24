@@ -1,0 +1,179 @@
+{
+  "slug": "ExpertWiFiEBA63",
+  "model": "ExpertWiFi EBA63",
+  "hardware": "",
+  "name": "ExpertWiFi EBA63",
+  "type": "extender",
+  "model_alt": [],
+  "name_alt": [],
+  "bundles": [],
+  "wifi": "ax",
+  "status": "confirmed",
+  "tested": {
+    "stock": [
+      "102_45869"
+    ],
+    "merlin": []
+  },
+  "links": {
+    "asus": "https://www.asus.com/networking-iot-servers/business-network-solutions/asus-expertwifi/asus-expertwifi-eba63/",
+    "amazon": "https://link.amazon/B0dD1ovZq"
+  },
+  "support": {
+    "stock": {
+      "latest": "102_45869",
+      "latest_date": "2026-10-20",
+      "stable": [
+        102
+      ],
+      "beta": [],
+      "eol": "eu"
+    },
+    "merlin": {
+      "eol": false,
+      "latest": "",
+      "latest_date": "",
+      "stable": [],
+      "beta": [],
+      "alpha": [],
+      "gnuton": false,
+      "plan": false
+    }
+  },
+  "specs": {
+    "segment": "AX3000",
+    "wifi": {
+      "2ghz": {
+        "speed": 574,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40
+        ]
+      },
+      "5ghz": {
+        "speed": 2402,
+        "mu-mimo": {
+          "tx": 2,
+          "rx": 2
+        },
+        "modulation": "1024 QAM",
+        "bandwidth": [
+          20,
+          40,
+          80,
+          160
+        ]
+      }
+    },
+    "cpu": {
+      "cores": 4,
+      "frequency": "1.7",
+      "frequency_units": "GHz",
+      "model": "BCM6756"
+    },
+    "flash": {
+      "capacity": 256,
+      "units": "MB"
+    },
+    "ram": {
+      "capacity": 512,
+      "units": "MB"
+    },
+    "ports": {
+      "wan": {},
+      "lan": {
+        "1000": 1
+      },
+      "wanlan": {},
+      "usb": {}
+    },
+    "led": [
+      "power"
+    ],
+    "aura": false,
+    "antenna": {
+      "external": 0,
+      "removable": false,
+      "internal": 4
+    },
+    "dimensions": {
+      "length": 160,
+      "width": 160,
+      "height": 42,
+      "units": "mm",
+      "weight": 426,
+      "weight_units": "g"
+    },
+    "buttons": [
+      "reset"
+    ],
+    "power": {
+      "input": "",
+      "output": [
+        "12 V, 1.5 A",
+        "802.3af PoE"
+      ]
+    }
+  },
+  "features": {
+    "modes": [
+      "aimesh",
+      "ap"
+    ],
+    "aimesh": {
+      "router": false,
+      "node": true
+    },
+    "parental_control": {
+      "internet_schedule": true,
+      "reward": true,
+      "profiles": 12,
+      "content": 12
+    },
+    "guest_network": true,
+    "security": {
+      "wifi": {
+        "wpa_personal": [
+          "wpa",
+          "wpa2",
+          "wpa3"
+        ],
+        "wpa_enterprise": [
+          "wpa",
+          "wpa2"
+        ]
+      },
+      "wps": true,
+      "ssh": true
+    },
+    "traffic_control": {
+      "monitor": [
+        "real_time",
+        "wired",
+        "wireless"
+      ]
+    },
+    "wifi": {
+      "ssid": "utf8",
+      "mac_filter": 64,
+      "schedule": true,
+      "ofdma": true
+    },
+    "administration": [
+      "backup",
+      "diagnostics",
+      "feedback",
+      "system_log",
+      "new_device_notification",
+      "login_captcha",
+      "connection_diagnosis",
+      "auto_update"
+    ],
+    "game": []
+  }
+}

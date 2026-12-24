@@ -1,7 +1,7 @@
 """Write the device menu ``docs/devices/.nav.yml`` from the device registry.
 
 Devices are grouped by WiFi generation, newest first, then by product line
-(ROG, TUF, ZenWiFi, Other) and sorted by name. Run after adding a device:
+(ROG, TUF, ZenWiFi, ExpertWiFi, Other) and sorted by name. Run after adding a device:
 ``PYTHONPATH=extensions uv run python scripts/devices_nav.py``
 """
 

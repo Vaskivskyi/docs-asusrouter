@@ -77,7 +77,10 @@ def build() -> dict[str, Any]:
     return {
         "device_page_base": PAGE_BASE,
         "wifi_generations": [
-            {"id": key, "label": f"{label} | 802.11{key}"}
+            {
+                "id": key,
+                "label": label if key == "wired" else f"{label} | 802.11{key}",
+            }
             for key, label in WIFI.items()
         ],
         "statuses": {

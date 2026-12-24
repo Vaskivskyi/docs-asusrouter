@@ -30,7 +30,7 @@ prek run --all-files
 
 Each device has its data in `devices/<slug>.json` and pictures in `docs/devices/<slug>/` (`main.png`, `ports-NNN.png`, numbered `NNN.png`). The page `docs/devices/<slug>.md` holds `{{ device <slug> }}` and the device list holds `{{ device_list }}`: `extensions/devices.py` renders both at build time.
 
-After adding a device, rebuild the device menu `docs/devices/.nav.yml` (WiFi generation, then ROG / TUF / ZenWiFi / Other):
+After adding a device, rebuild the device menu `docs/devices/.nav.yml` (WiFi generation, then ROG / TUF / ZenWiFi / ExpertWiFi / Other):
 
 ```sh
 PYTHONPATH=extensions uv run python scripts/devices_nav.py
