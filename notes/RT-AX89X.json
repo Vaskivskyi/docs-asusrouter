@@ -1,0 +1,62 @@
+[
+  {
+    "version": "388_33812",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\n- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Mitigated security risks in AiCloud service by enforcing strict credential verification, implementing robust file path validation, and hardening command execution logic to prevent unauthorized access and manipulation of system resources.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "388_33744",
+    "notes": "Security:\n1.Enhanced input parameter handling techniques to improve data processing stability and system security.\n2.Enhance system access control mechanisms.\n\nBug Fixes and Enhancements：\n1. Enhanced Client Connection Stability.\n2. Improved AiMesh stability."
+  },
+  {
+    "version": "388_32407",
+    "notes": "Feature:\n1. Supports wireguard vpn.\n2. iPhone/Android USB auto backup WAN allows you to connect your phone to the router’s USB port and use it as an internet source.\nPlease refer to https://asus.click/AutobackupWAN\n3. Built-in Surfshark in VPN Fusion allows you to surf the internet anonymously and securely from anywhere by encrypting connections.\nPlease refer to https://asus.click/SurfsharkVPN\n4. Supports safe browsing.\n5. Supports VPN fusion.\n6. Supports new devices connection notification.\n7. Supports connection diagnostic on the ASUS router app.\n8. Supports Instant Guard 2.0 which helps easily invite family or friends to join the VPN connection.\n9. Supports OCN, v6plus.\n10. NowTV profile has been added under new IPTV profiles.\n11. Upgraded parental control and added reward, new scheduler for flexible setting\n12. Update wireless settings, supports separate settings while smart connect enabled.\n13. Improve system stability.\n\nSecurity:\n- Fixed HTTP response splitting vulnerability. Thanks to Efstratios Chatzoglou, University of the Aegean.\n- Fixed status page HTML vulnerability. Thanks to David Ward.\n- Fixed CVE-2018-1160. Thanks to Steven Sroba.\n- Fixed cfg_server security issue.\n- Fixed CVE-2011-0719, CVE-2012-2812, CVE-2012-2836, CVE-2012-2837, CVE-2012-2841, CVE-2012-3868, CVE-2013-0172, CVE-2013-4124, CVE-2014-3493, CVE-2015-0240, CVE-2015-5252, CVE-2015-5296, CVE-2015-5299, CVE-2015-5370, CVE-2016-2110, CVE-2016-2111, CVE-2016-2112, CVE-2016-2115, CVE-2016-2118, CVE-2016-4425, CVE-2016-6328, CVE-2016-10196, CVE-2018-5743, CVE-2018-13305, CVE-2018-15822, CVE-2018-20030, CVE-2018-1999012, CVE-2019-9278, CVE-2019-17498, CVE-2020-0093, CVE-2020-0182, CVE-2020-12767, CVE-2020-13112, CVE-2020-13113,CVE-2020-13114, CVE-2020-13904,CVE-2020-14323, CVE-2020-20450, CVE-2020-20451, CVE-2020-20891, CVE-2020-20892, CVE-2020-20896, CVE-2020-20898, CVE-2020-21041, CVE-2020-21688, CVE-2020-21697, CVE-2020-22016, CVE-2020-22017, CVE-2020-22020, CVE-2020-22022, CVE-2020-22023, CVE-2020-22025, CVE-2020-22026, CVE-2020-22027, CVE-2020-22028, CVE-2020-22030, CVE-2020-22031, CVE-2020-22032, CVE-2020-22036, CVE-2020-22038, CVE-2020-22039, CVE-2020-22040, CVE-2020-22041, CVE-2020-22042, CVE-2020-22043, CVE-2020-22044, CVE-2020-22046, CVE-2020-22048, CVE-2020-22049, CVE-2020-22051, CVE-2020-22054, CVE-2020-23906, CVE-2022-35401,CVE-2021-38090,CVE-2021-38091, CVE-2021-38092, CVE-2021-38093, CVE-2021-38094, CVE-2021-38114, CVE-2021-38171.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 19859ba90094826acbd648db0e251559a6f8dfad16a823a15c1928552caa934c"
+  },
+  {
+    "version": "386_47468",
+    "notes": "1. Improved system stability.\n2. Fixed connection issues with 64 bits WPA key.\n3. Improved AiMesh stability.\n4. Improved AiProtection performance.\n5. Fixed Samba, busybox, httpd related vulnerabilities.\n6. Upgraded Strongswan to 5.9.6.\n7. Upgraded OpenVPN to 2.4.12.\n8. Fixed PPPoE acceleration issues.\n9. Fixed config file download issue with Firefox.\n10. Fixed IPv6 related issues.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: de2c7369a47dc85d6fcee1718e27cc62"
+  },
+  {
+    "version": "386_47191",
+    "notes": "1. Fixed AiMesh issues.\n2. Improve system stability.\n3. Fixed Guest network related issues.\n4. Fixed open VPN related issues.\n5. Fixed DDNS related issues.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 06f266d2147c641a581bbb652a14cb62"
+  },
+  {
+    "version": "386_47027",
+    "notes": "1. Add 10G base-T IPG GUI option.\n2. Fixed few wireless compatibility issues.\n3. Fixed extend NSS not be synchornized to mesh node, and set to be default enabled.\n4. Fixed open vpn related issues.\n5. Fixed lets encrypt related issues.\n6. Fixed AiMesh related issues.\n7. Fixed minor GUI bugs and strings.\n8. Update dual wan network monitor machanism.\n9. Fixed AiCloud related issue.\n10. Fixed DDNS related issues.\n\nSecurity fixes:\n1. Fixed authenticated stored Cross Site Scripting.\n2. Fixed json/plc/port file traversal and stack overflow vulnerability.\n3. Fixed httpd add line break to the command injection checklist.\n4. Fixed httpd unauth DoS.\n5. Fixed arbitrary file reading vulnerability.\n6. Fixed HTTP smuggling.\n7. Fixed stack overflow vulnerability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5:271638323e484a2640964edfed7586ea"
+  },
+  {
+    "version": "386_45130",
+    "notes": "GUI bug fixes.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: af6acfaf15faf6f54fb740831a94db1a"
+  },
+  {
+    "version": "386_45120",
+    "notes": "1. AiMesh 2.0\n- System optimization: one click in AiMesh to optimize the topology\n- System Ethernet backhaul mode, all nodes will only connect by ethernet, all bands will be released for wireless clients.\n- System factory default and reboot.\n- Client device reconnect, make the device to offline and online again.\n- Client device binding to specific AP.\n- Guest WiFi on all Mesh nodes (all node need to upgrade to 3.0.0.4.386 firmware)\n- Access nodes USB application.\n\nConnection priority and Ethernet backhaul mode introduction\nhttps://www.asus.com/support/FAQ/1044184\n\nHow to setup ASUS AiMesh or ZenWiFi Mesh Ethernet backhaul under different conditions\nhttps://www.asus.com/support/FAQ/1044151/\n\n2. New Family interface in ASUS router App.\nASUS Router App for iOS must greater or equal to iOS v1.0.0.5.75\nAndroid version greater or equal to v1.0.0.5.74\n\n3. The unit of the WiFi time scheduler goes to 1 minute.\n\n4. Support IPSec IKE v1 and IKE v2, and you can use the Windows 10 native VPN client program to connect to the router's IPSec VPN server. The Windows 10 new FAQ is in https://www.asus.com/support/FAQ/1033576\n\n5. 2.4 and 5G on the network map could be configured in the same tab.\n\n6. Captcha for login can be disabled in administration -> system.\n\n7. Printer server port can be disabled on the USB app page.\n\n8. Clients which connect to the guest network can be viewed in the network map -->view list --> interface\n\n9. Fix Let's Encrypt not working properly.\n\n10. Add IPTV supports for specific region.\n\nThis version includes several vulnerability patches.\nBusyBox\n- CVE-2016-2148\n- CVE-2016-6301\n- CVE-2018- 1000517\n\ncurl\n- CVE-2020-8169\n- CVE-2019-5481\n- CVE-2019-5482\n- CVE-2018-1000120\n- CVE-2018- 1000300\n- CVE-2018-16839\n\nlighttpd\n- CVE-2018-19052\n\nLinux\n- CVE-2020-14305\n- CVE-2020-25643\n- CVE-2019-19052\n\nlldpd\n- CVE-2020-27827\n\nAvahi\n- CVE-2017-6519\n\nhostapd\n- CVE-2021-30004\n- CVE-2019-16275\n\nOpenVPN\n- CVE-2020-11810\n- CVE-2020-15078\n\nwpa\n- CVE-2021-30004\n- CVE-2021-27803\n- CVE-2019-11555\n- CVE-2019-9499\n- CVE-2019-9498\n- CVE-2019-9497\n- CVE-2019-9496\n- CVE-2019-9495\n- CVE-2019-9494\n- CVE-2017-13086\n- CVE-2017-13084\n- CVE-2017-13082\n- CVE-2016-4476\n- CVE-2015-8041\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 3d630f59041b259a5d76a6eebfbc92da"
+  },
+  {
+    "version": "386_23012",
+    "notes": "- Improved system stability.\n- Fixed GUI bugs.\n- Security Fixed:  CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: d2ebc155297919e4c9f6c8b252896073"
+  },
+  {
+    "version": "386_22790",
+    "notes": "- Fix AiMesh setup issue.\n- Improve system stability.\n- Supports WPA3.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 3bc4f8b9ee976cd20c251b7a7d2d1153"
+  },
+  {
+    "version": "384_82800",
+    "notes": "- Improved system stability.\n- Now support 10G RJ45 and 1G RJ45 WAN aggregation\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: a4818b0fa8a15219439256df9941d6b5"
+  },
+  {
+    "version": "384_81444",
+    "notes": "- Add Game page & Open NAT\n- Fix LED issues\n- Add smart connect\n- Fix AiMesh backhaul disconnect issue\n- Fix 160MHz unstable issue\n- Update OFDMA GUI\n\nPlease unzip the firmware file first and then check the MD5 code.\nMD5: b10ff3b16875756b3dbf675c9d01790f"
+  },
+  {
+    "version": "384_81377",
+    "notes": "- Stability Improvements\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 7a9385ebc8b8cd4143528c478829b15a"
+  },
+  {
+    "version": "384_81361",
+    "notes": "- Improve WiFi compatibility for smartphone.\n- Improve 160MHz compatibility for AC9260, AC9560\n- GUI bug fixes and string update.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: f0318f00e9a96186b8e57a31ade5f351"
+  },
+  {
+    "version": "384_81324",
+    "notes": "- Improve WiFi compatibility\n- Performance improvement\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 9a858232cb2201b324aebff65b04c8b5"
+  }
+]

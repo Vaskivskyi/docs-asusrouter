@@ -1,0 +1,34 @@
+[
+  {
+    "version": "102_39592",
+    "notes": "Bug Fixes\nFixed an issue that prevented the device selection screen from opening in VPN Fusion.\n\nSecurity Fixes\nEnhanced the security of system text data processing.\nStrengthened data processing mechanisms in cloud connection services.\nImproved the processing of name resolution data in cloud connection components.\nFixed security issues in cloud connection components.\nFixed a security issue in the firmware.\nStrengthened access controls for diagnostic data.\nImproved encryption key handling in the management interface.\nEnhanced the security of encrypted data processing in the management interface.\nStrengthened access protection for VPN connection keys.\nStrengthened login session validation in the management interface.\nStrengthened access controls for network traffic processing services.\nStrengthened data processing for OpenVPN client settings.\nStrengthened validation of DDNS settings data.\nStrengthened processing of IPsec VPN settings data.\nStrengthened validation of OpenVPN custom settings.\nStrengthened data processing for Multi-WAN routing settings.\nStrengthened authentication and key protection between AiMesh nodes.\nImproved authentication mechanisms for external connections.\nStrengthened request handling in the management interface to improve service stability.\nStrengthened file access controls when processing compressed files.\nStrengthened access protection for routing services under specific ISP settings.\nStrengthened input data processing mechanisms in the firmware.\nStrengthened data validation when importing VPN settings.\nStrengthened data processing for QoS bandwidth limiter settings.\nStrengthened data processing for cloud service settings.\nAdjusted key management mechanisms.\nStrengthened validation of IPsec VPN connection profile names.\nStrengthened validation mechanisms for OpenVPN configuration directives.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_39264",
+    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+  },
+  {
+    "version": "102_39263",
+    "notes": "Security Fixes\n- Enhanced DNS name handling to address a potential memory issue that could occur in rare cases during name format conversion, improving system security and robustness.\n- Improved safeguards for execution modules to reduce the risk of substitution during certain processes."
+  },
+  {
+    "version": "102_39254",
+    "notes": "• Improved WLCEVENTD security by limiting its access to the local system, ensuring safer and more streamlined operations.\n• GUI bug fixed."
+  },
+  {
+    "version": "102_39253",
+    "notes": "Security:\nStrengthened input sanitization mechanism.\nEnhanced system API validation for stronger protection consistency.\nStrengthened command handling and system resource access controls.\nImproved system logging and security event recording mechanisms.\n\nFeature improvement:\nImproved system stability.\nImproved AiMesh stability.\nRefined accessibility-related UI and interaction details."
+  },
+  {
+    "version": "102_39112",
+    "notes": "- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "102_38988",
+    "notes": "Important: After installing this firmware, we strongly recommend performing a factory-default reset to activate every new security adjustment.\n\nSecurity Enhancements\n- Password Policy Upgrade – Minimum 10 characters with at least 1 letter, 1 digit and 1 special symbol, and no consecutive identical characters; hardens defence against brute-force attacks.\n- HTTPS on 8443 – Management interface now served over TLS by default.\n- UPnP Disabled – Universal Plug and Play starts in the off state for reduced surface exposure.\n- Authentication Logic Refactor – Removed redundant code paths for a lean sign-in flow.\n- Memory Safety Guard (CWE-476) – Introduced null-reference protections across critical services.\n- Enhanced IPsec Parameter Validation – The existing input checks have been hardened.\n- Data Exposure Mitigation (CWE-200) – Reinforced controls on sensitive pathways.\n- Detailed Audit Trails – Expanded logging within the authentication module.\n\nSystem Improvements\n- Connection Stability – Core algorithms refined for steadier links.\n- Scheduling Accuracy – Timed tasks execute reliably under PPPoE, PPTP and L2TP WAN modes.\n- Client List Maintenance – Resolved an issue that prevented offline devices from being removed from the client list"
+  },
+  {
+    "version": "102_38603",
+    "notes": "Initial firmware release"
+  }
+]

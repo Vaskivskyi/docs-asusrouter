@@ -1,0 +1,74 @@
+[
+  {
+    "version": "386_69386",
+    "notes": "Fixed WPA2 and WPA3 Authentication bypass vulnerability."
+  },
+  {
+    "version": "386_69378",
+    "notes": "This update includes a required change for the Speedtest service. If Speedtest is supported on your model, you must install this update to continue using it. Please refer to Speedtest Service Announcement for details.\nhttps://www.asus.com/support/faq/1057454/\n\nIssue Fixes and Enhancements\nImproved the writing and reading of large configuration data to prevent settings from becoming blank or unreadable after a power loss or when certain processes stop responding.\nFixed an issue where the cloud account could be unintentionally unbound under certain conditions.\nFixed an issue where UPnP could stop working after the firewall was reconfigured, preventing some online games from connecting.\nImproved USB mobile broadband modem detection, allowing modems not on the supported list to be recognized automatically.\nFixed an issue where devices connected to the wired ports of an AiMesh node might fail to obtain an IP address after the backhaul priority was changed or the channel plan was switched.\nImproved DDNS settings by adding the missing password/key fields for some providers and adding support for more DDNS providers.\nFixed an issue where the network status could incorrectly show as disconnected after a DDNS update.\nUpdated the Roaming Block List description to match its actual behavior.\nImproved the stability of AiMesh network management and synchronization on AiMesh nodes during firmware updates.\nImproved the connection stability of AiMesh nodes, reducing node disconnections.\nFixed an issue where AiMesh nodes did not apply the 802.11b preamble setting of the main router, causing packet loss on some IoT devices.\nFixed an issue where devices connected to the guest network did not show the transmission rate and connection time in the Network Map.\n\nSecurity Fixes\nRemoved older cipher suites from the web management interface to improve the security of management connections.\nFixed a security issue in the firmware.\nStrengthened file access controls when processing compressed files.\nStrengthened domain name data processing in the traffic analysis component.\nStrengthened data validation for diagnostic log settings.\nStrengthened request handling in the management interface to improve service stability.\nStrengthened data processing for requests related to lighting control and network speed tests.\nStrengthened data validation for multiple requests in the management interface.\nStrengthened data validation for login and settings requests in the management interface to improve service stability.\nStrengthened request data processing on the web blocking notification page.\nStrengthened the handling of LED control requests to improve management service stability.\nStrengthened data processing in the DHCPv6 service.\nStrengthened data validation for PPTP static route settings.\nStrengthened format validation for multiple settings in the management interface.\nStrengthened login session validation in the management interface so that sessions expire after logout.\nStrengthened data processing in the DNS service.\nStrengthened data protection when changing the administrator password.\nStrengthened access controls for system service commands and file handling.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "386_69331",
+    "notes": "Bug Fixes\nFixed an issue that prevented the device selection screen from opening in VPN Fusion.\n\nSecurity Fixes\nEnhanced the security of system text data processing.\nStrengthened data processing mechanisms in cloud connection services.\nImproved the processing of name resolution data in cloud connection components.\nFixed security issues in cloud connection components.\nFixed a security issue in the firmware.\nStrengthened access controls for diagnostic data.\nImproved encryption key handling in the management interface.\nEnhanced the security of encrypted data processing in the management interface.\nStrengthened access protection for VPN connection keys.\nStrengthened login session validation in the management interface.\nStrengthened access controls for network traffic processing services.\nStrengthened data processing for OpenVPN client settings.\nStrengthened validation of DDNS settings data.\nStrengthened processing of IPsec VPN settings data.\nStrengthened validation of OpenVPN custom settings.\nStrengthened authentication and key protection between AiMesh nodes.\nImproved authentication mechanisms for external connections.\nStrengthened request handling in the management interface to improve service stability.\nStrengthened file access controls when processing compressed files.\nStrengthened access protection for routing services under specific ISP settings.\nStrengthened input data processing mechanisms in the firmware.\nStrengthened data validation when importing VPN settings.\nStrengthened data processing for QoS bandwidth limiter settings.\nStrengthened data processing for cloud service settings.\nAdjusted key management mechanisms.\nStrengthened validation of IPsec VPN connection profile names.\nStrengthened validation mechanisms for OpenVPN configuration directives.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "386_69196",
+    "notes": "Security enhancement:\n- Improved system security by addressing a heap buffer overflow vulnerability during cache handling.\n- We recommend upgrading to this version to ensure up-to-date protection."
+  },
+  {
+    "version": "386_69193",
+    "notes": "Security Enhancements:\n- Strengthened input sanitization mechanism.\n- Enhanced system API validation for stronger protection consistency.\n- Strengthened command handling and system resource access controls.\n- Improved system logging and security event recording mechanisms."
+  },
+  {
+    "version": "386_69155",
+    "notes": "- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Mitigated security risks in AiCloud service by enforcing strict credential verification, implementing robust file path validation, and hardening command execution logic to prevent unauthorized access and manipulation of system resources.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "386_69142",
+    "notes": "Important: After installing this firmware, we strongly recommend performing a factory-default reset to activate every new security adjustment.\n\nSecurity Enhancements\n- Password Policy Upgrade – Minimum of 10 characters, including at least one letter, one digit, and one special character; disallows consecutive identical characters; hardens defense against brute-force attacks.\n- HTTPS on 8443 – Management interface now served over TLS by default.\n- UPnP Disabled – Universal Plug and Play starts in the off state for reduced surface exposure.\n- AiCloud Authentication Hardening (CWE-287) – Added layered verification.\n- Authentication Logic Refactor – Removed redundant code paths for a lean sign-in flow.\n- Memory Safety Guard (CWE-476) – Introduced null-reference protections across critical services.\n- Enhanced IPsec Parameter Validation – The existing input checks have been hardened.\n- Data Exposure Mitigation (CWE-200) – Reinforced controls on sensitive pathways.\n- Detailed Audit Trails – Expanded logging within the authentication module.\n\nSystem Improvements\n- Connection Stability – Core algorithms refined for steadier links.\n- Scheduling Accuracy – Timed tasks execute reliably under PPPoE, PPTP and L2TP WAN modes.\n- Client List Maintenance – Resolved an issue that prevented offline devices from being removed from the client list"
+  },
+  {
+    "version": "386_69104",
+    "notes": "1. Fixed the UI issue in Chrome.\n2. Fixed client binding issues in Mesh scenarios.\n3. Enhanced input parameter handling techniques to improve data processing stability and system security.\n4. Enhance system access control mechanisms."
+  },
+  {
+    "version": "386_69086",
+    "notes": "1. Strengthened input validation and data processing workflows to further protect information security.\n2. Enhanced AiCloud password protection mechanisms, safeguarding against unauthorized access attempts.\n3. Enhanced device security through improved buffer handling in connection features.\n4. Refined data handling processes, ensuring secure and accurate information management.\n5. Enhanced file access control mechanisms, promoting a more secure operating environment.\n6. Strengthened certificate protection, providing enhanced data security.\n7. Fixed GUI bugs\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: e8c1acc2968961290205f37d4aec80a7d0154faa081c19ba3673a0d1392a3d63"
+  },
+  {
+    "version": "386_69061",
+    "notes": "Fixed v6plus related issues and added support for OCN.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 61eeb0c6f3db93ab906b18f675cb3400a1a34ae13522604a364807db764f4b50"
+  },
+  {
+    "version": "386_69021",
+    "notes": "New features:\n-iPhone/Android USB auto backup WAN allows you to connect your phone to the router’s USB port and use it as an internet source. Please refer to https://www.asus.com/support/FAQ/1050074/\n\n-DDNS transfer allows you to transfer your ASUS DDNS hostname from your original router to the new one. Please refer to https://www.asus.com/support/FAQ/1048684/\n\nSecurity updates:\n-Allowed binding DDNS to a user's account to reduce the risk of MITM attacks\n-Fixed the cfg server vulnerability.\n-Fixed lighttpd vulnerability, CVE-2023-35720.\n-Fixed several curl vulnerabilities including CVE-2023-28322, CVE-2023-28321, and CVE-2023-28319.\n-Fixed OpenSSL vulnerability, CVE-2023-0464.\n-Patched several command injection vulnerabilities.\n-Upgraded sqlighte and resolved CVE-2020-11656 / CVE-2019-19646 / CVE-2019-8457 / CVE-2020-11655 / CVE-2018-20505 / CVE-2019-16168 / CVE-2019-19645 / CVE-2020-13435 / CVE-2020-13631 / CVE-2020-13434\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: f88339e2ea8b9ebed6fe548818ef052a6e81c41576c3e4f89eb03deafde6e41f"
+  },
+  {
+    "version": "386_69020",
+    "notes": "New features:\n-iPhone/Android USB auto backup WAN allows you to connect your phone to the router’s USB port and use it as an internet source. Please refer to https://www.asus.com/support/FAQ/1050074/\n\n-DDNS transfer allows you to transfer your ASUS DDNS hostname from your original router to the new one. Please refer to https://www.asus.com/support/FAQ/1048684/\n\nSecurity updates:\n-Allowed binding DDNS to a user's account to reduce the risk of MITM attacks\n-Fixed login password issue in specific SKU.\n-Fixed the cfg server vulnerability.\n-Fixed lighttpd vulnerability, CVE-2023-35720.\n-Fixed several curl vulnerabilities including CVE-2023-28322, CVE-2023-28321, and CVE-2023-28319.\n-Fixed OpenSSL vulnerability, CVE-2023-0464.\n-Patched several command injection vulnerabilities.\n-Upgraded sqlighte and resolved CVE-2020-11656 / CVE-2019-19646 / CVE-2019-8457 / CVE-2020-11655 / CVE-2018-20505 / CVE-2019-16168 / CVE-2019-19645 / CVE-2020-13435 / CVE-2020-13631 / CVE-2020-13434\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 59c37dfa563a407808e0597460cd3ea2d07606ce8e640f89bb2f15a84a2e2b55"
+  },
+  {
+    "version": "386_69019",
+    "notes": "New features:\n-iPhone/Android USB auto backup WAN allows you to connect your phone to the router’s USB port and use it as an internet source. Please refer to https://www.asus.com/support/FAQ/1050074/\n\n-DDNS transfer allows you to transfer your ASUS DDNS hostname from your original router to the new one. Please refer to https://www.asus.com/support/FAQ/1048684/\n\nSecurity updates:\n-Allowed binding DDNS to a user's account to reduce the risk of MITM attacks\n-Fixed the cfg server vulnerability.\n-Fixed lighttpd vulnerability, CVE-2023-35720.\n-Fixed several curl vulnerabilities including CVE-2023-28322, CVE-2023-28321, and CVE-2023-28319.\n-Fixed OpenSSL vulnerability, CVE-2023-0464.\n-Patched several command injection vulnerabilities.\n-Upgraded sqlighte and resolved CVE-2020-11656 / CVE-2019-19646 / CVE-2019-8457 / CVE-2020-11655 / CVE-2018-20505 / CVE-2019-16168 / CVE-2019-19645 / CVE-2020-13435 / CVE-2020-13631 / CVE-2020-13434\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 3af4f36f2c22791783bd14d6b7df9614a49bca45de90b8a06d0b497deece9114"
+  },
+  {
+    "version": "386_68691",
+    "notes": "1. Fixed an issue with changing passwords.\n2. Fixed bandwidth errors when 5GHz channel is fixed at 116.\n3. Improved security by upgrading to SHA256.\n4. Added support for disabling 11b on 2.4GHz band\n5. Improved DDNS functionality and added HE.NET\n6. Improved smart connect function.\n7. Added LED on/off feature as Aimesh node.\n8. Optimized AiMesh Topology page.\n9. Improved Aimesh stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: fd9e6ce2178a96ec7d145c4f98464971"
+  },
+  {
+    "version": "386_68526",
+    "notes": "1.Improved JP SKU initial setup process.\n2.Improved system stability.\n3.Fixed multi-language related GUI bugs.\n4.Improved AiMesh stability.\n5.Fixed IPSec VPN related performance issue.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: e4866c7207666642af3fec8642f01152"
+  },
+  {
+    "version": "386_68383",
+    "notes": "1.Improved system stability.\n2.Fixed firmware upgrade issue in the latest step of the initial setup process.\n3.Fixed web user interface display bugs after disabling wireless.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 705d5cd3fc0999749c4ec163879a763f"
+  },
+  {
+    "version": "386_68129",
+    "notes": "1. Fixed httpd error when turning off the radio.\n2. Fixed connection issue when SSID containing space and UTF8 under AiMesh or Repeater mode.\n3. Fixed IPv6 manual DNS setting bugs.\n4. Fixed UI display error of USB types.\n5. Fixed AiMesh related issue.\n6. Added new entrance for web GUI  http://www.asusrouter.com\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 7a480d8fa637f6412fd72ed5bf16f399"
+  },
+  {
+    "version": "386_67508",
+    "notes": "1. Supported AiMesh function.\n2. Fixed IPTV bugs.\n3. Fixed WPA2 PSK/WPA3 PSK mix mode issues.\n4. Improved system stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 4d2a87085ebb87aa79094795b5b667b2"
+  }
+]

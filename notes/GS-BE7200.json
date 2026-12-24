@@ -1,0 +1,14 @@
+[
+  {
+    "version": "102_58892",
+    "notes": "Security Fixes\n- Enhanced system security by addressing an unsafe remote script execution mechanism in.\n- Improved system security by addressing a heap buffer overflow vulnerability during cache handling.\nWe recommend upgrading to this version to ensure up-to-date protection."
+  },
+  {
+    "version": "102_58855",
+    "notes": "GUI bug fixed."
+  },
+  {
+    "version": "102_58849",
+    "notes": "GUI bug fixes.\nImprove system stability."
+  }
+]

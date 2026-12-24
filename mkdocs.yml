@@ -27,6 +27,8 @@ watch:
   - devices
   - firmware
   - merlin
+  - merlin-threads.yml
+  - notes
 
 theme:
   name: material
@@ -79,6 +81,7 @@ extra_javascript:
   - assets/devices-list.js
   - assets/timeline.js
   - assets/firmware-search.js
+  - assets/release-notes.js
   - assets/external-links.js
 
 markdown_extensions:

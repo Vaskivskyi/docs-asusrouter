@@ -17,7 +17,8 @@ When no title names a version, all hardware versions share the firmware.
 Beta versions start with 9.0.0. and never count as the latest firmware.
 Every listed release is kept in ``firmware/<slug>.json``, newest first, also
 after Asus removes it from the page. A release missing between listed ones has
-the day it was first missing as ``removed``, until Asus lists it again.
+the day it was first missing as ``removed``, until Asus lists it again. The
+release notes of Asus are kept the same way in ``notes/<slug>.json``.
 
     uv run python scripts/firmware_update.py           # all devices
     uv run python scripts/firmware_update.py GT6       # some devices
@@ -26,6 +27,7 @@ the day it was first missing as ``removed``, until Asus lists it again.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -33,14 +35,22 @@ import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "devices"
 HISTORY = ROOT / "firmware"
+NOTES = ROOT / "notes"
 
-# Version, release date and whether it is a beta
-Release = tuple[str, str, bool]
+
+class Release(NamedTuple):
+    """One firmware release Asus lists."""
+
+    version: str
+    date: str
+    beta: bool
+    notes: str
+
 
 ROG_API = "https://{host}/support/webapi/ProductV2/GetPDBIOS"
 # Website code of the ROG support API per site
@@ -69,6 +79,8 @@ VERSION_PREFIX = re.compile(r"^(?:3\.0\.0|30\.0|3\.00|9\.0\.0)\.\d+[._]")
 BETA_PREFIX = "9.0.0."
 # Some old releases write the build with a dot: 386.51312
 DOTTED_BUILD = re.compile(r"^(\d{3})\.(\d{4,})$")
+BREAK = re.compile(r"<br\s*/?>|</p>", re.IGNORECASE)
+TAG = re.compile(r"</?[a-z][^>]*>", re.IGNORECASE)
 
 
 def version_of(full: str) -> str:
@@ -84,12 +96,20 @@ def is_firmware(version: str, release: str) -> bool:
     )
 
 
-def release_of(version: str, date: str) -> Release:
-    """Release from the version and date Asus shows."""
-    return (
+def plain(notes: str) -> str:
+    """Release notes as plain text, Asus writes them in HTML."""
+    text = html.unescape(TAG.sub("", BREAK.sub("\n", notes))).replace("\xa0", " ")
+    lines = "\n".join(line.strip() for line in text.splitlines())
+    return re.sub(r"\n{3,}", "\n\n", lines).strip()
+
+
+def release_of(version: str, date: str, notes: str | None) -> Release:
+    """Release from the version, date and notes Asus shows."""
+    return Release(
         version_of(version),
         date.replace("/", "-"),
         version.startswith(BETA_PREFIX),
+        plain(notes or ""),
     )
 
 
@@ -173,18 +193,26 @@ def releases_rog(page: str, asus_id: int, hardware: str) -> list[Release]:
     )
     if not files:
         raise NoFirmwareError("no firmware in the answer")
-    return [release_of(file["Version"], file["ReleaseDate"]) for file in files]
+    return [
+        release_of(file["Version"], file["ReleaseDate"], file.get("Description"))
+        for file in files
+    ]
 
 
-def page_releases(page: str) -> list[tuple[str, str, str]]:
-    """Title, version and release date of each release on a support page."""
+def page_releases(page: str) -> list[tuple[str, str, str, str | None]]:
+    """Title, version, date and notes of each release on a support page."""
     # Asus redirects to the page with its own model name (e.g. ASUS-RT-BE92U)
     match = PAGE_DATA.search(fetch(f"{page.rstrip('/')}/helpdesk_bios/"))
     if not match:
         raise ValueError("no page data on the support page")
     values = json.loads(match.group(1))
     return [
-        (values[item["Title"]], values[item["Version"]], values[item["ReleaseDate"]])
+        (
+            values[item["Title"]],
+            values[item["Version"]],
+            values[item["ReleaseDate"]],
+            values[item["Description"]] if "Description" in item else None,
+        )
         for item in values
         if isinstance(item, dict)
         and {"Title", "Version", "ReleaseDate", "IsRelease"} <= item.keys()
@@ -201,7 +229,7 @@ def releases_asus(page: str, hardware: str, models: list[str]) -> list[Release]:
     releases = named or releases
     if not releases:
         raise NoFirmwareError("no firmware on the support page")
-    return [release_of(version, date) for _, version, date in releases]
+    return [release_of(*release[1:]) for release in releases]
 
 
 def update_history(slug: str, releases: list[Release]) -> None:
@@ -212,7 +240,7 @@ def update_history(slug: str, releases: list[Release]) -> None:
         for item in json.loads(path.read_text(encoding="utf-8")):
             known[item["version"], item.get("beta", False)] = item
     listed: dict[tuple[str, bool], dict[str, Any]] = {}
-    for version, date, beta in releases:
+    for version, date, beta, _ in releases:
         # A version listed twice keeps its first date
         first = listed.get((version, beta), {"date": date})["date"]
         listed[version, beta] = {"version": version, "date": min(date, first)} | (
@@ -235,6 +263,32 @@ def update_history(slug: str, releases: list[Release]) -> None:
     )
 
 
+def update_notes(slug: str, releases: list[Release]) -> None:
+    """Keep the notes of the listed releases, in the order of the history."""
+    path = NOTES / f"{slug}.json"
+    notes: dict[tuple[str, bool], str] = {}
+    if path.exists():
+        for item in json.loads(path.read_text(encoding="utf-8")):
+            notes[item["version"], item.get("beta", False)] = item["notes"]
+    # The first one wins for a version listed twice
+    notes |= {(r.version, r.beta): r.notes for r in reversed(releases) if r.notes}
+    history = json.loads((HISTORY / f"{slug}.json").read_text(encoding="utf-8"))
+    kept = [
+        {"version": item["version"]}
+        | ({"beta": True} if item.get("beta") else {})
+        | {"notes": notes[item["version"], item.get("beta", False)]}
+        for item in history
+        if (item["version"], item.get("beta", False)) in notes
+    ]
+    if kept:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(
+            json.dumps(kept, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
+
 def update(path: Path) -> str:
     """Update one device file, return a status line."""
     device: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
@@ -255,10 +309,11 @@ def update(path: Path) -> str:
     else:
         return f"skipped: unknown host {host}"
     update_history(path.stem, releases)
-    stable = [release for release in releases if not release[2]]
+    update_notes(path.stem, releases)
+    stable = [release for release in releases if not release.beta]
     if not stable:
         raise NoFirmwareError("only beta firmware")
-    version, date, _ = max(stable, key=lambda release: release[1])
+    version, date, *_ = max(stable, key=lambda release: release.date)
     stock = device.setdefault("support", {}).setdefault("stock", {})
     old = (stock.get("latest"), stock.get("latest_date"))
     stock["latest"], stock["latest_date"] = version, date

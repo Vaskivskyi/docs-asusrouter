@@ -1,0 +1,14 @@
+[
+  {
+    "version": "380_10931",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\n- Fixed CVE-2018-20334\n- Fixed CVE-2018-20336\n- Fixed null pointer issue.\n- Fixed DDoS vulnerability.\n- Fixed command injection vulnerability.\n- Fixed buffer overflow vulnerability.\n- Updated OTA function.\n\nPlease unzip the firmware file first and then check the MD5 code.\nMD5: a4b015a2ad174856a08effc777bd70ca"
+  },
+  {
+    "version": "380_10574",
+    "notes": "- Improved system stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: afb7ce837d04c13e6b5a41621dbe1460"
+  },
+  {
+    "version": "380_10528",
+    "notes": "- Improved system stability.\n- Fixed XSS vulnerability. Thanks to Yonghui Han of Fortinet's FortiGuard Labs.\n- Fixed CVE-2018-8877, CVE-2018-8878, CVE-2018-8879\n- Fixed plain text password vulnerability in lighttpd.\n- Modified Quick Internet Setup wizard process.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: c2de00dec72ddd2146d97f5f5bd09837"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "version": "380_8591",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\n- Fixed stored XSS vulnerability\n- Fixed buffer overflow vulnerability\n\nThe update server transport layer security was upgraded and the old protocol was removed.\nPlease refer to http://asus.me/firmwareen to update the firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: cf231627d7c337848bba2aa6b93360b7"
+  },
+  {
+    "version": "380_8497",
+    "notes": "Fixed a DDoS vulnerability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: a541a9b1fe081b68a4c4b5a0d47f06f2"
+  },
+  {
+    "version": "380_8496",
+    "notes": "Security Fix\n- Fixed DDoS vulnerability.\n- Fixed AiCloud vulnerability. Thanks for Matt Cundari's  contribution.\n- Fixed command injection vulnerability. Thanks for S1mba Lu's contribution.\n- Fixed buffer overflow vulnerability. Thanks for Javier Aguinaga's contribution.\n- Fixed CVE-2018-20334\n- Fixed CVE-2018-20336\n- Fixed null pointer issue. Thanks for CodeBreaker of STARLabs’ contribution.\n- Fixed AiCloud buffer overflow vulnerability. Thanks for Resecurity International's contribution.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: e72758ed54d4a0113804f8fe7d5f14d5"
+  },
+  {
+    "version": "380_8457",
+    "notes": "Security fixes:\n- Fixed Reflected XSS vulnerability.\n- Fixed CSRF vulnerability.\n- Fixed command injection vulnerability.\n- Fixed stack buffer overflow vulnerability.\nThanks for Rick Ramgattie contribution.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5:780b381bf9236b08ded2a41ef98d5862"
+  },
+  {
+    "version": "380_8376",
+    "notes": "Fixed the bug which client list show incorrectly on APP.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 097324c1704c97e0bd246a29de2a0208"
+  },
+  {
+    "version": "380_8355",
+    "notes": "- Modified Quick Internet Setup wizard process.\n- Modified the EULA for DDNS.\n- Fixed NTP time zone synchronization bug.\n- Main SSID and guest network can hide independently.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 412c1fee20a45a4311cc9fc0fbabb81b"
+  },
+  {
+    "version": "380_8282",
+    "notes": "- Improved system stability.\n- Fixed XSS vulnerability. Thanks to Yonghui Han of Fortinet's FortiGuard Labs.\n- Fixed CVE-2018-8877, CVE-2018-8878, CVE-2018-8879\n- Fixed plain text password vulnerability in lighttpd.\n- Fixed AiCloud login bugs.\n- Modified Quick Internet Setup wizard process.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 03c2325e54ea76b5e3c5cfdf657f7c0b"
+  }
+]

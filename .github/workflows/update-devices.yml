@@ -120,6 +120,7 @@ jobs:
             devices
             firmware
             merlin
+            notes
           title: "Update device firmware data"
           body-path: body.md
           author: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"

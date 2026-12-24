@@ -1,7 +1,7 @@
 """Write the text of the bot pull requests from the changed device files.
 
-Compares ``devices/``, ``firmware/`` and ``merlin/`` in the working tree with
-the last commit and prints Markdown: a table for each kind of change, failed
+Compares ``devices/``, ``firmware/``, ``merlin/`` and ``notes/`` in the working
+tree with the last commit and prints Markdown: a table for each kind of change, failed
 sources with their errors and the collapsed output of the scripts. The output
 is in ``logs/<source>.log``.
 
@@ -18,6 +18,7 @@ from urllib.parse import quote
 
 from devices_check import ROOT, flat, git
 from devices_list import PAGE_BASE
+from firmware_history import THREADS, load_threads, thread_version
 
 from devices import model_label
 
@@ -203,6 +204,38 @@ def history_tables(
     ]
 
 
+def notes_table() -> str:
+    """Table of the releases whose notes Asus changed."""
+    rows = []
+    for slug, (old, new) in changed("notes").items():
+        before = {(i["version"], i.get("beta", False)): i["notes"] for i in old or []}
+        versions = [
+            code(item["version"]) + (" beta" if item.get("beta") else "")
+            for item in new or []
+            if before.get((item["version"], item.get("beta", False)), item["notes"])
+            != item["notes"]
+        ]
+        if versions:
+            rows.append((link(slug), ", ".join(versions)))
+    return table("Changed release notes", ("Device", "Versions"), rows)
+
+
+def threads_table() -> str:
+    """Table of the Merlin versions without a link to their announcement."""
+    known = load_threads()
+    missing = {
+        thread_version(item["version"]): item["date"]
+        for path in (ROOT / "merlin").glob("*.json")
+        for item in json.loads(path.read_text(encoding="utf-8"))
+        if not item.get("gnuton") and thread_version(item["version"]) not in known
+    }
+    rows = [
+        (code(version), day)
+        for version, day in sorted(missing.items(), key=lambda row: row[1])
+    ]
+    return table(f"Add to `{THREADS.name}`", ("Merlin", "Released"), rows)
+
+
 def log(source: str) -> list[str]:
     """Output of a script without the devices that did not change."""
     path = LOGS / f"{source}.log"
@@ -283,13 +316,15 @@ def main() -> None:
     if args.confirm:
         parts = [CONFIRM, *device_tables(devices)]
     else:
-        slugs = {*devices, *changed("firmware"), *changed("merlin")}
+        slugs = {*devices, *changed("firmware"), *changed("merlin"), *changed("notes")}
         parts = [
             headline(len(slugs), args.check),
             failures(args.failed),
             *device_tables(devices),
             *history_tables("firmware", "Stock firmware", devices),
             *history_tables("merlin", "Merlin and Gnuton", devices),
+            notes_table(),
+            threads_table(),
             logs(),
         ]
     print("\n".join(part for part in parts if part), end="")

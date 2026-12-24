@@ -149,6 +149,9 @@ def gnuton() -> Found:
                 "date": item["published_at"][:10],
                 "gnuton": True,
             }
+            # Name of the release page, most have a prefix
+            if item["tag_name"] != release["version"]:
+                release["tag"] = item["tag_name"]
             if item["prerelease"] or PRERELEASE.search(item["tag_name"]):
                 release["beta"] = True
             files = (GNUTON_FILE.match(asset["name"]) for asset in item["assets"])
@@ -167,7 +170,14 @@ def update(slug: str, releases: dict[str, dict[str, Any]]) -> list[str]:
             for item in json.loads(path.read_text(encoding="utf-8"))
         }
     new = [name for name in releases if name not in known]
-    if new:
+    untagged = [
+        name
+        for name in releases.keys() & known.keys()
+        if "tag" in releases[name] and "tag" not in known[name]
+    ]
+    for name in untagged:
+        known[name]["tag"] = releases[name]["tag"]
+    if new or untagged:
         history = sorted(
             (releases | known).values(),
             key=lambda item: (item["date"], item["version"]),
