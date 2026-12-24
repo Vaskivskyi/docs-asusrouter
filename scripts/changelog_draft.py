@@ -1,7 +1,7 @@
 """Draft changelog files from GitHub release notes.
 
 Writes ``changelog/<product>/<version>.md`` for each release, keeping only the
-sections users need: Breaking changes, New modules, Features, Updated, Bug fixes,
+sections users need: Updating from 0.x, Breaking changes, New modules, Features, Updated, Bug fixes,
 Under the hood and Translations.
 Everything else (dependencies, testing, GitHub, refactoring, documentation) is
 dropped. Entries follow the changelog style:
@@ -43,6 +43,7 @@ REPOSITORIES = {"library": "asusrouter", "integration": "ha-asusrouter"}
 MANIFEST = "custom_components/asusrouter/manifest.json"
 
 SECTIONS = (
+    "Updating from 0.x",
     "Breaking changes",
     "New modules",
     "Features",
@@ -72,6 +73,7 @@ HEADING_MAP: dict[str, str | None] = {
     "fixes": "Bug fixes",
     "translation": "Translations",
     "translations": "Translations",
+    "updating from 0.x": "Updating from 0.x",
 }
 
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -79,6 +81,8 @@ SHORTCODE = re.compile(r":[a-z0-9_+-]+:")
 LEADING_SYMBOLS = re.compile(r"^[^\w`]+")
 # Release version, with an optional pre-release part as in ``2.0.0b0``
 VERSION = re.compile(r"\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?")
+# Final patch release: its requirements are those of the minor release
+PATCH = re.compile(r"\d+\.\d+\.[1-9]\d*")
 
 # Imperative first words of entries, to the past tense used everywhere
 PAST_TENSE = {
@@ -146,7 +150,7 @@ def title_from_name(name: str, version: str) -> str:
     return re.sub(r"\s+", " ", text).strip(" -–—:")
 
 
-def split_sections(body: str) -> dict[str, list[str]]:
+def split_sections(body: str, *, patch: bool = False) -> dict[str, list[str]]:
     """Lines of the kept sections of a release body."""
     sections: dict[str, list[str]] = {name: [] for name in SECTIONS}
     current: str | None = None
@@ -156,6 +160,8 @@ def split_sections(body: str) -> dict[str, list[str]]:
         if match:
             depth = len(match.group(1))
             section = classify(match.group(2))
+            if patch and clean_heading(match.group(2)) == "requirements":
+                section = None
             if section is not None:
                 current, level = section, depth
                 continue
@@ -365,7 +371,9 @@ def main() -> None:
         if target.exists() and not args.force:
             skipped += 1
             continue
-        raw = split_sections(release.get("body") or "")
+        raw = split_sections(
+            release.get("body") or "", patch=PATCH.fullmatch(version) is not None
+        )
         # An entry listed in two sections is kept in the first only
         seen: set[str] = set()
         sections = {name: tidy(raw[name], seen, own) for name in SECTIONS}
