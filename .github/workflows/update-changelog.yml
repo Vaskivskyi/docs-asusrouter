@@ -1,0 +1,101 @@
+name: Update changelog
+
+on:
+  # Sent by ha-asusrouter on each release
+  repository_dispatch:
+    types: [ar_integration_release]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-changelog
+  cancel-in-progress: true
+
+jobs:
+  update-changelog:
+    name: Update changelog
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create GitHub App token
+        id: app_token
+        uses: actions/create-github-app-token@v3.5.0
+        with:
+          client-id: ${{ secrets.AR_APP_ID }}
+          private-key: ${{ secrets.AR_APP_KEY }}
+          repositories: docs-asusrouter
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+
+      # Only the latest releases: some old betas have no page on purpose
+      - name: Draft the missing pages
+        id: draft
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          for ITEM in library:asusrouter integration:ha-asusrouter; do
+            PRODUCT="${ITEM%%:*}"
+            gh api "repos/Vaskivskyi/${ITEM#*:}/releases?per_page=5" --jq \
+              '.[] | select(.draft | not) | {tag: .tag_name, name, date: .published_at, body}' \
+              > "$RUNNER_TEMP/$PRODUCT.jsonl"
+            uv run python scripts/changelog_draft.py "$PRODUCT" "$RUNNER_TEMP/$PRODUCT.jsonl"
+          done
+          FILES=$(git ls-files --others --exclude-standard changelog)
+          {
+            echo "New pages from the release notes:"
+            echo
+            for FILE in $FILES; do echo "- \`$FILE\`"; done
+          } > "$RUNNER_TEMP/report.md"
+          # Patch pages need no edits, others wait for a review
+          if echo "$FILES" | grep -qvE '/[0-9]+\.[0-9]+\.[1-9][0-9]*\.md$'; then
+            echo "patch_only=false" >> "$GITHUB_OUTPUT"
+            printf '\nPlease check the text and the `milestone` value before merging\n' >> "$RUNNER_TEMP/report.md"
+          else
+            echo "patch_only=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Edits made in an open pull request would be lost on the next run
+      - name: Check for an open pull request
+        id: open_pr
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+        run: |
+          NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head bot-changelog-update \
+            --state open --json number --jq '.[0].number // empty')
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+
+      # Without a diff no PR is opened
+      - name: Create Pull Request if changes
+        id: create_pr
+        if: steps.open_pr.outputs.number == ''
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          sign-commits: true
+          commit-message: "🤖 Update changelog"
+          branch: "bot-changelog-update"
+          add-paths: changelog
+          title: "Update changelog"
+          body-path: ${{ runner.temp }}/report.md
+          author: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
+          committer: "asusrouter-bot <asusrouter-bot@users.noreply.github.com>"
+          delete-branch: true
+
+      - name: Enable Pull Request Automerge
+        if: steps.draft.outputs.patch_only == 'true' && steps.create_pr.outputs.pull-request-number != '' && steps.create_pr.outputs.pull-request-operation != 'closed'
+        uses: peter-evans/enable-pull-request-automerge@v3.0.0
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          pull-request-number: ${{ steps.create_pr.outputs.pull-request-number }}
+          merge-method: squash
