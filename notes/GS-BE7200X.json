@@ -1,0 +1,38 @@
+[
+  {
+    "version": "102_58601",
+    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+  },
+  {
+    "version": "102_58600",
+    "notes": "This update includes a required change for the Speedtest service. If Speedtest is supported on your model, you must install this update to continue using it. Please refer to Speedtest Service Announcement for details.\nhttps://www.asus.com/support/faq/1057454/\n\nSupports Surfshark VPN account login for a smoother user experience. (Supported model only)\n\nSecurity Fixes\nWeb management interface: Strengthened data handling for the connected device list and added stricter content checks when importing configuration profiles.\nNetwork speed test service: Added allowlist validation for service command parameters, so that only expected values are accepted.\nSystem protection service: Adjusted address parameter validation and event logging, strengthening access control between local services.\nCertificate import process: Adjusted file handling and password passing, with stricter parameter validation.\nThird-party account authorization: Narrowed the recipients of authorization data to better protect authorization information.\nWeb management interface: Adjusted the output handling of feedback content.\nNotification service: Added identity verification for local connection sources and tightened the related file permission settings.\nMobile device connection authorization: Added a device matching check to strengthen the access token issuance process.\nDevice discovery service: Removed a non-essential internal function endpoint to strengthen overall access control.\nAiMesh: Adjusted data access protection during the node joining process, improving system stability while connections are being established.\nSystem temporary directory: Adjusted the default permissions applied at creation time to narrow local file access.\nNetwork diagnostic data query: Strengthened value range checks for time interval parameters.\nNetwork diagnostic data query: Added allowlist validation for query fields.\nInternal data query: Improved field matching logic and optimized the memory release process under error conditions.\nTime synchronization settings: Strengthened parameter validation for the server name.\nFile upload handling: Fixed an issue where certain input formats could cause the web management service to become unresponsive.\nWireless channel selection tool: Adjusted the handling of command parameters to prevent unintended command execution.\nCertificate upload: Added a pre-check of archive contents to prevent files from being written to unintended locations.\nSystem configuration file generation: Strengthened parameter content checks to prevent abnormal configuration values from affecting network service settings.\nVPN and account authentication services: Adjusted the handling of connection settings and account data, with stricter parameter validation.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_58540",
+    "notes": "Bug Fixes and Enhancements\nSupport LED scheduler capabilities.\nImproved client list update flow and related UI responsiveness.\nImproved configuration matching accuracy in specific scenarios.\nImproved AiMesh stability.\nImproved IPv6 connectivity stability in selected reboot/reconnect scenarios.\nFixed specific LAN/UPnP behavior issues after setup.\n\nSecurity Fixes:\nApplied multiple security hardening updates across system components.\nImproved input validation and request-handling protections in selected paths.\nIncluded security fixes in affected services/modules (including bundled components).\nAdded defenses for memory-safety and injection-related risk patterns.\n\nWe recommend upgrading to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_58466",
+    "notes": "新功能\n- Aura RGB: 支援Aura LED自訂燈效排程功能\n\n問題修正\n- 改善 WiFi 漫遊行為，以減少某些情況下的暫時斷線\n- 改善某些終端設備的漫遊兼容性\n- 改善應用程式遠端連線在某些情況下的穩定性，以防止意外的連線中斷\n- 改善 AiMesh 設定的可靠性，解決了設定過程可能停滯並無法完成的問題\n- 修正訪客網路客戶端列表在某些情況下可能無法正確顯示的問題\n- 修正Aura LED 在手動關閉後，重啟時仍可能重新開啟的問題\n- 修正網頁歷史記錄顯示的問題\n- 修正應用程式無法移除離線設備的問題\n- 修正特定 IPv6 配置流程可能導致主網路 IPv6 連線問題的問題\n- 修正啟用系統診斷並停留在特定頁面可能導致重複重啟的問題\n\n安全性修正\n- 增強輸入驗證和保護，以降低命令注入和 SQL 注入的風險\n- 強化環境變數處理\n- 強化特定日誌記錄/命令組合流程的保護，以降低潛在的注入風險\n- 修正特定網路診斷功能中的命令注入風險"
+  },
+  {
+    "version": "102_58396",
+    "notes": "Security Fixes\n- Enhanced system security by addressing an unsafe remote script execution mechanism in.\n- Improved system security by addressing a heap buffer overflow vulnerability during cache handling.\nWe recommend upgrading to this version to ensure up-to-date protection."
+  },
+  {
+    "version": "102_58394",
+    "notes": "Improvements:\n- Optimized Wi-Fi roaming stability for devices supporting 802.11k but not allowing 11v.\n- Improved Wi-Fi roaming compatibility and stability for iOS 26 devices.\n- Refined accessibility-related UI and interaction details.\n- Improved overall remote connection stability.\n- Improved system behavior when using System diagnostic on feedback page.\n\nBug Fixes:\n- Fixed incorrect connection status display for certain Wi-Fi devices.\n- Fixed AiMesh nodes not displayed correctly in the device list.\n- Fixed a disconnection issue that occurred after enabling the MAC Filter.\n- Fixed main network connectivity issue when enabling IPv6 for both the main network and Smart Home Network.\n- Fixed IPv6 firewall bypass when AiProtection is enabled.\n\nSecurity Enhancements:\n- Strengthened input sanitization mechanism\n- Enhanced system API validation for stronger protection consistency.\n- Strengthened command handling and system resource access controls.\n- Improved system logging and security event recording mechanisms."
+  },
+  {
+    "version": "102_58273",
+    "notes": "- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "102_58267",
+    "notes": "Important: After installing this firmware, we strongly recommend performing a factory-default reset to activate every new security adjustment.\n\nSecurity Enhancements\n- Password Policy Upgrade – Minimum of 10 characters, including at least one letter, one digit, and one special character; disallows consecutive identical characters; hardens defense against brute-force attacks.\n- HTTPS on 8443 – Management interface now served over TLS by default.\n- UPnP Disabled – Universal Plug and Play starts in the off state for reduced surface exposure.\n- Authentication Logic Refactor – Removed redundant code paths for a lean sign-in flow.\n- Memory Safety Guard (CWE-476) – Introduced null-reference protections across critical services.\n- Enhanced IPsec Parameter Validation – The existing input checks have been hardened.\n- Data Exposure Mitigation (CWE-200) – Reinforced controls on sensitive pathways.\n- Detailed Audit Trails – Expanded logging within the authentication module.\n\nSystem Improvements\n- Connection Stability – Core algorithms refined for steadier links.\n- Scheduling Accuracy – Timed tasks execute reliably under PPPoE, PPTP and L2TP WAN modes.\n- Client List Maintenance – Resolved an issue that prevented offline devices from being removed from the client list"
+  },
+  {
+    "version": "102_58011",
+    "notes": "Initial firmware release"
+  }
+]

@@ -47,4 +47,4 @@ uv run python scripts/merlin_update.py
 
 ## Generated files
 
-Do not edit `compatibility.yml` by hand, `scripts/compatibility_update.py` writes it.
+Do not edit `compatibility.yml` by hand, `scripts/compatibility_update.py` writes it. `merlin-threads.yml` is the opposite: add the SNBForums thread of each new Merlin release by hand, the bot lists the missing ones in its pull requests.

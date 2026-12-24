@@ -1,0 +1,62 @@
+[
+  {
+    "version": "102_40931",
+    "notes": "Added\nAI Board support in AP mode.\nQuick Restore and Full Restore options for AI Board.\n\nSecurity Fixes\nEnhanced the security of system text data processing.\nStrengthened data processing mechanisms in cloud connection services.\nImproved the processing of name resolution data in cloud connection components.\nFixed security issues in cloud connection components.\nFixed a security issue in the firmware.\nStrengthened access controls for diagnostic data.\nImproved encryption key handling in the management interface.\nEnhanced the security of encrypted data processing in the management interface.\nStrengthened access protection for VPN connection keys.\nStrengthened login session validation in the management interface.\nStrengthened access controls for network traffic processing services.\nStrengthened data processing for OpenVPN client settings.\nStrengthened validation of DDNS settings data.\nStrengthened processing of IPsec VPN settings data.\nStrengthened validation of OpenVPN custom settings.\nStrengthened data processing for Multi-WAN routing settings.\nStrengthened authentication and key protection between AiMesh nodes.\nImproved authentication mechanisms for external connections.\nStrengthened request handling in the management interface to improve service stability.\nStrengthened file access controls when processing compressed files.\nStrengthened access protection for routing services under specific ISP settings.\nStrengthened input data processing mechanisms in the firmware.\nStrengthened data validation when importing VPN settings.\nStrengthened data processing for QoS bandwidth limiter settings.\nStrengthened data processing for cloud service settings.\nAdjusted key management mechanisms.\nStrengthened validation of IPsec VPN connection profile names.\nStrengthened validation mechanisms for OpenVPN configuration directives.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_40771",
+    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+  },
+  {
+    "version": "102_40770",
+    "notes": "This update includes a required change for the Speedtest service. If Speedtest is supported on your model, you must install this update to continue using it. Please refer to Speedtest Service Announcement for details.\nhttps://www.asus.com/support/faq/1057454/\n\nSupports Surfshark VPN account login for a smoother user experience. (Supported model only)\n\nSecurity Fixes\nWeb management interface: Strengthened data handling for the connected device list and added stricter content checks when importing configuration profiles.\nNetwork speed test service: Added allowlist validation for service command parameters, so that only expected values are accepted.\nSystem protection service: Adjusted address parameter validation and event logging, strengthening access control between local services.\nCertificate import process: Adjusted file handling and password passing, with stricter parameter validation.\nThird-party account authorization: Narrowed the recipients of authorization data to better protect authorization information.\nWeb management interface: Adjusted the output handling of feedback content.\nNotification service: Added identity verification for local connection sources and tightened the related file permission settings.\nMobile device connection authorization: Added a device matching check to strengthen the access token issuance process.\nDevice discovery service: Removed a non-essential internal function endpoint to strengthen overall access control.\nAiMesh: Adjusted data access protection during the node joining process, improving system stability while connections are being established.\nSystem temporary directory: Adjusted the default permissions applied at creation time to narrow local file access.\nNetwork diagnostic data query: Strengthened value range checks for time interval parameters.\nNetwork diagnostic data query: Added allowlist validation for query fields.\nInternal data query: Improved field matching logic and optimized the memory release process under error conditions.\nTime synchronization settings: Strengthened parameter validation for the server name.\nFile upload handling: Fixed an issue where certain input formats could cause the web management service to become unresponsive.\nWireless channel selection tool: Adjusted the handling of command parameters to prevent unintended command execution.\nCertificate upload: Added a pre-check of archive contents to prevent files from being written to unintended locations.\nSystem configuration file generation: Strengthened parameter content checks to prevent abnormal configuration values from affecting network service settings.\nVPN and account authentication services: Adjusted the handling of connection settings and account data, with stricter parameter validation.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_40717",
+    "notes": "New Features:\n- Support Dark Theme user interface.\n- Support LED scheduler capabilities.\n- Added support for WAN Aggregation.\n\nEnhancements:\n- Optimized AiMesh network stability.\n- Optimized the reset process of AI Board restore.\n- Enhanced network performance under heavy-load scenarios.\n- Improved Wi‑Fi stability and compatibility Improved WAN, DNS, and routing service coordination.\n- Improved behavior in certain rescue scenarios of AIBoard.\n- Improved client list update flow and related UI responsiveness.\n- Improved configuration matching accuracy in specific scenarios.\n- Improved AiMesh stability. Improved IPv6 connectivity stability in selected reboot/reconnect scenarios.\n\nBug Fixes:\n- Fixed specific LAN/UPnP behavior issues after setup.\n- Fixed an issue where the MLO network could not be created or modified.\n\nSecurity Fixes:\n- Addresses a MiniDLNA security issue that could be exploited within the local network.\n- Applied multiple security hardening updates across system components.\n- Improved input validation and request-handling protections in selected paths.\n- Included security fixes in affected services/modules (including bundled components).\n- Added defenses for memory-safety and injection-related risk patterns."
+  },
+  {
+    "version": "102_40537",
+    "notes": "New Feature\n- Aura RGB: Added support for Aura LED Scheduler.\n\nBug Fixes\n- Resolved incorrect device info display errors.\n- Fixed functional abnormality in Parental Control/QoE/AiProtection.\n- Fixed potential network disconnects caused by QoE.\n\nSecurity Fixes\n- Enhanced DNS name handling to address a potential memory issue that could occur in rare cases during name format conversion, improving system security and robustness.\n- Improved safeguards for execution modules to reduce the risk of substitution during certain processes."
+  },
+  {
+    "version": "102_40461",
+    "notes": "Security Fixes\n- Enhanced system security by addressing an unsafe remote script execution mechanism in.\n- Improved system security by addressing a heap buffer overflow vulnerability during cache handling.\nWe recommend upgrading to this version to ensure up-to-date protection."
+  },
+  {
+    "version": "102_40456",
+    "notes": "Fixed Home Assistant installation failure on AI Board."
+  },
+  {
+    "version": "102_40425",
+    "notes": "- Added Privacy Policy consent for all AI Board features.\n- Optimized the AI Board restore process for better stability.\n- Fixed functional anomalies in the Netstat tool.\n- Fixed redirect issue from USB WAN to USB modem page.\n- Fixed AP Isolated failure between different AiMesh nodes.\n- Resolved issue preventing access port settings on LAN VLANs."
+  },
+  {
+    "version": "102_40383",
+    "notes": "- Resolved WiFi speed drops occurring when AiProtection is enabled.\n- Fixed an issue where deleted DNS servers persisted despite showing as successful.\n- Optimized the user interface"
+  },
+  {
+    "version": "102_40358",
+    "notes": "- Fixed reconnection failures when switching AiMesh nodes from wired to wireless connections.\n- Resolved scrolling issues in the client list of AiMesh when managing a large number of devices.\n- Fixed an issue where wired devices failed to show their connected AP in the Client List.\n- Corrected GUI display anomalies and UI errors occurring after clicking \"Feedback.\"\n- Added support for 10G+10G LAN aggregation for ultra-fast local connections.\n- Resolved the persistent \"DNS Ping...\" status on the Gaming Network page.\n- Fixed potential connection drops that previously required a reboot to recover.\n- Fixed an issue preventing iOS App Store access when Advertisement Block is enabled.\n- [Note] To correct Frigate time sync: Remove the container (keep volumes) in Portainer, then reinstall via AI Board to sync time and restore settings."
+  },
+  {
+    "version": "102_40290",
+    "notes": "- Optimized the display and introduction of Adaptive QoE.\n- Improved AFC explanation text readability against different backgrounds.\n- Fixed abnormal Dual WAN display on the Dashboard after enabling.\n- Resolved potential massive DDD crash logs after enabling Network profile."
+  },
+  {
+    "version": "102_40272",
+    "notes": "New features:\n- Support AFC feature to unlock the high power usage of the 6GHz band, improving transmission distance and mid-to-long-range transmission speeds.\nFAQ: https://www.asus.com/support/faq/1054880/\n[Note 1] AFC feature is currently supported only in North America.\n[Note 2] Incompatible OS versions or devices may have 6GHz connectivity issues. Please ensure your client device's operating system is up to the supported version.\n\nBug Fixes and Enhancements:\n- Fixed no data showing on WiFi Traffic Monitor.\n- Resolved abnormal client list page switching with many connected devices.\n- Eliminated browser cache issues when switching from other ASUS routers."
+  },
+  {
+    "version": "102_40240",
+    "notes": "- Solves an issue where the Gaming Network failed to enable Multi-Link Operation (MLO) for Wi-Fi devices.\n- Fixed an issue preventing the AiProtection security feature from successfully enabling.\n- Ensures all Ethernet-connected devices and client counts are correctly displayed in the Network list.\n- Resolved connection issues when using an iPhone via USB for backup WAN (tethering).\n- Fixed the bug causing the AURA RGB LED lights to automatically turn on after the router reboots.\n- Improved Quick Installation Setup (QIS) handling of special characters in SSID and passwords to prevent configuration errors."
+  },
+  {
+    "version": "102_40156",
+    "notes": "Enhanced setup reliability by fixing Ethernet onboarding failure.\nResolved MLO client connectivity issue with Energy Saving mode.\nRouter Assistant optimized for more relevant guidance."
+  },
+  {
+    "version": "102_40032",
+    "notes": "Initial firmware release"
+  }
+]

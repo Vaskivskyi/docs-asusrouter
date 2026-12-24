@@ -1,0 +1,31 @@
+[
+  {
+    "version": "386_49693",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\n1. Fixed AiMesh issues\n2. Improved system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 9066977b4613764137ea870af2105c21"
+  },
+  {
+    "version": "386_46395",
+    "notes": "1. Fixed Let's encrypt related bugs.\n2. Fixed httpd vulnerability\n3. Fixed stack overflow vulnerability\n4. Fixed DoS vulnerability\nThanks for the contribution of Fans0n、le3d1ng、Mwen、daliy yang from 360 Future Security Labs\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5:90a11b5d5a397df86dfc4d4e5fcf293e"
+  },
+  {
+    "version": "386_42002",
+    "notes": "Improve system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 23ca449d0bf7f6ceed2edc828fe313e1"
+  },
+  {
+    "version": "386_41995",
+    "notes": "Fixed the app login issue with iOS 14.5.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: e9c5795b26ceeecef3f119f8735a6939"
+  },
+  {
+    "version": "386_41994",
+    "beta": true,
+    "notes": "Security Fixed:\nFixed CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n\nPlease be noted this is a quick fix beta version for DNSmasq vulnerabilities. Refer to \"Method 2: Update Manually\" in https://www.asus.com/support/FAQ/1008000 to update this firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 6c9a4ba602435f63d7319b85f90e24ba"
+  },
+  {
+    "version": "386_40611",
+    "notes": "Note: For security concerns, we don't support downgrade to the previous firmware version after you upgrading to this firmware version.\n\n- Fixed AiMesh connection issue.\n- Fixed UI related issues.\n\nMD5: 6ffcea91494d4f09943fd301c0e4f474"
+  },
+  {
+    "version": "386_39421",
+    "notes": "Initial release\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 27f31bb7c258d480ab08364813801575"
+  }
+]

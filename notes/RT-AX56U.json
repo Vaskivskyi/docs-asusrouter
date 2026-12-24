@@ -1,0 +1,71 @@
+[
+  {
+    "version": "386_52090",
+    "notes": "Security Fixes\n- Enhanced system security by addressing an unsafe remote script execution mechanism in.\n- Improved system security by addressing a heap buffer overflow vulnerability during cache handling.\nWe recommend upgrading to this version to ensure up-to-date protection."
+  },
+  {
+    "version": "386_52088",
+    "notes": "Improvements:\nOptimized Wi-Fi roaming stability for devices supporting 802.11k but not allowing 11v.\nImproved Wi-Fi roaming compatibility and stability for iOS 26 devices.\nRefined accessibility-related UI and interaction details.\nImproved overall remote connection stability.\n\nSecurity Enhancements:\nStrengthened input sanitization mechanism\nEnhanced system API validation for stronger protection consistency.\nStrengthened command handling and system resource access controls.\nImproved system logging and security event recording mechanisms"
+  },
+  {
+    "version": "386_52049",
+    "notes": "- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Mitigated security risks in AiCloud service by enforcing strict credential verification, implementing robust file path validation, and hardening command execution logic to prevent unauthorized access and manipulation of system resources.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Fixed a privilege escalation vector in the IFTTT token exchange mechanism.\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "386_51725",
+    "notes": "1.Fixed the UI issue in Chrome.\n2.Enhanced input parameter handling techniques to improve data processing stability and system security.\n3.Enhance system access control mechanisms."
+  },
+  {
+    "version": "386_51712",
+    "notes": "1. Strengthened input validation and data processing workflows to further protect information security.\n2. Enhanced AiCloud password protection mechanisms, safeguarding against unauthorized access attempts.\n3. Enhanced device security through improved buffer handling in connection features.\n4. Refined data handling processes, ensuring secure and accurate information management.\n5. Enhanced file access control mechanisms, promoting a more secure operating environment.\n6. Strengthened certificate protection, providing enhanced data security.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: c8bcb1b4b9904d8d450126304ab8853cc730a11b18e29c40a21df61ed1a23cb4"
+  },
+  {
+    "version": "386_51679",
+    "notes": "Security updates:\nFixed command injection vulnerability.\nFixed the ARP poisoning vulnerability.\nFixed code execution in custom OVPN.\nFixed the injection vulnerability in AiCloud.\nFixed stack buffer overflow in lighttpd.\nFixed CVE-2023-35720\nFixed the code execution vulnerability in AiCloud.\nFixed the XSS and Self-reflected HTML injection vulnerability.\n*Please be advised that due to a security upgrade in AiMesh, we strongly recommend against downgrading to previous firmware versions, as this may lead to connection issues. Should you encounter any difficulties, resetting the AiMesh router to its default settings and re-establishing the mesh connection can resolve the problem.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: a86c8e003c15419d8c7eb6eab916a9078885682a00d5c7c8d5c07f78ba7694d6"
+  },
+  {
+    "version": "386_51665",
+    "notes": "Security updates:\n-Enabled and supported ECDSA certificates for Let's Encrypt.\n-Enhanced protection for credentials.\n-Enhanced protection for OTA firmware updates.\n-Fixed DoS vulnerabilities in firewall configuration pages. Thanks to Jinghe Gao's contribution.\n-Fixed DoS vulerabilities in httpd. Thanks to Howard McGreehan.\n-Fixed information disclosure vulnerability. Thanks to Junxu (Hillstone Network Security Research Institute) contribution.\n-Fixed CVE-2023-28702 and CVE-2023-28703. Thanks to Xingyu Xu(@tmotfl) contribution.\n-Fixed null pointer dereference vulnerabilities. Thanks to Chengfeng Ye, Prism Research Group - cse hkust contribution.\n-Fixed the cfg server vulnerability. Thanks to Swing and Wang Duo from Chaitin Security Research Lab.\n-Fixed the vulnerability in the logmessage function CVE-2023-35086/ CVE-2023-35087. Thanks to Swing and Wang Duo from Chaitin Security Research Lab C0ss4ck from Bytedance Wuheng Lab, Feixincheng from X1cT34m.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: e449985f2b02dc0217b723fa68425da21d033f2b3a6b9f929ca0f920ccdfe30a"
+  },
+  {
+    "version": "386_49380",
+    "notes": "1. Fixed OpenSSL CVE-2022-0778\n2. Fixed CVE-2021-34174\n3. Added more security measures to block malware.\n4. Fixed Stored XSS vulnerability. Thanks to Milan Kyselica of IstroSec.\n5. Fixed CVE-2022-23970, CVE-2022-23971, CVE-2022-23972, CVE-2022-23973, CVE-2022-25595, CVE-2022-25596, CVE-2022-25597,  CVE-2022-26376\n6. Added 3rd party DNS server list in WAN --> DNS to help users enhance the connection security.\n7. Supported Safe Browsing in the router app to filter explicit content from search results. You can set it in the router app --> Devices or Family.\n8. Improved system stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 775b59bae64be20524a11102166faa90"
+  },
+  {
+    "version": "386_45934",
+    "notes": "1. Fixed Let's encrypt related bugs.\n2. Fixed httpd and Cfg server DoS vulnerability\nThanks to Wei Fan from NSFOCUS GeWuLAB.\n3. Fixed stack overflow vulnerability\n4. Fixed DoS vulnerability\nThanks for the contribution of Fans0n、le3d1ng、Mwen、daliy yang from 360 Future Security Labs\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5:8691cf1edab615b45b2c1f9b3934654e"
+  },
+  {
+    "version": "386_45898",
+    "notes": "This version includes several vulnerability patches.\nBusyBox\n- CVE-2016-2148\n- CVE-2016-6301\n- CVE-2018-1000517\n\ncURL\n- CVE-2020-8169\n- CVE-2019-5481\n- CVE-2019-5482\n- CVE-2018-1000120\n- CVE-2018- 1000300\n- CVE-2018-16839\n\nLighttpd\n- CVE-2018-19052\n\nLinux\n- CVE-2020-14305\n- CVE-2020-25643\n- CVE-2019-19052\n\nlldpd\n- CVE-2020-27827\n\nAvahi\n- CVE-2017-6519\n\nhostapd\n- CVE-2021-30004\n- CVE-2019-16275\n\nOpenVPN\n- CVE-2020-11810\n- CVE-2020-15078\n\nwpa\n- CVE-2021-30004\n- CVE-2021-27803\n- CVE-2019-11555\n- CVE-2019-9499\n- CVE-2019-9498\n- CVE-2019-9497\n- CVE-2019-9496\n- CVE-2019-9495\n- CVE-2019-9494\n- CVE-2017-13086\n- CVE-2017-13084\n- CVE-2017-13082\n- CVE-2016-4476\n- CVE-2015-8041\n\n-Fixed DoS vulnerability from spoofed sae authentication frame. Thanks to Efstratios Chatzoglou, University of the Aegean, Georgios Kambourakis, European Commission at the European Joint Research Centre, and Constantinos Kolias, University of Idaho.\n-Fixed envrams exposed issue. Thanks to Quentin Kaiser from IoT Inspector Research Lab contribution.\n-Fixed AiMesh web page multi-language issues.\n-Fixed Stored XSS vulnerability.\n-Fixed CVE-2021-41435, CVE-2021-41436.\nThanks to Efstratios Chatzoglou, University of the Aegean\nGeorgios Kambourakis, European Commission at the European Joint Research Centre\nConstantinos Kolias, University of Idaho.\n-Fixed Stack overflow vulnerability. Thanks to Jixing Wang (@chamd5) contribution.\n-Fixed information disclosure vulnerability .Thanks to CataLpa from DBappSecurity Co.,Ltd Hatlab and Yao Chen(@ysmilec) of 360 Alpha Lab\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 21310304e3674dac16d5780e5c0188db"
+  },
+  {
+    "version": "386_44266",
+    "notes": "1. Improved system stability.\n2. Added IPv6+ in WAN-> Internet Connection.\n3. Added Auto firmware upgrade in Administration-->Firwmare Upgrade\n4. Fixed envrams exposed issue. Thanks for Quentin Kaiser from IoT Inspector Research Lab contribution.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: a86e0a2edf16fd0b43de8061a88e5838"
+  },
+  {
+    "version": "386_42808",
+    "notes": "1. AiMesh 2.0\n- System optimization: one click in AiMesh to optimize the topology\n- System Ethernet backhaul mode, all nodes will only connect by ethernet, all bands will be released for wireless clients.\n- System factory default and reboot.\n- Client device reconnect, make the device to offline and online again.\n- Client device binding to specific AP.\n- Guest WiFi on all Mesh nodes (all node need to upgrade to 3.0.0.4.386 firmware)\n- Access nodes USB application.\n\nConnection priority and Ethernet backhaul mode introduction\nhttps://www.asus.com/support/FAQ/1044184\n\nHow to setup ASUS AiMesh or ZenWiFi Mesh Ethernet backhaul under different conditions\nhttps://www.asus.com/support/FAQ/1044151/\n\n2. New Family interface in ASUS router App.\nASUS Router App for iOS must greater or equal to iOS v1.0.0.5.75\nAndroid version greater or equal to v1.0.0.5.74\n3. The unit of the WiFi time scheduler goes to 1 minute.\n4. Support IPSec IKE v1 and IKE v2, and you can use the Windows 10 native VPN client program to connect to the router's IPSec VPN server. The Windows 10 new FAQ is in https://www.asus.com/support/FAQ/1033576\n5. 2.4 and 5G on the network map could be configured in the same tab.\n6. Captcha for login can be disabled in administration -> system.\n7. Printer server port can be disabled on the USB app page.\n8. Clients which connect to the guest network can be viewed in the network map -->view list --> interface\n9. Fix Lets encrypt not working properly.\n10. Add IPTV supports for specific region.\n\nSecurity Fix:\n1. Fixed CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n2. Upgrade dropbear to version 2020.81\n3. Fix buffer overflow vulnerability\n4. Fix slowloris denial of service attack.\n5. Fix authentication bypass vulnerability.\n6. Fixed the fragattacks vulnerability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: b564ef0e3950af6966df740cc0d3f47a"
+  },
+  {
+    "version": "384_10290",
+    "notes": "- Improved system stability.\n- Fixed Let’s Encrypt not working properly issue\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: e14b25038a8d4944d22bd5e1b7073150"
+  },
+  {
+    "version": "386_41994",
+    "beta": true,
+    "notes": "Security Fixed:\nFixed CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n\nPlease be noted this is a quick fix beta version for DNSmasq vulnerabilities. Refer to \"Method 2: Update Manually\" in https://www.asus.com/support/FAQ/1008000 to update this firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 4b40ba34afaa222de0abd0d213796538"
+  },
+  {
+    "version": "384_9428",
+    "notes": "- Fix LED abnormal during start up\n- Improve system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 273e5a895255012203a57d782c60d8d5"
+  },
+  {
+    "version": "384_8253",
+    "notes": "- Improve stability\n- Fix 1024QAM GUI issue\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: a07ac50c5cf436052c44ad59cf4ead28"
+  },
+  {
+    "version": "384_7764",
+    "notes": "- Initial release\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 666e5a4bde5a9fef822f12c37e50fd28"
+  }
+]

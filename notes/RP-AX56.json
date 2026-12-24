@@ -1,0 +1,18 @@
+[
+  {
+    "version": "386_51891",
+    "notes": "Bug fixed:\n-Improve AiMesh stability.\n-Minor GUI bug fixes.\n\nSecurity updates:\n-Enhanced protection for credentials.\n-Enhanced protection for OTA firmware updates.\n-Fixed DoS vulerabilities in httpd. Thanks to Howard McGreehan.\n-Fixed information disclosure vulnerability. Thanks to Junxu (Hillstone Network Security Research Institute) contribution.\n-Fixed CVE-2023-28702 and CVE-2023-28703. Thanks to Xingyu Xu(@tmotfl) contribution.\n-Fixed null pointer dereference vulnerabilities. Thanks to Chengfeng Ye, Prism Research Group - cse hkust contribution.\n-Fixed the cfg server vulnerability. Thanks to Swing and Wang Duo from Chaitin Security Research Lab.\n-Fixed the vulnerability in the logmessage function. Thanks to Swing and Wang Duo from Chaitin Security Research Lab C0ss4ck from Bytedance Wuheng Lab, Feixincheng from X1cT34m.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 34e82526187b6c6bd0d81976b05f0999d0c2a38a4fca7a3d446418e7ffc06ef9"
+  },
+  {
+    "version": "386_42860",
+    "notes": "Improve the stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 102BE28D78B62D47B3F20708B1C5004E"
+  },
+  {
+    "version": "386_42792",
+    "notes": "- Fix AiMesh node backhaul connection bug.\n- Improve stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: cdda11cc58ccbc915acdac38eb24ac59"
+  },
+  {
+    "version": "386_26131",
+    "notes": "- Initial Release\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 0e0fc65a9dc2d4cc4c91928a2c91a72d"
+  }
+]

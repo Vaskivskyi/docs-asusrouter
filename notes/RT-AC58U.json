@@ -1,0 +1,59 @@
+[
+  {
+    "version": "382_52552",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\n1. Fixed the UI issue in Chrome.\n2. Fixed client binding issues in Mesh scenarios.\n3. Enhanced input parameter handling techniques to improve data processing stability and system security.\n4. Enhance system access control mechanisms."
+  },
+  {
+    "version": "382_52542",
+    "notes": "Please unzip the firmware file, and then verify the checksum.\nSHA256: 22b0cfa02c077614c9519eaa6939e4d6bbe6dd81cef949965a4c40fbd2ba5a52\n\n1. Strengthened input validation and data processing workflows to further protect information security.\n2. Enhanced AiCloud password protection mechanisms, safeguarding against unauthorized access attempts.\n3. Enhanced device security through improved buffer handling in connection features.\n4. Refined data handling processes, ensuring secure and accurate information management.\n5. Enhanced file access control mechanisms, promoting a more secure operating environment.\n6. Strengthened certificate protection, providing enhanced data security."
+  },
+  {
+    "version": "382_52504",
+    "notes": "Fixed the app login issue with iOS 14.5.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5:  8ca7e9c4e6e83f0f506758a1719ab1be"
+  },
+  {
+    "version": "382_52503",
+    "beta": true,
+    "notes": "Security Fixed:\nFixed CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n\nPlease be noted this is a quick fix beta version for DNSmasq vulnerabilities. Refer to \"Method 2: Update Manually\" in https://www.asus.com/support/FAQ/1008000 to update this firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 2277e16fb5cb772a2eb0c75016b02dc1"
+  },
+  {
+    "version": "382_52435",
+    "notes": "- Improved system stability\n- Fixed USB HDD compatibility issue.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 16e622530dd34221fd622a46f1aa777c"
+  },
+  {
+    "version": "382_52243",
+    "notes": "- Fixed CVE-2018-20334\n- Fixed CVE-2018-20336\n- Fixed null pointer issue.\n- Fixed DDoS vulnerability.\n- Fixed command injection vulnerability.\n- Fixed buffer overflow vulnerability.\n- Updated OTA function.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 6b9f764a970313d19063404eb6c74dc8"
+  },
+  {
+    "version": "382_52134",
+    "notes": "- Improve system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 698ce0047d553674507a58e048681249"
+  },
+  {
+    "version": "382_51939",
+    "notes": "- Fixed firmware update related issues.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 08af42a2c78d88e405b5669ca254bc11"
+  },
+  {
+    "version": "382_51937",
+    "notes": "- Improve stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 1763e039ba0c7a1d8d5d01485caad472"
+  },
+  {
+    "version": "382_51936",
+    "notes": "- Fixed a DDoS vulnerability.\n- Improved connection stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 4541d9a2b58c8d6b2e544fcac785493f"
+  },
+  {
+    "version": "382_51899",
+    "notes": "Security fix\n- Fixed CVE-2018-20334\n- Fixed CVE-2018-20336\n- Fixed null pointer issue. Thanks for CodeBreaker of STARLabs’ contribution.\n- Fixed DDoS vulnerability.\n- Fixed AiCloud vulnerability. Thanks for Matt Cundari's contribution.\n- Fixed command injection vulnerability. Thanks for S1mba Lu's contribution.\n- Fixed buffer overflow vulnerability. Thanks for Javier Aguinaga's contribution.\n- Fixed a DDoS vulnerability. Thanks for Altin Thartori's contribution.\n\nBug fix\n- Fixed Network map client list issues.\n- Fixed Samba server compatibility issue.\n- Fixed OpenVPN related bugs.\n- Improved system stability.\n- Fixed bug feedback form bugs.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: c71564e4fca97e73d517a156f4bc0c4e"
+  },
+  {
+    "version": "380_8457",
+    "notes": "Security fixes:\n- Fixed Reflected XSS vulnerability.\n- Fixed CSRF vulnerability.\n- Fixed command injection vulnerability.\n- Fixed stack buffer overflow vulnerability.Thanks for Rick Ramgattie contribution.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 1b8d6c63494a0bd568e4e5f0e10a7035"
+  },
+  {
+    "version": "380_8375",
+    "notes": "Fixed the bug which client list show incorrectly on APP.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: c3237bff0a877a957de38876f0e3550e"
+  },
+  {
+    "version": "380_8347",
+    "notes": "- Improved system stability.\n- Fixed XSS vulnerability. Thanks to Yonghui Han of Fortinet's FortiGuard Labs.\n- Fixed CVE-2018-8877, CVE-2018-8878, CVE-2018-8879\n- Fixed plain text password vulnerability in lighttpd.\n- Fixed AiCloud login bugs.\n- Modified Quick Internet Setup wizard process.\n- Modified the EULA for DDNS.\n- Fixed the bug which users cannot connect to the guest network when network SSID is hidden.\n- Fixed WAN/LAN incorrect MTU setting\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: af70b659fcd4f89a5fd54dd6447f31c7"
+  }
+]

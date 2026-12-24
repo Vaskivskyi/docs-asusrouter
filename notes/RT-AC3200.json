@@ -1,0 +1,63 @@
+[
+  {
+    "version": "382_52651",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\n1. Added more security measures to block Cyclops blinks.\n2. Fixed Stored XSS vulnerability.\n3. Fixed httpd vulnerability\n4. Fixed stack overflow vulnerability\n5. Fixed DoS vulnerability\n6. Fixed CVE-2021-41435, CVE-2021-41436.\n7. Fixed information disclosure vulnerability.\n8. Fixed string format stacks vulnerability\n9. Fixed SQL injection vulnerability\n10. Fixed json file traversal vulnerability\n11. Fixed plc/port file traversal vulnerability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: e531753a9cd508bd68904f236d12c249"
+  },
+  {
+    "version": "382_52545",
+    "notes": "1.Fixed the FragAttack vulnerability.\n2.Fixed DoS vulnerability. Thanks for Tsinghua University NISL's contribution.\n3.Improved system stability.\n4.Fixed GUI bugs.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 72136246879b0a83aa0703f34a887f44"
+  },
+  {
+    "version": "382_52504",
+    "beta": true,
+    "notes": "Security Fixed:\nFixed CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n\nPlease be noted this is a quick fix beta version for DNSmasq vulnerabilities. Refer to \"Method 2: Update Manually\" in https://www.asus.com/support/FAQ/1008000 to update this firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: cb212446b1543817edf85e523e74f118"
+  },
+  {
+    "version": "382_52288",
+    "notes": "- Fixed RCE vulnerability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 6393ccc27ca66f69f32570e870c2b782"
+  },
+  {
+    "version": "382_52287",
+    "notes": "Security update\n- Fixed CVE-2020-12695 (CallStranger)\n- Fixed Reflected XSS vulnerability.\n- Fixed Directory traversal vulnerability.\n- Fixed CVE-2017-15653.\n\nThe update server transport layer security was upgraded and the old protocol was removed.\nIf your router firmware version is lower than 3.0.0.4.382.52230, please refer to the \"Update Manually\" section in https://www.asus.com/support/FAQ/1008000 to update the firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: ca43b2b06a9fc9cf98873ba92ab61e62"
+  },
+  {
+    "version": "382_52230",
+    "notes": "- Fixed null pointer issue.\n- Fixed DDoS vulnerability.\n- Fixed command injection vulnerability.\n- Fixed buffer overflow vulnerability.\n- Upgdated OTA function.\n- Support router certificate export. After import the certificate to the computer you will not see the warning message when login with https.Please refer to https://www.asus.com/us/support/FAQ/1034294/\n\nPlease unzip the firmware file first and then check the MD5 code.\nMD5: bee02c3a4d26f7b4856d57401c5cf4f5"
+  },
+  {
+    "version": "382_51940",
+    "notes": "- Fixed CVE-2019-15126 (Kr00k) vulnerability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 74ca3c8862843171ca783626cb9981ca"
+  },
+  {
+    "version": "382_51939",
+    "notes": "- Fixed Let's encrypt register issues.\n- Fixed Network map client list issues.\n- Fixed OpenVPN related bugs.\n- Fixed schedule reboot bugs.\n- Improved system stability.\n- Fixed dual wan failover bugs while the primary wan type is L2TP\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 4ec565916cf70de991a8fac31f96ce2c"
+  },
+  {
+    "version": "382_51641",
+    "notes": "- Fix a DDoS vulnerability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 317ece78a9734d5451e3f490970056fa"
+  },
+  {
+    "version": "382_51640",
+    "notes": "- Fixed firmware update notification bugs.\n- Fixed dual wan user interface bugs.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 9a0be2b262a3c70a9b3858fc3962182f"
+  },
+  {
+    "version": "382_51636",
+    "notes": "- Fixed 5GHz auto channel selection problem.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 9fc6af17208414e7d820a27286ed27f5"
+  },
+  {
+    "version": "382_51634",
+    "notes": "Security Fix\n- Fixed DDoS vulnerability.\n- Fixed AiCloud vulnerability. Thanks for Matt Cundari's  contribution.\n- Fixed command injection vulnerability. Thanks for S1mba Lu's contribution.\n- Fixed buffer overflow vulnerability. Thanks for Javier Aguinaga's contribution.\n- Fixed CVE-2018-20334\n- Fixed CVE-2018-20336\n- Fixed null pointer issue. Thanks for CodeBreaker of STARLabs’ contribution.\n- Fixed AiCloud buffer overflow vulnerability. Thanks for Resecurity International's contribution.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: a1619b309840010ba4755cb426bf1598"
+  },
+  {
+    "version": "382_51374",
+    "notes": "Security fixes\n- Fixed CVE-2018-14710, CVE-2018-14711, CVE-2018-14712, CVE-2018-14713, CVE-2018-14714. Thanks for Rick Ramgattie's contribution.\n- Fixed AiCloud/ Samba account vulnerability. Thanks for Matthew Cundari's contribution.\n- Fixed DoS vulnerability. Thanks for Ruikai Liu's contribution.\n- Fixed CVE-2018-17020, CVE-2018-17021, CVE-2018-17022.\n- Fixed stored XSS vulnerability. Thanks for Duda Przemyslaw's contribution.\n- Updated OpenSSL library.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 0e61897862453ba523243e3a7f4bb205"
+  },
+  {
+    "version": "382_50624",
+    "notes": "- Modified the EULA for DDNS, AiProtection, Adaptive QoS, Traffic Analyzer, Web history, Feedback.\n- Added Privacy page in Advanced settings\n- Fixed IPv6 bugs\n- Modified USB 3.0 related strings.\n- Added more protection mechanism for OpenVPN account.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: abf338d73547c9502c3fd20e1792486a"
+  },
+  {
+    "version": "382_50470",
+    "notes": "- Improved system stability.\n- Fixed XSS vulnerability. Thanks to Yonghui Han of Fortinet's FortiGuard Labs.\n- Fixed CVE-2018-8877, CVE-2018-8878, CVE-2018-8879\n- Fixed plain text password vulnerability in lighthttpd\n- Modified Quick Internet Setup wizard process.\n- Main SSID and guest network can hide independently.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: ab9de584c990985abaef90659446a12c"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "version": "388_25207",
+    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+  },
+  {
+    "version": "388_25206",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\nSecurity Fixes\n- Enhanced DNS name handling to address a potential memory issue that could occur in rare cases during name format conversion, improving system security and robustness.\n- Improved safeguards for execution modules to reduce the risk of substitution during certain processes."
+  },
+  {
+    "version": "388_25204",
+    "notes": "- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Mitigated security risks in AiCloud service by enforcing strict credential verification, implementing robust file path validation, and hardening command execution logic to prevent unauthorized access and manipulation of system resources.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Fixed a privilege escalation vector in the IFTTT token exchange mechanism\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "388_25192",
+    "notes": "Important: After installing this firmware, we strongly recommend performing a factory-default reset to activate every new security adjustment.\n\nSecurity Enhancements\n- Password Policy Upgrade – Minimum 10 characters with at least 1 letter, 1 digit and 1 special symbol, and no consecutive identical characters; hardens defence against brute-force attacks.\n- HTTPS on 8443 – Management interface now served over TLS by default.\n- UPnP Disabled – Universal Plug and Play starts in the off state for reduced surface exposure.\n- AiCloud Authentication Hardening (CWE-287) – Added layered verification.\n- Authentication Logic Refactor – Removed redundant code paths for a lean sign-in flow.\n- Memory Safety Guard (CWE-476) – Introduced null-reference protections across critical services.\n- Enhanced IPsec Parameter Validation – The existing input checks have been hardened.\n- Data Exposure Mitigation (CWE-200) – Reinforced controls on sensitive pathways.\n- Detailed Audit Trails – Expanded logging within the authentication module.\n\nSystem Improvements\n- Connection Stability – Core algorithms refined for steadier links.\n- Scheduling Accuracy – Timed tasks execute reliably under PPPoE, PPTP and L2TP WAN modes.\n- Client List Maintenance – Resolved an issue that prevented offline devices from being removed from the client list."
+  },
+  {
+    "version": "388_25144",
+    "notes": "Improved compatibility with certain IoT devices."
+  },
+  {
+    "version": "388_25142",
+    "notes": "1.Enhanced input parameter handling techniques to improve data processing stability and system security.\n2.Enhance system access control mechanisms."
+  },
+  {
+    "version": "388_25137",
+    "notes": "1.Fixed the UI issue in Chrome.\n2.Fixed client binding issues in Mesh scenarios."
+  },
+  {
+    "version": "388_25127",
+    "notes": "1. Strengthened input validation and data processing workflows to further protect information security.\n2. Enhanced AiCloud password protection mechanisms, safeguarding against unauthorized access attempts.\n3. Enhanced device security through improved buffer handling in connection features.\n4. Refined data handling processes, ensuring secure and accurate information management.\n5. Enhanced file access control mechanisms, promoting a more secure operating environment.\n6. Strengthened certificate protection, providing enhanced data security.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 223ffa0ff06cbef540effd0edb8ac9f363bfde9154b9280de6470c3ca0355f97"
+  },
+  {
+    "version": "388_25061",
+    "notes": "1.Optimized memory management mechanisms, improving system efficiency and stability.\n2.Strengthened input validation and data processing workflows, further protecting your information security.\n3.Improved web rendering engine, enhancing browsing experience and security.\n4.Enhanced security of system command processing to guard against potential malicious operations.\n5.Perfected JavaScript-related security mechanisms, offering a more secure web interaction environment.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: fff8f5df3ab29c276095dcf68cd0b209e948ad4b43347ef76e8d80ea2197a066"
+  }
+]

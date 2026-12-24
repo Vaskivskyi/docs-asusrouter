@@ -1,0 +1,26 @@
+[
+  {
+    "version": "388_25278",
+    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+  },
+  {
+    "version": "388_25277",
+    "notes": "- Enhanced system stability.\n- Enhanced input validation and refactored legacy string handling routines to ensure robust memory management.\n- Mitigated security risks in AiCloud service by enforcing strict credential verification, implementing robust file path validation, and hardening command execution logic to prevent unauthorized access and manipulation of system resources.\n- Implemented comprehensive validation and expanded command filtering in the web history API.\n- Strengthened input validation and directory handling in the VPN configuration upload interface.\n- Fixed an issue that allowed certain user settings to be bypassed, improving overall user control and protection."
+  },
+  {
+    "version": "388_25210",
+    "notes": "Optimized the app’s remote access capabilities for a smoother and more reliable connection.\nImproved compatibility with certain IoT devices."
+  },
+  {
+    "version": "388_25155",
+    "notes": "1. Fixed the UI issue in Chrome.\n2. Fixed client binding issues in Mesh scenarios.\n3. Enhanced input parameter handling techniques to improve data processing stability and system security.\n4. Enhance system access control mechanisms."
+  },
+  {
+    "version": "388_25139",
+    "notes": "1. Strengthened input validation and data processing workflows to further protect information security.\n2. Enhanced AiCloud password protection mechanisms, safeguarding against unauthorized access attempts.\n3. Enhanced device security through improved buffer handling in connection features.\n4. Refined data handling processes, ensuring secure and accurate information management.\n5. Enhanced file access control mechanisms, promoting a more secure operating environment.\n6. Strengthened certificate protection, providing enhanced data security.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: ef11819224184d9a083407ef0e3a50c023ed745a1363816542b9b8a685b6e200"
+  },
+  {
+    "version": "388_25127",
+    "notes": "1. Optimized memory management mechanisms, improving system efficiency and stability.\n2. Strengthened input validation and data processing workflows, further protecting your information security.\n3. Improved web rendering engine, enhancing browsing experience and security.\n4. Enhanced security of system command processing to guard against potential malicious operations.\n5. Perfected JavaScript-related security mechanisms, offering a more secure web interaction environment.\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: 693651ab7d180163095a1ef530d2c1f0929d9d977e9215920678537217a3c016"
+  }
+]

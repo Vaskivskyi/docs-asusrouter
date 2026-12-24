@@ -4,6 +4,7 @@
 This script writes a file with every known release by device and an RSS feed of
 the latest ones into the built site: ``firmware.json`` and ``firmware.xml`` for
 stock firmware, ``merlin.json`` and ``merlin.xml`` for Merlin and Gnuton.
+``notes/<slug>.json`` has the release notes of Asus with the page they are from.
 
 Run after the build:
 ``PYTHONPATH=extensions uv run python scripts/firmware_list.py``
@@ -22,14 +23,18 @@ from urllib.parse import quote
 
 from devices_list import PAGE_BASE
 from firmware_history import (
+    NOTES,
     ForkRelease,
+    Release,
     all_fork_releases,
+    cves,
     fork_history,
+    is_security,
     releases,
     stage,
 )
 
-from devices import model_label
+from devices import REGISTRY, model_label
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "dist"
@@ -96,12 +101,39 @@ def fork_label(item: ForkRelease) -> str:
     return item.version if item.project == "Gnuton" else f"Merlin {item.version}"
 
 
+def stock_fields(item: Release) -> dict[str, Any]:
+    """Fields of a stock release, ``security`` only when its notes are known."""
+    fields: dict[str, Any] = {"beta": item.beta, "removed": item.removed}
+    if item.notes:
+        fields["security"] = is_security(item.notes)
+    if found := cves(item.notes):
+        fields["cve"] = found
+    return fields
+
+
+def write_notes() -> int:
+    """Write the release notes with their source into the built site."""
+    folder = SITE / "notes"
+    folder.mkdir(exist_ok=True)
+    paths = sorted(NOTES.glob("*.json"))
+    for path in paths:
+        device = json.loads((REGISTRY / path.name).read_text(encoding="utf-8"))
+        data = {
+            "source": device["links"]["asus"],
+            "releases": json.loads(path.read_text(encoding="utf-8")),
+        }
+        (folder / path.name).write_text(
+            json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    return len(paths)
+
+
 def main() -> None:
     """Write the files of stock firmware, and of Merlin and Gnuton."""
     stock = releases()
     write(
         "firmware",
-        data(stock, lambda item: {"beta": item.beta, "removed": item.removed}),
+        data(stock, stock_fields),
         feed(
             [item for item in stock if not item.removed][:FEED_SIZE],
             "Asus router firmware",
@@ -128,6 +160,7 @@ def main() -> None:
             fork_label,
         ),
     )
+    print(f"Wrote the notes of {write_notes()} devices")
     print(f"Wrote {len(stock)} stock, {len(forks)} Merlin and Gnuton releases")
 
 

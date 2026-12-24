@@ -1,0 +1,39 @@
+[
+  {
+    "version": "384_46630",
+    "notes": "*Lyra Mini devices were end-of-life (EOL) and will no longer get firmware updated. Lyra mini devices are affected by CVE-2021-32030. To mitigate this vulnerability, it is recommended to disable the remote access feature from the WAN.  Please refer to FAQ to disable the remote access from the WAN service. https://www.asus.com/support/faq/1039292/\n\nFixed the app login issue with iOS 14.5.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 59ed38637261f43c55596d852f54b036"
+  },
+  {
+    "version": "384_46629",
+    "beta": true,
+    "notes": "Security Fixed:\nFixed CVE-2020-25681, CVE-2020-25682, CVE-2020-25683, CVE-2020-25687, CVE-2020-25684, CVE-2020-25685, CVE-2020-25686\n\nPlease be noted this is a quick fix beta version for DNSmasq vulnerabilities. Refer to \"Method 2: Update Manually\" in https://www.asus.com/support/FAQ/1008000 to update this firmware.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 415ffb57fe2e45d652f852249553ef6b"
+  },
+  {
+    "version": "384_46249",
+    "notes": "- Fixed AiMesh connection issues with RT and GT series routers.\n- Fixed Network map client list issues.\n- Fixed schedule reboot bugs.\n- Improved system stability.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 310b37c3ddae9f2c41989fee06ecabf4"
+  },
+  {
+    "version": "384_46054",
+    "notes": "- Fix nodes disappear issue\n- Improve stability\n\nPlease unzip the firmware file first then check the MD5 code.\n\nMD5: f57804f6518a0365f593b0ffe143c253"
+  },
+  {
+    "version": "384_45891",
+    "notes": "- Improve WiFi stability\n- Improve WiFi roaming under AiMesh mode\n- Fix Ethernet backhaul issue under AiMesh mode\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: f20da20f0517fce31b9e91e6927d8132"
+  },
+  {
+    "version": "384_45152",
+    "notes": "Release note:\n- First version with AiMesh support.\n- Please refer to https://www.asus.com/support/FAQ/1038071 for more detail setup steps.\n- This is a big update version, strongly suggest to do factory reset after updating.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 8ffeb683d8064d51b38fcc21b5183c9b"
+  },
+  {
+    "version": "382_20208",
+    "notes": "- Support Movistar IPTV\n- Fix 2.4GHz always select channel 5 or 7 issue.\n- Fix PCE-AC88 compatibility issue\n- Modify roaming mechanism\n- Add localized support\n- Privacy related modify\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 1c26315d90c174eb9d8faa59288df711"
+  },
+  {
+    "version": "382_11600",
+    "notes": "- Security fix CVE-2018-8879, CVE-2018-8877, CVE-2018-8878\n- Fixed XSS vulnerability. Thanks to Yonghui Han of Fortinet's FortiGuard Labs.\n- Fix web GUI QIS cannot apply setting issue.\n- Fix some GUI issues.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 79110a714fa4802f274aa98fa0a23191"
+  },
+  {
+    "version": "382_11572",
+    "notes": "Security update:\n- LAN RCE fix.\n- Krack patch update.\n\nFix:\n- Fix internet loss connection issue. (If you facing this issue, please factory reset all Lyra and reinstall again, then update to this version.)\n- Fix LAN port issue on main node.\n- Fix IPTV GUI issue.\n- Update front-haul channel synchronize mechanism.\n- LED on/off in Ethernet backhaul mode.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: beb4879a9678f6ded771345eb7341f43"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "version": "102_58552",
+    "notes": "This update includes a required change for the Speedtest service. If Speedtest is supported on your model, you must install this update to continue using it. Please refer to Speedtest Service Announcement for details.\nhttps://www.asus.com/support/faq/1057454/\n\nBug Fixes\nFixed an issue that prevented the device selection screen from opening in VPN Fusion.\n\nSecurity Fixes\nEnhanced the security of system text data processing.\nStrengthened data processing mechanisms in cloud connection services.\nImproved the processing of name resolution data in cloud connection components.\nFixed security issues in cloud connection components.\nFixed a security issue in the firmware.\nStrengthened access controls for diagnostic data.\nImproved encryption key handling in the management interface.\nEnhanced the security of encrypted data processing in the management interface.\nStrengthened access protection for VPN connection keys.\nStrengthened login session validation in the management interface.\nStrengthened access controls for network traffic processing services.\nStrengthened data processing for OpenVPN client settings.\nStrengthened validation of DDNS settings data.\nStrengthened processing of IPsec VPN settings data.\nStrengthened validation of OpenVPN custom settings.\nStrengthened data processing for Multi-WAN routing settings.\nStrengthened authentication and key protection between AiMesh nodes.\nImproved authentication mechanisms for external connections.\nStrengthened request handling in the management interface to improve service stability.\nStrengthened file access controls when processing compressed files.\nStrengthened access protection for routing services under specific ISP settings.\nStrengthened input data processing mechanisms in the firmware.\nStrengthened data validation when importing VPN settings.\nStrengthened data processing for QoS bandwidth limiter settings.\nStrengthened data processing for cloud service settings.\nAdjusted key management mechanisms.\nStrengthened validation of IPsec VPN connection profile names.\nStrengthened validation mechanisms for OpenVPN configuration directives.\n\nWe recommend updating to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_58396",
+    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+  },
+  {
+    "version": "102_58395",
+    "notes": "Bug Fixes and Enhancements\nOptimized WPS setting synchronization for a more seamless and reliable pairing experience.\n\nWe recommend upgrading to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_58394",
+    "notes": "New Features\n- New Time Zone Options: Added \"Vancouver, Whitehorse (PST7)\" and \"Edmonton, Yellowknife (MST6)\" time zone options for Canada.\n\nBug Fixes and Enhancements\n- Improved MAC address display logic on the WDS (wireless bridge) page, fixing cases where the band name and its MAC address were shown incorrectly.\n- Fixed an issue where Client List sorting could stop working under certain conditions, and removed a duplicate wired device card in the \"By Interface\" view.\n- Optimized the IPv6 address design for Networks.\n- Improved handling of unstable network cables.\n- Improved stability during the AiMesh node setup process.\n- Fixed an issue where a physical LAN port could disappear after the setup process when using the automatic WAN type detection mechanism.\n- Improved AP Isolation synchronization for Networks profiles that don't use a dedicated subnet.\n- Strengthened firewall rule configuration for UPnP, improving port-forwarding stability and firewall rule restoration reliability.\n- Improved Network stylesheet loading reliability.\n- Fixed an issue where the URL-forwarding utility could become unresponsive after an internal network component update.\n\nSecurity Fixes\n- Strengthened data handling in Networks configuration functions.\n- Improved data validation in Networks rule list processing.\n- Fixed a data-handling issue in the DNS query caching component.\n- Strengthened verification when a software component downloads external resources, improving connection security.\n- Adjusted the information response mechanism of the device discovery service, strengthening protection of device information.\n- Fixed a data-handling issue in a firmware component on a specific model.\n- Improved data-display handling in a web function to enhance browsing security.\n- Strengthened input data validation in a device-pairing web function.\n- Improved data validation in the configuration file upload/sync function.\n- Improved how the account service restart process is handled.\n- Removed a non-essential internal function endpoint, strengthening overall access control.\n- Adjusted the debug file access mechanism, strengthening protection of internal data.\n- Strengthened data handling in the system logging function.\nWe recommend upgrading to this version to maintain optimal protection."
+  },
+  {
+    "version": "102_58365",
+    "notes": "Bug Fixes and Enhancements：\n- Optimized connection compatibility and stability for IoT devices."
+  },
+  {
+    "version": "102_58362",
+    "notes": "Bug Fixes and Enhancements：\n-Optimized Wi-Fi connection stability to ensure a smoother and more reliable wireless experience."
+  },
+  {
+    "version": "102_58311",
+    "notes": "New Feature：\n- Added LED Scheduler.\n- Added LED Night Mode.\n\nBug Fixes and Enhancements：\n- Improved Android device connectivity when IPv6 is enabled on Smart Home Master.\n- Optimized the layout and display of the Client List for better readability.\n- Refined network compatibility and stability under specific WAN Types.\n- Enhanced remote connection stability for a more reliable management experience."
+  },
+  {
+    "version": "102_58247",
+    "notes": "Security Fixes\n- Enhanced system security by addressing an unsafe remote script execution mechanism in.\n- Improved system security by addressing a heap buffer overflow vulnerability during cache handling.\nWe recommend upgrading to this version to ensure up-to-date protection."
+  },
+  {
+    "version": "102_58245",
+    "notes": "Improvements:\nOptimized Wi-Fi roaming stability for devices supporting 802.11k but not allowing 11v.\nImproved Wi-Fi roaming compatibility and stability for iOS 26 devices.\nRefined accessibility-related UI and interaction details.\nEnhanced stability for 2.5G LAN/WAN port operations.\nImproved overall remote connection stability.\nImproved system behavior when using System diagnostic on feedback page.\n\nBug Fixes:\nFixed incorrect connection status display for certain Wi-Fi devices.\nFixed AiMesh nodes not displayed correctly in the device list.\nFixed a disconnection issue that occurred after enabling the MAC Filter.\nFixed main network connectivity issue when enabling IPv6 for both the main network and Smart Home Master.\n\nSecurity Enhancements:\nStrengthened input sanitization mechanism\nEnhanced system API validation for stronger protection consistency.\nStrengthened command handling and system resource access controls.\nImproved system logging and security event recording mechanisms."
+  }
+]

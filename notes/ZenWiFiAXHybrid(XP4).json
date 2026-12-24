@@ -1,0 +1,22 @@
+[
+  {
+    "version": "386_47475",
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\nPlease unzip the firmware file, and then verify the checksum.\nSHA256: b92f2840e0f32dc597616dc9f9500a9b2335ec515aa8c96ef9deaa010319724e\n\n1. Strengthened input validation and data processing workflows to further protect information security.\n2. Enhanced AiCloud password protection mechanisms, safeguarding against unauthorized access attempts.\n3. Enhanced device security through improved buffer handling in connection features.\n4. Refined data handling processes, ensuring secure and accurate information management.\n5. Enhanced file access control mechanisms, promoting a more secure operating environment.\n6. Strengthened certificate protection, providing enhanced data security."
+  },
+  {
+    "version": "386_47426",
+    "notes": "1. Fixed channel list bugs.\n2. Fixed dual wan link status bugs.\n3. Improved system stability.\n4. Fixed CVE-2021-45079, CVE-2022-0546\n5. Fixed status page HTML vulnerability. Thanks to David Ward.\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 39be99ba3c3413316841f203ccc04fff"
+  },
+  {
+    "version": "386_45680",
+    "notes": "1. Fix AiMesh issues\n2. Improve system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: 7bde4c22c3b7b09c3365caa710035d05"
+  },
+  {
+    "version": "386_45659",
+    "notes": "1. Fix AiMesh issues\n2. Improve system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5:416aa6e3504beb3d0b4690e0777b3a3f"
+  },
+  {
+    "version": "386_45642",
+    "notes": "1. Fix AiMesh issues\n2. Improve system stability\n\nPlease unzip the firmware file first then check the MD5 code.\nMD5: b58089ced9eb1b09991fa828d7becd89"
+  }
+]
