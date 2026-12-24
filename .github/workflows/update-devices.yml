@@ -85,6 +85,7 @@ jobs:
         env:
           PYTHONPATH: extensions
           CHECK: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           FAILED: >-
             ${{ steps.eol.outcome == 'failure' && 'eol' || '' }}
             ${{ steps.stock.outcome == 'failure' && 'stock' || '' }}
@@ -92,8 +93,21 @@ jobs:
             ${{ steps.merlin_history.outcome == 'failure' && 'merlin_history' || '' }}
         run: |
           # shellcheck disable=SC2086
-          uv run --quiet python scripts/devices_report.py --check "$CHECK" --failed $FAILED > body.md \
-            || echo "The report failed, see the workflow run. Check of the changes: $CHECK" > body.md
+          if ! uv run --quiet python scripts/devices_report.py --check "$CHECK" --failed $FAILED > body.md; then
+            {
+              if [ "$CHECK" = success ]; then
+                echo "**Merges by itself:** all changes passed the check"
+              else
+                echo "**Needs your review:** the check found changes to look at"
+                echo
+                echo '```text'
+                head -n 20 logs/check.log || true
+                echo '```'
+              fi
+              echo
+              echo "The tables of the changes are missing, the script that writes them crashed ([workflow run]($RUN_URL))"
+            } > body.md
+          fi
 
       # Before the push, so an earlier automerge cannot take unchecked changes
       - name: Disable automerge

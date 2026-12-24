@@ -137,9 +137,10 @@ def device_tables(devices: dict[str, tuple[Any, Any]]) -> list[str]:
         if (a["latest"], a["latest_date"]) != (b["latest"], b["latest_date"]):
             released = b["latest_date"] or release_date("merlin", slug, b["latest"])
             forks.append((name, fork, code(a["latest"]), code(b["latest"]), released))
-        if a["latest_beta"] != b["latest_beta"]:
-            released = release_date("merlin", slug, b["latest_beta"])
-            versions = code(a["latest_beta"]), code(b["latest_beta"])
+        old_beta, new_beta = a.get("latest_beta", ""), b.get("latest_beta", "")
+        if old_beta != new_beta:
+            released = release_date("merlin", slug, new_beta)
+            versions = code(old_beta), code(new_beta)
             forks.append((name, f"{fork} beta", *versions, released))
         if a["eol"] != b["eol"]:
             states = eol_state(a["eol"] and "global"), eol_state(b["eol"] and "global")
