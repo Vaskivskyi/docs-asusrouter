@@ -1,0 +1,854 @@
+{
+  "source": "https://www.asus.com/event/network/EOL-product/",
+  "device_page_base": "https://asusrouter.vaskivskyi.com/devices/",
+  "devices": [
+    {
+      "name": "TUF-BE3600",
+      "slug": "TUF-BE3600",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-BE58U",
+      "slug": "RT-BE58U",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "GT-AXE16000",
+      "slug": "GT-AXE16000",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi Pro ET12",
+      "slug": "ZenWiFiProET12",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AXE7800",
+      "slug": "RT-AXE7800",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "GT6",
+      "slug": "GT6",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "GT-AX6000",
+      "slug": "GT-AX6000",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "GT-AX11000",
+      "slug": "GT-AX11000",
+      "state": "global",
+      "date": "2026-12-23",
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        },
+        {
+          "state": "global",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "name": "GT-AX11000 Pro",
+      "slug": "GT-AX11000Pro",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "TUF-AX3000 V2",
+      "slug": "TUF-AX3000V2",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "TUF-AX4200",
+      "slug": "TUF-AX4200",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "TUF-AX6000",
+      "slug": "TUF-AX6000",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XT8",
+      "slug": "ZenWiFiAX(XT8)",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XP4",
+      "slug": "ZenWiFiAXHybrid(XP4)",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XD4",
+      "slug": "ZenWiFiAXMini(XD4)",
+      "state": "global",
+      "date": "2026-12-23",
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        },
+        {
+          "state": "global",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi Pro XT12",
+      "slug": "ZenWiFiProXT12",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XD4 Plus",
+      "slug": "ZenWiFiXD4Plus",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XD4S",
+      "slug": "ZenWiFiXD4S",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XD5",
+      "slug": "ZenWiFiXD5",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XD6",
+      "slug": "ZenWiFiXD6",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XD6S",
+      "slug": "ZenWiFiXD6S",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi XT9",
+      "slug": "ZenWiFiXT9",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ExpertWiFi EBA63",
+      "slug": "ExpertWiFiEBA63",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ExpertWiFi EBM68",
+      "slug": "ExpertWiFiEBM68",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ExpertWiFi EBR63",
+      "slug": "ExpertWiFiEBR63",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "4G-AX56",
+      "slug": "4G-AX56",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "DSL-AX82U",
+      "slug": "DSL-AX82U",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RP-AX56",
+      "slug": "RP-AX56",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RP-AX58",
+      "slug": "RP-AX58",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX53U",
+      "slug": "RT-AX53U",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX56U",
+      "slug": "RT-AX56U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX57",
+      "slug": "RT-AX57",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX58U V2",
+      "slug": "RT-AX58UV2",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX59U",
+      "slug": "RT-AX59U",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX68U",
+      "slug": "RT-AX68U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX82U",
+      "slug": "RT-AX82U",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX82U V2",
+      "slug": "RT-AX82UV2",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX86S",
+      "slug": "RT-AX86S",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX86U",
+      "slug": "RT-AX86U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX86U Pro",
+      "slug": "RT-AX86UPro",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX88U",
+      "slug": "RT-AX88U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX88U Pro",
+      "slug": "RT-AX88UPro",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX89X",
+      "slug": "RT-AX89X",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX92U",
+      "slug": "RT-AX92U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AX5400",
+      "slug": "RT-AX5400",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "GT-AC2900",
+      "slug": "GT-AC2900",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "ZenWiFi CD6",
+      "slug": "ZenWiFiACMini(CD6)",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "4G-AC55U",
+      "slug": "4G-AC55U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "4G-AC86U",
+      "slug": "4G-AC86U",
+      "state": "eu",
+      "date": null,
+      "history": [
+        {
+          "state": "eu",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "BRT-AC828",
+      "slug": "BRT-AC828",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "DSL-AC68U",
+      "slug": "DSL-AC68U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "Lyra Mini",
+      "slug": "LyraMini",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC51U",
+      "slug": "RT-AC51U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC52U B1",
+      "slug": "RT-AC52UB1",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC56U",
+      "slug": "RT-AC56U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC58U",
+      "slug": "RT-AC58U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC66U",
+      "slug": "RT-AC66U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC66U B1",
+      "slug": "RT-AC66UB1",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC68U",
+      "slug": "RT-AC68U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC85P",
+      "slug": "RT-AC85P",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC86U",
+      "slug": "RT-AC86U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC87U",
+      "slug": "RT-AC87U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC88U",
+      "slug": "RT-AC88U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC1200",
+      "slug": "RT-AC1200",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC1200G+",
+      "slug": "RT-AC1200G+",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC3100",
+      "slug": "RT-AC3100",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC3200",
+      "slug": "RT-AC3200",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-AC5300",
+      "slug": "RT-AC5300",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-ACRH17",
+      "slug": "RT-ACRH17",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    },
+    {
+      "name": "RT-N66U",
+      "slug": "RT-N66U",
+      "state": "global",
+      "date": null,
+      "history": [
+        {
+          "state": "global",
+          "date": null
+        }
+      ]
+    }
+  ]
+}
