@@ -1,5 +1,11 @@
 [
   {
+    "version": "388.13_2-gnuton1",
+    "date": "2026-12-25",
+    "gnuton": true,
+    "tag": "3004.388.13_2-gnuton1"
+  },
+  {
     "version": "388.13_2-gnuton0_beta2",
     "date": "2026-12-24",
     "gnuton": true,
