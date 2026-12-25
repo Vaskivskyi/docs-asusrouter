@@ -33,8 +33,8 @@
     },
     "merlin": {
       "eol": false,
-      "latest": "388.11_1-gnuton1",
-      "latest_date": "2026-06-10",
+      "latest": "388.13_2-gnuton1",
+      "latest_date": "2026-12-25",
       "latest_beta": "",
       "stable": [
         388
