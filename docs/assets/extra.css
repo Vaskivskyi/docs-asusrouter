@@ -568,6 +568,16 @@ body:has(.ar-hero) .md-content__button {
 /* Room for the end of life points between the days and the line */
 .md-typeset .ar-timeline--device {
   --ar-day: 6.5rem;
+
+  grid-template-columns: var(--ar-day) minmax(0, 1fr);
+  padding-right: 0.3rem;
+}
+
+/* A long version wraps instead of a horizontal scroll */
+.md-typeset .ar-timeline--device .ar-timeline-event code {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .md-typeset .ar-timeline--device .ar-timeline-side--date {
@@ -931,7 +941,7 @@ body:has(.ar-hero) .md-content__button {
 @media screen and (min-width: 60em) {
   .md-typeset .ar-device-columns {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 15.8rem;
+    grid-template-columns: minmax(0, 1fr) 16.5rem;
     column-gap: 1.2rem;
   }
 
@@ -951,7 +961,7 @@ body:has(.ar-hero) .md-content__button {
 
   .md-typeset .ar-timeline-scroll {
     min-height: 0;
-    margin-right: -0.8rem;
+    margin-right: -1.2rem;
     overflow-y: auto;
     scrollbar-width: thin;
   }
