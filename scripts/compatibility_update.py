@@ -252,14 +252,47 @@ def build(old: dict) -> dict:
     return {"home_assistant": {"releases": releases, "dev": dev}, "integration": items}
 
 
+def report(old: dict, new: dict) -> str:
+    """Markdown list of what the update added."""
+    old_core = old.get("home_assistant") or {}
+    new_core = new["home_assistant"]
+    known = {item["version"]: item for item in old.get("integration") or []}
+    commits = {item["commit"] for item in old_core.get("dev") or []}
+    added = {
+        "Integration releases": [
+            i["version"] for i in new["integration"] if i["version"] not in known
+        ],
+        "Home Assistant releases": [
+            name
+            for name in new_core["releases"]
+            if name not in (old_core.get("releases") or {})
+        ],
+        "ASUSWRT commits on `dev`": [
+            i["commit"][:7] for i in new_core["dev"] if i["commit"] not in commits
+        ],
+    }
+    lines = [
+        f"- {name}: {', '.join(f'`{item}`' for item in items)}"
+        for name, items in added.items()
+        if items
+    ]
+    if changed := sum(
+        i["version"] in known and i != known[i["version"]] for i in new["integration"]
+    ):
+        lines.append(f"- Known integration releases with new ranges: {changed}")
+    return "\n".join(lines)
+
+
 def main() -> None:
     old = yaml.safe_load(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
-    text = HEADER + yaml.safe_dump(build(old or {}), sort_keys=False)
+    old = old or {}
+    new = build(old)
+    text = HEADER + yaml.safe_dump(new, sort_keys=False)
     if DATA.exists() and text == DATA.read_text(encoding="utf-8"):
         print("compatibility.yml: unchanged")
         return
     DATA.write_text(text, encoding="utf-8")
-    print(text)
+    print(report(old, new))
 
 
 if __name__ == "__main__":

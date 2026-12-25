@@ -41,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -o pipefail
-          { echo '```yaml'; uv run python scripts/compatibility_update.py; echo '```'; } | tee report.md
+          uv run python scripts/compatibility_update.py | tee report.md
 
       # Without a diff no PR is opened
       - name: Create (update) Pull Request if changes
