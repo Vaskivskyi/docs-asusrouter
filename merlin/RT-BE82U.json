@@ -1,5 +1,12 @@
 [
   {
+    "version": "102.10_1-gnuton1_beta4",
+    "date": "2026-12-26",
+    "gnuton": true,
+    "tag": "3006.102.10_1-gnuton1_beta4",
+    "beta": true
+  },
+  {
     "version": "102.10_1-gnuton1_beta3",
     "date": "2026-12-22",
     "gnuton": true,
