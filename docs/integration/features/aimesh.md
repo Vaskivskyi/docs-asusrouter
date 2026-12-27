@@ -46,6 +46,8 @@ A node gets the Reboot and Reconnect buttons only when it reports it supports th
 
 The buttons never reboot the router: it has its own Reboot button, see [Service](service.md).
 
+A node can stay online during a reboot, see [Firmware limitations](../../help/firmware-limitations.md#aimesh).
+
 Events compare two reads: nothing fires for the state at startup, a failed read fires nothing.
 
 ## Attributes
