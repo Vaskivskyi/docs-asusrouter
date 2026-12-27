@@ -29,6 +29,18 @@ The library and the integration cannot change it, so issues about it are closed 
 
 <div class="ar-section" markdown>
 
+## AiMesh {#aimesh}
+
+### A node can stay online during a reboot
+
+The library and the integration show the state of a node as the router reports it. The router does not mark a node offline at once, but only after some time. A node which reboots faster can stay online all the time.
+
+This is expected and depends on the router and the nodes. In Home Assistant, the Connected sensor of the node then stays on, and there are no events for the node disconnecting and connecting again.
+
+</div>
+
+<div class="ar-section" markdown>
+
 ## Ports {#ports}
 
 ### Ports cannot be turned off or restarted one by one
