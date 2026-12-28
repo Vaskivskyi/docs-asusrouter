@@ -776,6 +776,7 @@ home_assistant:
     2026.12.1: ==1.21.3
     2026.12.2: ==1.21.4
     2026.12.3: ==1.21.4
+    2026.12.4: ==1.21.4
   dev:
   - commit: 9fdc63278097e4e327063fc98c542316087d1138
     date: '2025-08-12'
@@ -882,7 +883,7 @@ integration:
   homeassistant: 2026.8.0
   releases:
   - from: 2026.12.2
-    to: 2026.12.3
+    to: 2026.12.4
     latest: true
   dev:
   - from: 70c68f5c798bd8360b45b45a9759f9a7c6cd229c
@@ -894,7 +895,7 @@ integration:
   homeassistant: 2026.8.0
   releases:
   - from: 2026.8.0
-    to: 2026.12.3
+    to: 2026.12.4
     latest: true
   dev:
   - from: 215603fae11617d1ef2d5c5783a7f05cf83a1db1
@@ -909,7 +910,7 @@ integration:
     to: 2025.8.3
     latest: false
   - from: 2025.9.4
-    to: 2026.12.3
+    to: 2026.12.4
     latest: true
   dev:
   - from: null
@@ -928,7 +929,7 @@ integration:
     to: 2025.8.3
     latest: false
   - from: 2025.9.4
-    to: 2026.12.3
+    to: 2026.12.4
     latest: true
   dev:
   - from: null
@@ -947,7 +948,7 @@ integration:
     to: 2025.8.3
     latest: false
   - from: 2025.9.4
-    to: 2026.12.3
+    to: 2026.12.4
     latest: true
   dev:
   - from: null
