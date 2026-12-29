@@ -836,6 +836,11 @@ home_assistant:
     date: '2026-12-25'
     library: ==2.0.3
 integration:
+- version: 1.1.0b0
+  library: ==2.1.0
+  homeassistant: 2026.12.0
+  releases: []
+  dev: []
 - version: 1.0.3
   library: ==2.0.3
   homeassistant: 2026.11.0
