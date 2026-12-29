@@ -164,6 +164,7 @@
   integration: 0.11.0
 - title: Speedtest
   library: 1.2.0
+  integration: dev
 - title: Firmware installation
   library: 1.8.0
   integration: 0.30.0
@@ -182,9 +183,10 @@
 - title: Translations
   integration: 1.0.0
 - title: JSON-ready data export
-  library: planned
+  library: 2.1.0
 - title: Firmware installation (new)
-  integration: planned
+  library: 2.1.0
+  integration: dev
 
 # AiMesh
 - title: AiMesh nodes

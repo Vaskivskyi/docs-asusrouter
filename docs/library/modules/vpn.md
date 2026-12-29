@@ -58,8 +58,13 @@ WireGuard: `PUBLIC_KEY`, `PRIVATE_KEY` (`Password`), `PSK` (pre-shared keys on),
 | `ADDRESS` | `list[IpInterface]` | VPN address of the peer |
 | `REMOTE_ADDRESS`, `REMOTE_PORT` | `IpAddress`, `int` | Public endpoint of the peer |
 | `PASSWORD` | `Password` | Account password. OpenVPN only |
+| `LATEST_HANDSHAKE` | `datetime` | Time of the latest handshake, UTC. WireGuard only |
+| `RX`, `TX` | `int` | Received from and sent to the peer by the router, bytes. WireGuard only |
+| `DOWNLOAD`, `UPLOAD` | `int` | Downloaded and uploaded by the peer, bytes: the same as `TX` and `RX`. WireGuard only |
 | `ALLOWED_IPS` | `list[IpInterface]` | Allowed IPs on the server side. WireGuard only |
 | `CLIENT_ALLOWED_IPS` | `list[IpInterface]` | Allowed IPs pushed to the peer. WireGuard only |
+
+WireGuard reports the endpoint, handshake and traffic of a peer while the server is on and the peer has connected.
 
 ### Clients
 
@@ -86,7 +91,7 @@ WireGuard: `PUBLIC_KEY`, `PRIVATE_KEY` (`Password`), `PSK` (pre-shared keys on),
 
 WireGuard clients also report `ALLOWED_IPS`, `DNS`, `ENDPOINT_ADDRESS`, `ENDPOINT_PORT`, `KEEPALIVE`, `MTU`, `NAT`, `PRIVATE_KEY`, `PUBLIC_KEY` and `PSK`.
 
-The connection and statistics fields are reported on devices without VPN Fusion only. VPN Fusion is used when `VPN_CAPABILITIES` has `FUSION`; while support is not known yet, when the device reports a VPN Fusion client list. Fields the device does not report are absent.
+The connection and statistics fields are reported on devices without VPN Fusion only. VPN Fusion is used when `VPN_CAPABILITIES` has `FUSION`; while support is not known yet, when the device reports a VPN Fusion client list. ASUSWRT-Merlin always uses its own VPN clients, also when `VPN_CAPABILITIES` has `FUSION`. Fields the device does not report are absent.
 
 ## Actions
 
@@ -107,6 +112,8 @@ Current firmware runs one server per protocol, so `unit` matters on older firmwa
 | `protocol` | `ARVpnProtocol` | `WIREGUARD` or `OPENVPN` |
 | `state` | `bool` | Turn the profile on or off |
 | `unit` | `int` | `UNIT` of the profile. Keyword-only. Default `1` |
+
+With VPN Fusion, a profile is not turned on over the limits of the web panel: one active `NORDVPN` and one active `SURFSHARK` profile, and the maximum of active profiles of the device. The action returns `success=False` then.
 
 On devices without VPN Fusion, other protocols return `success=False`. There the action does what the web panel does: it sets the enable flag of the profile and reapplies its routing rules. An OpenVPN profile is not changed when the list of enabled profiles cannot be read: `success=False`.
 

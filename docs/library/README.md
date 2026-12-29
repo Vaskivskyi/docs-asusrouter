@@ -30,4 +30,5 @@ pip install asusrouter
 - [Getting started](getting-started.md): connect, fetch data, run an action
 - [AsusRouter class](core/router.md): constructor, properties, methods
 - [Fetching data](guides/data.md) and [Running actions](guides/actions.md)
+- [Exporting data](guides/export.md) to plain values or JSON
 - [Migration from version 1](guides/migration.md)
