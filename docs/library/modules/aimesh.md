@@ -27,6 +27,7 @@ The last topology is also available as `router.description.aimesh`.
 | Method | Returns | Description |
 |---|---|---|
 | `get(mac)` | `ARAiMeshNode | None` | Device by MAC address |
+| `is_only_update(mac)` | `bool` | The node is online and the only device with a firmware update |
 | `macs()` | `list[MacAddress]` | MAC addresses of all devices |
 | `root()` | `ARAiMeshNode | None` | The router |
 | `parent(mac)` | `ARAiMeshNode | None` | Device the given one is connected to |

@@ -25,7 +25,7 @@ Once a combination works, it is kept: `ALLOW_FALLBACK` is switched off unless `A
 
 By default the library creates its own `aiohttp.ClientSession` with a total timeout of 15 seconds, and closes it in `async_close()`.
 
-If you pass your own session, the library uses it as is and never closes it. The timeout of your session applies:
+If you pass your own session, the library uses it as is and never closes it. The timeout of your session applies, except for opening a connection: 5 seconds in every session.
 
 ```python
 session = aiohttp.ClientSession()
@@ -36,6 +36,13 @@ router = AsusRouter(
     session=session,
 )
 ```
+
+## Repeated requests
+
+- A request that cannot open a connection in time is repeated up to two times
+- A request that only reads data is repeated once when the device drops the connection
+
+A request that changes the device is not repeated after a dropped connection: the device may have run it already.
 
 ## Connection configuration
 

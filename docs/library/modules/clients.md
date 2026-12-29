@@ -22,6 +22,7 @@ Devices known to the router: online clients with their current connection, and o
 |---|---|---|
 | `mac` | `MacAddress` | MAC address |
 | `online` | `bool` | Client online |
+| `reported` | `bool` | Client is in the current list of the router. `False` when only kept from an earlier read |
 | `name` | `str | None` | Name set on the router, otherwise the name the client reports |
 | `vendor` | `str | None` | Vendor |
 | `vendor_class` | `str | None` | DHCP vendor class |
@@ -34,7 +35,7 @@ Devices known to the router: online clients with their current connection, and o
 
 `internet_mode` is the effective mode: while parental control is turned off on the router, every client reports `ALLOW` whatever its rule.
 
-A client that disappears from the router's list is kept as offline, with `connection` set to `None`, for as long as the instance runs.
+A client that disappears from the router's list is kept as offline, with `connection` set to `None` and `reported` set to `False`, for as long as the instance runs.
 
 ### `ARClientConnection`
 
@@ -97,8 +98,11 @@ The router rescans its network in the background and replies with an empty body.
 | `active_link(connection)` | `ARClientLink | None` | Link with the highest transmit rate, then the strongest signal |
 | `summarize_clients(clients)` | `ARClientsSummary` | `guest`: number of online guest clients. `latest`: most recently connected client |
 | `summarize_client_group(clients, macs)` | `ARClientGroupState` | One state for several MAC addresses of the same device |
+| `read_link_rate(state, linked, ports)` | `ARClientLinkRate` | Link rate of the active client of a group |
 
 `summarize_client_group` picks the active client of the group: wired before wireless, then the most recent connection. Its `parental_control` is the rule shared by all clients of the group, `None` when none has a rule, and `UNKNOWN` when they differ.
+
+`read_link_rate` takes the group state, the `ARClientPort` items the device is plugged into and the data of [`ARPortsSourceUniversal`](ports.md). The router does not report the port of a wired client, so the ports are given by the caller: `ARClientPort(node, name)`, with the MAC address of the AiMesh device and the native name of the port. The result has `rate` in bits/s and `port`, the port of the rate. A wireless client has the transmit rate of its link and no `port`, a wired one the rate of its fastest port on the node it is connected to.
 
 ```python
 from asusrouter.modules.clients import ARClientsSourceUniversal

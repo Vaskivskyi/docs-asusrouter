@@ -35,7 +35,7 @@ Each `ARSupportType` has one of four kinds of value:
 | `DIAGNOSTICS` | `bool` | Connection diagnostics (`conndiag`) |
 | `DSL` | `bool` | |
 | `FIRMWARE` | `bool` | |
-| `FIRMWARE_CAPABILITIES` | `dict[ARFirmwareCapability, bool]` | `AUTO_UPGRADE`, `BETA`, `LIVE_UPDATE`, `MANUAL_UPLOAD`, `REVERT` |
+| `FIRMWARE_CAPABILITIES` | `dict[ARFirmwareCapability, bool]` | `AUTO_UPGRADE`, `BETA`, `LIVE_UPDATE`, `MANUAL_UPLOAD`, `REVERT`, `SYNC` |
 | `FTP` | `bool` | |
 | `FTP_CAPABILITIES` | `list[ARFTPCapability]` | `SSL` |
 | `LAN_CAPABILITIES` | `list[ARLANCapability]` | `AGGREGATION` |
@@ -44,7 +44,7 @@ Each `ARSupportType` has one of four kinds of value:
 | `PLATFORM` | `ARPlatform` | `BROADCOM`, `MEDIATEK`, `QUALCOMM`, `LANTIQ` |
 | `SDN` | `bool` | |
 | `SDN_CAPABILITIES` | `dict[ARSDNCapability, int]` | `MAX_RULES`, `AWV`, `MAIN_FRONTHAUL`, `MWL`, `PRIORITY` |
-| `SPEEDTEST` | `bool` | |
+| `SPEEDTEST` | `bool` | `False` once the SpeedTest service of the device has ended |
 | `SPEEDTEST_CAPABILITIES` | `list[ARSpeedTestCapability]` | `SPEED_10G` |
 | `USB` | `bool` | |
 | `USB_CAPABILITIES` | `dict[ARUSBCapability, Any]` | `GENERATION`: `ARUSBGeneration`. `PORTS_COUNT`: number of ports. `MODEM`, `WAN` |

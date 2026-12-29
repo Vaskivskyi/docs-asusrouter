@@ -8,7 +8,7 @@ Each module under `asusrouter.modules` covers one domain of the device. A module
 |---|---|
 | [Device](device.md) | Identity: model, firmware, MAC address, operation mode |
 | [Support](support.md) | Features the device supports |
-| [Firmware](firmware.md) | Installed firmware and available updates |
+| [Firmware](firmware.md) | Installed firmware, available updates and their installation |
 | [Clock](clock.md) | Time on the device |
 | [Credentials](credentials.md) | Change the login of the router |
 
