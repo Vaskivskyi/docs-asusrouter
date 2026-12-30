@@ -1,7 +1,7 @@
 [
   {
     "version": "388_24386",
-    "notes": "Fixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
+    "notes": "This model was end of its life, and its firmware, utility, website, and manual will no longer be updated. For more details, please refer to https://www.asus.com/event/network/eol-product/\n\nFixed an issue that could cause DNS resolution failures and loss of Internet access when DNSSEC is enabled."
   },
   {
     "version": "388_24385",
