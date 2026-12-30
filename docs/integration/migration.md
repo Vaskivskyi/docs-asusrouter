@@ -4,7 +4,7 @@ Version 1.0 is a rebuild of the integration on version 2 of the [AsusRouter libr
 
 ## Before you update
 
-- Home Assistant `2026.11.0` or newer is required
+- Home Assistant `2026.12.0` or newer is required
 - The core [ASUSWRT](https://www.home-assistant.io/integrations/asuswrt/) integration works in the same Home Assistant only when both need the same library version: see [Integration compatibility](../compatibility/integration.md)
 - Back up Home Assistant
 - Note automations that use AsusRouter events, device triggers or entity attributes: these are the parts most likely to change
@@ -12,8 +12,8 @@ Version 1.0 is a rebuild of the integration on version 2 of the [AsusRouter libr
 
 ## General changes
 
-- **Options removed.** The integration has no options any more: no interface selection, no client tracking options, no event options, no intervals. Every entity is created from what the device reports. See [Configuration](configuration.md)
-- **Polling.** Every value is read every 30 seconds, firmware every 5 minutes
+- **Options removed.** The 0.x options are gone: no interface selection, no client lists, no event options, no intervals. Entities are created from what the device reports. The few options of 1.x are on the page [Configuration](configuration.md)
+- **Polling.** Every value is read every 30 seconds
 - **Device names.** Devices are named by their model and alias, for example `GT-AX11000 Pro (Office)`. Entity IDs are not renamed, but friendly names follow the new device name
 - **Device model.** The model of a device is its friendly model name, the model ID is the product ID the device reports
 - **Entity names.** Entity names use sentence case, for example `WAN download speed`. Entity IDs are not renamed
@@ -113,7 +113,7 @@ The events fired on the event bus are replaced by event entities. Automations on
 
 ### Firmware
 
-- Firmware and Firmware (beta) are read-only: installing an update and the check button are removed
+- Firmware installs updates on stock firmware only, Firmware (beta) is read-only. The check button is removed
 - AiMesh nodes have their own Firmware entity
 
 ### VPN

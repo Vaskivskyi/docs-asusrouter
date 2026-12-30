@@ -12,6 +12,7 @@ AsusRouter is a custom integration for Home Assistant. It monitors and controls 
 - WiFi radios and networks, including guest and SDN networks
 - VPN clients and servers, WireGuard and OpenVPN peers
 - Ports, port forwarding, parental control, DDNS
+- Internet speed test
 - LED, Aura RGB, firmware updates, reboot and service restarts
 
 The full list is in [Features](features/README.md). What is created depends on the device and its firmware: entities exist only for what the device reports.
@@ -19,7 +20,7 @@ The full list is in [Features](features/README.md). What is created depends on t
 ## Requirements
 
 - A device running ASUSWRT: stock firmware or ASUSWRT-Merlin, including Gnuton builds
-- Home Assistant `2026.11.0` or newer
+- Home Assistant `2026.12.0` or newer
 - A user of the web panel of the device
 
 Tested devices are listed in [Devices](../devices/README.md).

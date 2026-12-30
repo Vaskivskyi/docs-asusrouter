@@ -32,6 +32,8 @@ A sensor is created only for a link the device reports at setup: the interfaces 
 
 Totals are in bytes, shown in GB. Speeds and rates are in bit/s, shown in Mbit/s.
 
-Download and upload are seen from the clients, as in the router web panel: download on `WAN` and `USB` is what the router receives, on `Wired`, `Bridge`, `LACP*` and the bands it is what the router sends to the clients. `Backhaul` has no direction: its download and upload are what the device receives and sends. See [Traffic](../../library/modules/traffic.md) of the library.
+Download and upload are seen from the clients, as in the router web panel: download on `WAN` and `USB` is what the router receives, on `Wired`, `Bridge`, `LACP*` and the bands it is what the router sends to the clients. On `Backhaul`, download is what the node receives from its parent. See [Traffic](../../library/modules/traffic.md) of the library.
+
+The router counts only the LAN ports with a link, so its own total falls when a port disconnects. `Wired download` and `Wired upload` keep the data of a disconnected port, also after a restart of Home Assistant.
 
 Traffic is read only while at least one traffic sensor is enabled.

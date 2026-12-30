@@ -41,6 +41,18 @@ This is expected and depends on the router and the nodes. In Home Assistant, the
 
 <div class="ar-section" markdown>
 
+## Clients {#clients}
+
+### The signal has no value while a client moves between devices
+
+While a wireless client moves from one AiMesh device to another, the router can report its signal as 0 dBm for a short time. This is not a real measurement, so the library gives no value instead.
+
+In Home Assistant, the Signal sensor of a [monitored client](../integration/features/monitored-clients.md) is then `unknown`. It gets a value again with the next update in which the router reports the signal, usually after 30 seconds.
+
+</div>
+
+<div class="ar-section" markdown>
+
 ## Ports {#ports}
 
 ### Ports cannot be turned off or restarted one by one
