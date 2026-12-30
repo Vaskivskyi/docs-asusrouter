@@ -1,10 +1,22 @@
 # Configuration
 
-The integration has no options. Every entity is created from what the device reports, and every value is read every 30 seconds, firmware every 5 minutes. To change what is shown, enable or disable entities.
+Entities are created from what the device reports, and every value is read every 30 seconds. To change what is shown, enable or disable entities.
 
 ## Connection settings
 
 **Settings** > **Devices & services** > **AsusRouter** > entry menu > **Reconfigure** changes the hostname, username, password, port and SSL setting. The new settings must reach the same device: a device with another serial number is refused. A device without a serial number is identified by its MAC address, and a device reporting neither cannot be added.
+
+## Additional options
+
+**Settings** > **Devices & services** > **AsusRouter** > entry menu > **Configure**:
+
+| Option | Default | Description |
+|---|---|---|
+| Add offline clients | Off | Clients which are offline get a device tracker too. When off, a client is added once it is online. See [Clients](features/clients.md#device-tracker) |
+| Client tracker attributes | None | Attributes added to every client device tracker. See [Optional attributes](features/clients.md#optional-attributes) |
+
+!!! warning "Client tracker attributes are not recommended"
+    Every change of an attribute adds a record to the database of Home Assistant. Use [monitored clients](features/monitored-clients.md) instead: they provide optional sensors for the devices you choose. Adjustments and fixes of the tracker attributes have low priority.
 
 ## Re-authentication
 
@@ -16,9 +28,9 @@ When the device refuses the saved credentials (wrong credentials, CAPTCHA requir
 |---|---|
 | Router | The device of the entry, named by its model and alias, for example `GT-AX11000 Pro (Office)` |
 | AiMesh node | Every node of the mesh, connected to the router. See [AiMesh](features/aimesh.md) |
-| Client | Every client the device reports, connected to the router. See [Clients](features/clients.md) |
+| Client | Clients of the router, connected to the AiMesh device they are on. See [Clients](features/clients.md) |
 | Monitored client | Every monitored client added to the entry. See [Monitored clients](features/monitored-clients.md) |
-| Service | WireGuard server, OpenVPN server and port forwarding. See [VPN](features/vpn.md) and [Port forwarding](features/port-forwarding.md) |
+| Service | WireGuard server, OpenVPN server, port forwarding and speed test. See [VPN](features/vpn.md), [Port forwarding](features/port-forwarding.md) and [Speed test](features/speedtest.md) |
 
 ### AiMesh nodes as own entries
 
@@ -26,7 +38,7 @@ An AiMesh node can be added as its own entry, with its own address and credentia
 
 ### Removing devices
 
-A node that left the mesh and a client the device no longer reports can be deleted from the device page. A client that belongs to a monitored client cannot be deleted until the monitored client is removed.
+A node that left the mesh and a client that is no longer wanted can be deleted from the device page, see [Deleting a client device](features/clients.md#deleting-a-client-device). A client that belongs to a monitored client cannot be deleted until the monitored client is removed.
 
 ## Monitored clients
 

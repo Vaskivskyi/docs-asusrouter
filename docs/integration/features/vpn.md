@@ -13,6 +13,8 @@ OpenVPN and WireGuard clients and servers of the router, with the peers of the s
 | `WireGuard client {name}` | `switch` | Router | No | Config | Turns the WireGuard client on and off |
 | `WireGuard client {name} state` | `sensor` | Router | No | Diagnostic | State of the WireGuard client |
 
+NordVPN and Surfshark profiles of VPN Fusion are WireGuard clients, CyberGhost profiles are OpenVPN clients.
+
 One switch and one state sensor per client unit. `{name}` is the profile name, the unit number until the name is read.
 
 ### Servers
@@ -32,6 +34,9 @@ The server entities sit on the "OpenVPN server" and "WireGuard server" service d
 | `{name}` | `binary_sensor` | OpenVPN server, WireGuard server | No | — | Peer connected |
 | `{name} address` | `sensor` | OpenVPN server, WireGuard server | No | Diagnostic | First VPN address of the peer |
 | `{name} remote address` | `sensor` | OpenVPN server | No | Diagnostic | Public address of the peer |
+| `{name} download` | `sensor` | WireGuard server | No | — | Data the peer downloaded, total |
+| `{name} upload` | `sensor` | WireGuard server | No | — | Data the peer uploaded, total |
+| `{name} latest handshake` | `sensor` | WireGuard server | No | Diagnostic | When the latest handshake of the peer happened, timestamp |
 
 One set per peer, on the device of its server. `{name}` is the peer name, the peer slot (WireGuard) or the account username (OpenVPN) until the name is read.
 
@@ -43,6 +48,7 @@ A client, server unit or peer the router stops reporting removes its entities.
 
 | Attribute | Description |
 |---|---|
+| `address` | Local IP of the client in the VPN, as on the VPN status page of the router |
 | `connected_since` | Start of the connection |
 | `state_reason` | Reason of the `error` state |
 
@@ -50,6 +56,7 @@ A client, server unit or peer the router stops reporting removes its entities.
 
 | Attribute | Description |
 |---|---|
+| `address` | Address of the client in the VPN, may carry a prefix |
 | `state_reason` | Reason of the `error` state |
 
 ### Server {unit} state
@@ -66,7 +73,7 @@ A server shows them as Running, Starting, Stopped and Error: `connected` means t
 
 ## Actions
 
-The switches turn a client profile or server unit on and off.
+The switches turn a client profile or server unit on and off. Turning on a client profile fails when the limits of the router web panel are reached: one active NordVPN and one active Surfshark profile, and the maximum of active VPN Fusion profiles of the device.
 
 ## Requirements
 

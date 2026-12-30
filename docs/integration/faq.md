@@ -18,7 +18,7 @@ The data of that entity could not be read, or the device reports the value as un
 
 ## How often is the data read?
 
-Every 30 seconds. Firmware updates are checked every 5 minutes. The interval cannot be changed.
+Every 30 seconds. The interval cannot be changed. For firmware, this reads the result of the last update check of the router, it does not start a new one.
 
 ## I want to report an issue
 

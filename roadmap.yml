@@ -164,7 +164,7 @@
   integration: 0.11.0
 - title: Speedtest
   library: 1.2.0
-  integration: dev
+  integration: 1.1.0
 - title: Firmware installation
   library: 1.8.0
   integration: 0.30.0
@@ -186,7 +186,7 @@
   library: 2.1.0
 - title: Firmware installation (new)
   library: 2.1.0
-  integration: dev
+  integration: 1.1.0
 
 # AiMesh
 - title: AiMesh nodes

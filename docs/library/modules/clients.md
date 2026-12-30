@@ -51,8 +51,9 @@ A client that disappears from the router's list is kept as offline, with `connec
 | `guest` | `bool` | Connected to a guest network |
 | `sdn` | `ARNetworkType | None` | Network type the client is connected to |
 | `mlo` | `bool` | Multi-link connection |
-| `connected_since` | `datetime | None` | Start of the connection, UTC. For a wireless client without a stored start, derived from its current connection time |
-| `links` | `list[ARClientLink]` | Wireless links. One per radio for multi-link clients, empty for wired clients |
+| `connected_since` | `datetime | None` | Start of the wireless connection, UTC, derived from `duration`. Kept until the duration starts over. `None` for a wired client |
+| `duration` | `timedelta | None` | Duration of the wireless connection as the device counts it. It can stand still while the client is connected. `None` for a wired client |
+| `links` | `list[ARClientLink]` | Wireless links. One per radio for multi-link clients, also when the router does not flag the client as `mlo`, the main one first, in the order of the router web panel. Empty for wired clients |
 
 ### `ARClientLink`
 
@@ -61,7 +62,7 @@ A client that disappears from the router's list is kept as offline, with `connec
 | `frequency` | `ARWiFiFrequency` | Frequency |
 | `band` | `ARWiFiBand | None` | Band, when the router reports it |
 | `mac` | `MacAddress | None` | MAC address of the client on this link |
-| `rssi` | `int | None` | Signal strength, dBm |
+| `rssi` | `int | None` | Signal strength, dBm. `None` when the router reports 0 |
 | `rx_speed` | `float | None` | Receive rate, bits/s |
 | `tx_speed` | `float | None` | Transmit rate, bits/s |
 | `connected_since` | `datetime | None` | Start of the link, UTC |
@@ -95,7 +96,7 @@ The router rescans its network in the background and replies with an empty body.
 
 | Function | Returns | Description |
 |---|---|---|
-| `active_link(connection)` | `ARClientLink | None` | Link with the highest transmit rate, then the strongest signal |
+| `active_link(connection)` | `ARClientLink | None` | Main wireless link, the first one of `links` |
 | `summarize_clients(clients)` | `ARClientsSummary` | `guest`: number of online guest clients. `latest`: most recently connected client |
 | `summarize_client_group(clients, macs)` | `ARClientGroupState` | One state for several MAC addresses of the same device |
 | `read_link_rate(state, linked, ports)` | `ARClientLinkRate` | Link rate of the active client of a group |
