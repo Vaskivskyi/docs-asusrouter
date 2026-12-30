@@ -838,12 +838,19 @@ home_assistant:
   - commit: 7b8307ad8ad1c61ab34eb7f1c08dc2dfd2b2a829
     date: '2026-12-29'
     library: ==2.1.0
+  - commit: 799970c342c7bc07e619746de78dab463f100e95
+    date: '2026-12-30'
+    library: ==2.1.1
 integration:
 - version: 1.1.0
   library: ==2.1.1
   homeassistant: 2026.12.0
   releases: []
-  dev: []
+  dev:
+  - from: 799970c342c7bc07e619746de78dab463f100e95
+    from_date: '2026-12-30'
+    to: null
+    to_date: null
 - version: 1.1.0b0
   library: ==2.1.0
   homeassistant: 2026.12.0
@@ -851,8 +858,8 @@ integration:
   dev:
   - from: 7b8307ad8ad1c61ab34eb7f1c08dc2dfd2b2a829
     from_date: '2026-12-29'
-    to: null
-    to_date: null
+    to: 799970c342c7bc07e619746de78dab463f100e95
+    to_date: '2026-12-30'
 - version: 1.0.3
   library: ==2.0.3
   homeassistant: 2026.11.0
