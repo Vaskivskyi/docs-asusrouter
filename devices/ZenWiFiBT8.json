@@ -23,8 +23,8 @@
   "support": {
     "stock": {
       "eol": false,
-      "latest": "102_58601",
-      "latest_date": "2026-10-21",
+      "latest": "102_58820",
+      "latest_date": "2026-12-31",
       "stable": [
         102
       ],
