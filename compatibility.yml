@@ -777,6 +777,7 @@ home_assistant:
     2026.12.2: ==1.21.4
     2026.12.3: ==1.21.4
     2026.12.4: ==1.21.4
+    2027.1.0b0: ==2.1.1
   dev:
   - commit: 9fdc63278097e4e327063fc98c542316087d1138
     date: '2025-08-12'
@@ -845,7 +846,10 @@ integration:
 - version: 1.1.0
   library: ==2.1.1
   homeassistant: 2026.12.0
-  releases: []
+  releases:
+  - from: 2027.1.0b0
+    to: null
+    latest: false
   dev:
   - from: 799970c342c7bc07e619746de78dab463f100e95
     from_date: '2026-12-30'
