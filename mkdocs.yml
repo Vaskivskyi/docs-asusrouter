@@ -199,6 +199,10 @@ extra:
       - reject
       - manage
   social:
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/SepFHSj2nw
+      name: Discord server
+      label: Discord
     - icon: fontawesome/solid/mug-hot
       link: support/
       name: Support the project

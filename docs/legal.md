@@ -55,6 +55,12 @@ With your consent, this website uses Google Analytics to measure how the documen
 
 The header of this website shows the latest release, stars and forks of the Project repositories. Your browser requests these directly from the GitHub API.
 
+### Discord server
+
+The Project has a community server on [Discord](https://discord.gg/SepFHSj2nw). Using it is optional. Messages, files and account data are stored and processed by Discord, as described in the [Discord Privacy Policy](https://discord.com/privacy). The server is public: do not post credentials, serial numbers, MAC addresses, public IP addresses or other private data there.
+
+New releases and other news of the Project are sent to the server automatically. The library, the integration and this website never send your data to it.
+
 ## Device information and affiliate links
 
 The Project collects general device information, such as hardware and software specifications, supported features and device images:

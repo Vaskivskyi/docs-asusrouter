@@ -37,7 +37,7 @@ Many answers are already in this documentation. If yours is not, pick the right 
 
 [Library](https://github.com/Vaskivskyi/asusrouter/discussions){ .ar-card-header }
 
-[Discussions](https://github.com/Vaskivskyi/asusrouter/discussions) for questions · [Issues](https://github.com/Vaskivskyi/asusrouter/issues/new/choose) for bugs, feature requests and device reports
+[Discussions](https://github.com/Vaskivskyi/asusrouter/discussions) for questions and ideas · [Issues](https://github.com/Vaskivskyi/asusrouter/issues/new/choose) for bugs and device reports
 { .ar-card-body }
 
 </div>
@@ -46,7 +46,16 @@ Many answers are already in this documentation. If yours is not, pick the right 
 
 [HA integration](https://github.com/Vaskivskyi/ha-asusrouter/discussions){ .ar-card-header }
 
-[Discussions](https://github.com/Vaskivskyi/ha-asusrouter/discussions) for questions · [Issues](https://github.com/Vaskivskyi/ha-asusrouter/issues/new/choose) for bugs, feature requests and device reports
+[Discussions](https://github.com/Vaskivskyi/ha-asusrouter/discussions) for questions and ideas · [Issues](https://github.com/Vaskivskyi/ha-asusrouter/issues/new/choose) for bugs and device reports
+{ .ar-card-body }
+
+</div>
+
+<div class="ar-card" markdown>
+
+[Discord](https://discord.gg/SepFHSj2nw){ .ar-card-header }
+
+Quick help and chat for the library and the integration. Bugs still belong on GitHub
 { .ar-card-body }
 
 </div>
