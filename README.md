@@ -4,7 +4,7 @@
 
 </div>
 
-[☕ Buy Me A Coffee](https://www.buymeacoffee.com/vaskivskyi) | [📖 Docs](https://asusrouter.vaskivskyi.com/) | 📑 Changelog: [Library](https://asusrouter.vaskivskyi.com/changelog/library/) & [Integration](https://asusrouter.vaskivskyi.com/changelog/integration/) | ⭐️ Star: [Library](https://github.com/Vaskivskyi/asusrouter) & [Integration](https://github.com/Vaskivskyi/ha-asusrouter)
+[☕ Buy Me A Coffee](https://www.buymeacoffee.com/vaskivskyi) | [📖 Docs](https://asusrouter.vaskivskyi.com/) | 📑 Changelog: [Library](https://asusrouter.vaskivskyi.com/changelog/library/) & [Integration](https://asusrouter.vaskivskyi.com/changelog/integration/) | [💬 Discord](https://discord.gg/SepFHSj2nw) | ⭐️ Star: [Library](https://github.com/Vaskivskyi/asusrouter) & [Integration](https://github.com/Vaskivskyi/ha-asusrouter)
 
 ## AsusRouter documentation
 
