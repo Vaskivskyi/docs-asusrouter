@@ -1,0 +1,38 @@
+name: Discord posts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "devices/**"
+      - "firmware/**"
+      - "merlin/**"
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    name: Post firmware and device news
+    if: github.repository == 'Vaskivskyi/docs-asusrouter'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Post to Discord
+        env:
+          PYTHONPATH: extensions
+          DISCORD_FIRMWARE_WEBHOOK: ${{ secrets.DISCORD_FIRMWARE_WEBHOOK }}
+          DISCORD_DEVICES_WEBHOOK: ${{ secrets.DISCORD_DEVICES_WEBHOOK }}
+          OLD: ${{ github.event.before }}
+          NEW: ${{ github.sha }}
+        run: uv run --quiet python scripts/discord_posts.py "$OLD" "$NEW" --send
